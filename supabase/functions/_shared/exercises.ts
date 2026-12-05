@@ -10,7 +10,6 @@ export const EXERCISES: In[] = [
 	// ================================================================ warm-up
 	{
 		id: 'row-easy',
-		photo: true,
 		name: 'Rudern locker',
 		kind: 'time',
 		equipment: 'Rudergerät',
@@ -33,7 +32,6 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'row-sprint',
-		photo: true,
 		name: 'Rudern zügig',
 		kind: 'reps',
 		equipment: 'Rudergerät',
@@ -54,7 +52,6 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'bike-easy',
-		photo: true,
 		name: 'Rad locker',
 		kind: 'time',
 		equipment: 'Ergometer oder Spinning-Rad',
@@ -62,11 +59,16 @@ export const EXERCISES: In[] = [
 		body: { core: 'aktiv', shoulders: 'locker', hands: 'locker', breath: 'frei' },
 		focus: ['So schnell, dass du noch ganze Sätze sprechen kannst.'],
 		steps: [
-			'Sattel so hoch, dass das Knie unten fast gestreckt ist.',
-			'Hände locker auf dem Lenker, Schultern weg von den Ohren.',
-			'Gleichmäßig treten, etwa 80 Umdrehungen pro Minute.'
+			'Sattel so einstellen, dass das Knie unten im Pedal fast gestreckt ist.',
+			'Lenker so, dass du aufrecht sitzt und die Hände locker aufliegen.',
+			'Niedrigen Widerstand wählen.',
+			'Gleichmäßig treten, etwa 80 Umdrehungen pro Minute, so dass du noch ganze Sätze sprechen kannst.'
 		],
 		feel: 'Oberschenkel, Puls leicht erhöht.',
+		mistakes: [
+			{ wrong: 'Zu viel Widerstand.', fix: 'Locker treten, das Aufwärmen soll den Puls nur leicht heben.' },
+			{ wrong: 'Sattel zu tief, Knie stark gebeugt.', fix: 'Sattel höher, unten fast gestreckt.' }
+		],
 		home: 'march-in-place'
 	},
 	{
@@ -84,11 +86,17 @@ export const EXERCISES: In[] = [
 			'Rest der Zeit: Handflächen aneinander vor der Brust, langsam nach unten schieben.'
 		],
 		feel: 'Unterarme innen und außen, bis zum Ellbogen.',
+		mistakes: [
+			{
+				wrong: 'Schnell schütteln.',
+				fix: 'Langsam und so weit wie schmerzfrei möglich, dann wird das Gelenk wirklich warm.'
+			},
+			{ wrong: 'Beim Dehnen in ein Stechen gehen.', fix: 'Nur bis zum ersten Ziehen, dort ruhig atmen.' }
+		],
 		stop: 'Stechender Schmerz im Handgelenk oder in einem Finger.'
 	},
 	{
 		id: 'arm-circles',
-		photo: true,
 		name: 'Schulterkreisen',
 		kind: 'reps',
 		short: 'Große Armkreise vorwärts und rückwärts. Die Schultern werden warm und frei.',
@@ -100,11 +108,17 @@ export const EXERCISES: In[] = [
 			'Dann genauso viele nach hinten.',
 			'Die Kreise werden mit jeder Wiederholung etwas größer.'
 		],
-		feel: 'Schultern rundherum.'
+		feel: 'Schultern rundherum.',
+		mistakes: [
+			{
+				wrong: 'Hohlkreuz, Rippen stehen vor.',
+				fix: 'Bauch aktiv, Rippen leicht nach unten, dann bewegt sich nur die Schulter.'
+			},
+			{ wrong: 'Schultern ziehen zu den Ohren.', fix: 'Schultern schwer lassen, die Arme kreisen locker.' }
+		]
 	},
 	{
 		id: 'worlds-greatest',
-		photo: true,
 		name: 'Weltgrößte Dehnung',
 		kind: 'reps',
 		short:
@@ -128,7 +142,6 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'cat-cow',
-		photo: true,
 		name: 'Katze und Kuh',
 		kind: 'reps',
 		short:
@@ -145,11 +158,17 @@ export const EXERCISES: In[] = [
 			'Langsam im Atemrhythmus wechseln.'
 		],
 		feel: 'Ganzer Rücken.',
+		mistakes: [
+			{
+				wrong: 'Nur der Nacken bewegt sich.',
+				fix: 'Bewegung im ganzen Rücken: zuerst Becken, dann Wirbel für Wirbel bis zum Kopf.'
+			},
+			{ wrong: 'Handgelenk schmerzt.', fix: 'Auf Fäusten oder Unterarmen stützen.' }
+		],
 		stress: ['wrist_ext']
 	},
 	{
 		id: 'glute-bridge',
-		photo: true,
 		name: 'Beckenheben',
 		kind: 'reps',
 		short: 'In Rückenlage das Becken heben. Weckt das Gesäß, dehnt die Hüftbeuger.',
@@ -184,6 +203,13 @@ export const EXERCISES: In[] = [
 			'Langsam hin und her.'
 		],
 		feel: 'Unter den Achseln, zwischen den Schulterblättern.',
+		mistakes: [
+			{
+				wrong: 'Ellbogen beugen sich.',
+				fix: 'Arme bleiben ganz gestreckt, nur die Schulterblätter bewegen sich.'
+			},
+			{ wrong: 'Hüfte hängt durch.', fix: 'Gesäß leicht anspannen, Körper bleibt eine Linie.' }
+		],
 		stress: ['wrist_ext']
 	},
 	{
@@ -201,7 +227,11 @@ export const EXERCISES: In[] = [
 			'2 s halten, zurück.',
 			'Wird es leicht, den Fuß etwas weiter weg stellen.'
 		],
-		feel: 'Wade und vorne im Sprunggelenk.'
+		feel: 'Wade und vorne im Sprunggelenk.',
+		mistakes: [
+			{ wrong: 'Ferse hebt ab.', fix: 'Ferse bleibt am Boden. Lieber Fuß näher an die Wand.' },
+			{ wrong: 'Knie fällt nach innen.', fix: 'Knie zeigt über den mittleren Zeh.' }
+		]
 	},
 	{
 		id: 'jumping-jacks',
@@ -225,10 +255,13 @@ export const EXERCISES: In[] = [
 		body: { feet: 'federnd', core: 'aktiv', shoulders: 'locker', breath: 'frei' },
 		focus: ['Knie bis Hüfthöhe, Arme schwingen mit.'],
 		steps: [
-			'Aufrecht stehen.',
-			'Abwechselnd die Knie anheben, Arme gegengleich mitschwingen.',
-			'Tempo so, dass du warm wirst.'
-		]
+			'Aufrecht hinstellen, Füße hüftbreit.',
+			'Abwechselnd die Knie bis Hüfthöhe anheben.',
+			'Arme gegengleich mitschwingen, wie beim Laufen.',
+			'Tempo langsam steigern, bis du warm wirst.'
+		],
+		feel: 'Puls, Hüfte, Beine.',
+		mistakes: [{ wrong: 'Oberkörper lehnt nach hinten.', fix: 'Aufrecht bleiben, Bauch aktiv.' }]
 	},
 
 	// ================================================================ push
@@ -265,7 +298,6 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'incline-pushup',
-		photo: true,
 		name: 'Liegestütz erhöht',
 		kind: 'reps',
 		equipment: 'Bank oder Multipresse-Stange',
@@ -287,7 +319,6 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'pushup',
-		photo: true,
 		name: 'Liegestütz',
 		kind: 'reps',
 		equipment: 'Kurzhanteln oder Liegestützgriffe',
@@ -306,7 +337,6 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'db-bench',
-		photo: true,
 		name: 'Kurzhantel-Bankdrücken',
 		kind: 'reps',
 		load: true,
@@ -338,7 +368,6 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'db-incline-press',
-		photo: true,
 		name: 'Schrägbankdrücken',
 		kind: 'reps',
 		load: true,
@@ -354,6 +383,10 @@ export const EXERCISES: In[] = [
 			'Hochdrücken, oben leicht zueinander führen.'
 		],
 		feel: 'Obere Brust, vordere Schulter.',
+		mistakes: [
+			{ wrong: 'Bank zu steil.', fix: 'Etwa 30°, sonst arbeitet vor allem die Schulter.' },
+			{ wrong: 'Schultern rollen nach vorn.', fix: 'Schulterblätter bleiben gesetzt, auch oben.' }
+		],
 		stress: ['elbow'],
 		home: 'knee-pushup'
 	},
@@ -374,6 +407,10 @@ export const EXERCISES: In[] = [
 			'Kontrolliert zurück zur Schulter.'
 		],
 		feel: 'Schulter vorn, obere Brust, Trizeps.',
+		mistakes: [
+			{ wrong: 'Hohlkreuz beim Drücken.', fix: 'Gesäß und Bauch fest, Rippen unten.' },
+			{ wrong: 'Arm drückt seitlich weg.', fix: 'Gerade vor der Schulter nach vorn oben drücken.' }
+		],
 		stress: ['overhead'],
 		home: 'pike-pushup'
 	},
@@ -393,7 +430,6 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'cable-fly',
-		photo: true,
 		name: 'Kabel-Fliegende',
 		kind: 'reps',
 		load: true,
@@ -406,12 +442,23 @@ export const EXERCISES: In[] = [
 			'Hinten dehnen, vorne drücken.'
 		],
 		steps: [
-			'Kabel auf Schulterhöhe, Griffe fassen, ein Schritt nach vorn.',
-			'Arme seitlich, Ellbogen leicht gebeugt.',
-			'Hände in einem Bogen vor der Brust zusammenführen.',
-			'Langsam zurück, bis es in der Brust zieht.'
+			'Beide Seilzüge auf Schulterhöhe einstellen, Einzelgriffe einhängen.',
+			'Griffe fassen, einen Schritt nach vorn in die Mitte, ein Fuß leicht vor dem anderen.',
+			'Arme seitlich öffnen, Ellbogen leicht gebeugt und in diesem Winkel fixieren. Handflächen zeigen nach vorn.',
+			'Hände in einem großen Bogen vor der Brust zusammenführen, als würdest du einen Baum umarmen. 1 s halten und die Brust fest zusammendrücken.',
+			'In 2–3 s zurück, bis es in der Brust zieht, nicht weiter.'
 		],
 		feel: 'Brust, besonders in der Dehnung.',
+		mistakes: [
+			{
+				wrong: 'Arme werden gebeugt und gestreckt wie beim Drücken.',
+				fix: 'Ellbogenwinkel bleibt die ganze Zeit gleich, die Bewegung kommt nur aus der Schulter.'
+			},
+			{
+				wrong: 'Zu weit nach hinten in die Dehnung.',
+				fix: 'Nur so weit, wie die Schulter vorne ruhig bleibt.'
+			}
+		],
 		stress: ['elbow']
 	},
 
@@ -464,7 +511,6 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'lat-pulldown',
-		photo: true,
 		name: 'Latzug',
 		kind: 'reps',
 		load: true,
@@ -483,12 +529,18 @@ export const EXERCISES: In[] = [
 			'Langsam zurück, oben ganz lang werden.'
 		],
 		feel: 'Breiter Rücken.',
+		mistakes: [
+			{
+				wrong: 'Mit dem Oberkörper weit nach hinten ziehen.',
+				fix: 'Nur leicht zurücklehnen, der Rücken zieht, nicht das Körpergewicht.'
+			},
+			{ wrong: 'Griff hinter den Kopf ziehen.', fix: 'Immer vor dem Kopf zur oberen Brust.' }
+		],
 		stress: ['grip'],
 		home: 'towel-row'
 	},
 	{
 		id: 'chest-supported-row',
-		photo: true,
 		name: 'Brustgestütztes Rudern',
 		kind: 'reps',
 		load: true,
@@ -513,7 +565,6 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'cable-row',
-		photo: true,
 		name: 'Rudern am Kabel',
 		kind: 'reps',
 		load: true,
@@ -523,17 +574,25 @@ export const EXERCISES: In[] = [
 		body: { feet: 'verwurzelt', core: 'aktiv', shoulders: 'gesetzt', hands: 'haken', breath: 'kraft' },
 		focus: ['Oberkörper bleibt still, nur die Arme und Schulterblätter bewegen sich.'],
 		steps: [
-			'Aufrecht sitzen, Füße gegen die Platte, Knie leicht gebeugt.',
-			'Griff zum Bauchnabel ziehen, Schulterblätter zusammen.',
-			'Langsam zurück, Schulterblätter vorne auseinander gleiten lassen.'
+			'Auf die Bank setzen, Füße gegen die Platten, Knie leicht gebeugt.',
+			'Neutralen Griff fassen, Oberkörper aufrecht, Arme lang, Schultern bleiben unten.',
+			'Zuerst die Schulterblätter zusammenziehen, dann den Griff zum Bauchnabel ziehen. Ellbogen streifen eng am Körper.',
+			'Am Ende 1 s halten, Brust bleibt offen.',
+			'In 2 s zurück, bis die Arme lang sind und die Schulterblätter vorne auseinandergleiten. Oberkörper bleibt aufrecht.'
 		],
 		feel: 'Mittlerer Rücken.',
+		mistakes: [
+			{
+				wrong: 'Mit dem Oberkörper vor und zurück schaukeln.',
+				fix: 'Oberkörper bleibt still, weniger Gewicht.'
+			},
+			{ wrong: 'Schultern ziehen zu den Ohren.', fix: 'Ellbogen Richtung Hosentaschen ziehen.' }
+		],
 		stress: ['grip'],
 		home: 'towel-row'
 	},
 	{
 		id: 'face-pull',
-		photo: true,
 		name: 'Face Pull',
 		kind: 'reps',
 		load: true,
@@ -571,7 +630,6 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'band-pull-apart',
-		photo: true,
 		name: 'Band auseinanderziehen',
 		kind: 'reps',
 		equipment: 'Widerstandsband',
@@ -588,7 +646,6 @@ export const EXERCISES: In[] = [
 	// ================================================================ arms
 	{
 		id: 'hammer-curl',
-		photo: true,
 		name: 'Hammer-Curl',
 		kind: 'reps',
 		load: true,
@@ -632,7 +689,6 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'rope-pushdown',
-		photo: true,
 		name: 'Trizepsdrücken am Seil',
 		kind: 'reps',
 		load: true,
@@ -657,7 +713,6 @@ export const EXERCISES: In[] = [
 	// ================================================================ legs & hips
 	{
 		id: 'goblet-squat',
-		photo: true,
 		name: 'Goblet-Kniebeuge',
 		kind: 'reps',
 		load: true,
@@ -701,11 +756,14 @@ export const EXERCISES: In[] = [
 			'Durch die ganze Fußsohle hochdrücken.'
 		],
 		feel: 'Oberschenkel, Gesäß.',
+		mistakes: [
+			{ wrong: 'Auf die Box plumpsen lassen.', fix: 'Kontrolliert sinken und mit dem Po nur antippen.' },
+			{ wrong: 'Knie fallen nach innen.', fix: 'Knie aktiv nach außen über die Zehen drücken.' }
+		],
 		harder: 'goblet-squat'
 	},
 	{
 		id: 'db-rdl',
-		photo: true,
 		name: 'Rumänisches Kreuzheben',
 		kind: 'reps',
 		load: true,
@@ -749,7 +807,6 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'hip-thrust',
-		photo: true,
 		name: 'Hip Thrust',
 		kind: 'reps',
 		load: true,
@@ -765,11 +822,14 @@ export const EXERCISES: In[] = [
 			'Oben halten, langsam ablassen.'
 		],
 		feel: 'Gesäß.',
+		mistakes: [
+			{ wrong: 'Oben ins Hohlkreuz drücken.', fix: 'Kinn zur Brust, Rippen unten, nur das Gesäß hebt.' },
+			{ wrong: 'Füße zu weit weg.', fix: 'Oben sollen die Schienbeine senkrecht stehen.' }
+		],
 		home: 'glute-bridge'
 	},
 	{
 		id: 'reverse-lunge',
-		photo: true,
 		name: 'Ausfallschritt rückwärts',
 		kind: 'reps',
 		per_side: true,
@@ -786,11 +846,17 @@ export const EXERCISES: In[] = [
 			'Über die vordere Ferse zurück nach oben.'
 		],
 		feel: 'Oberschenkel vorn, Gesäß.',
+		mistakes: [
+			{
+				wrong: 'Vorderes Knie schiebt weit über die Zehen.',
+				fix: 'Schritt nach hinten etwas größer machen.'
+			},
+			{ wrong: 'Oberkörper kippt nach vorn.', fix: 'Brust aufrecht, Blick geradeaus.' }
+		],
 		stress: ['grip']
 	},
 	{
 		id: 'step-up',
-		photo: true,
 		name: 'Aufsteiger',
 		kind: 'reps',
 		per_side: true,
@@ -799,11 +865,20 @@ export const EXERCISES: In[] = [
 		body: { feet: 'verwurzelt', core: 'aktiv', shoulders: 'gesetzt', breath: 'kraft' },
 		focus: ['Das obere Bein macht die Arbeit, unten nicht abspringen.'],
 		steps: [
-			'Einen Fuß ganz auf die Box.',
-			'Über diese Ferse hochdrücken, bis du gerade stehst.',
-			'Langsam wieder absteigen.'
+			'Vor eine Box oder Bank stellen, knapp unter Kniehöhe.',
+			'Einen Fuß komplett auf die Box stellen, Knie über dem Fuß.',
+			'Oberkörper leicht nach vorn, Gewicht auf das obere Bein.',
+			'Über die Ferse des oberen Beins hochdrücken, bis du gerade stehst. Das untere Bein hilft nicht mit.',
+			'Langsam und kontrolliert wieder absteigen, gleiches Bein bleibt oben. Nach allen Wiederholungen wechseln.'
 		],
-		feel: 'Oberschenkel, Gesäß.'
+		feel: 'Oberschenkel, Gesäß.',
+		mistakes: [
+			{
+				wrong: 'Mit dem unteren Bein abspringen.',
+				fix: 'Unteres Bein nur leicht auf den Zehen, die Arbeit macht das obere.'
+			},
+			{ wrong: 'Knie fällt nach innen.', fix: 'Knie zeigt über den mittleren Zeh.' }
+		]
 	},
 	{
 		id: 'kb-deadlift',
@@ -822,12 +897,18 @@ export const EXERCISES: In[] = [
 			'Aufstehen, oben Gesäß anspannen. Kontrolliert absetzen.'
 		],
 		feel: 'Gesäß, hintere Oberschenkel.',
+		mistakes: [
+			{ wrong: 'Rücken wird rund.', fix: 'Brust raus, Schultern runter, erst dann aufstehen.' },
+			{
+				wrong: 'Kettlebell zu weit vor den Füßen.',
+				fix: 'Kettlebell zwischen den Füßen, unter der Körpermitte.'
+			}
+		],
 		stress: ['grip'],
 		harder: 'kb-swing'
 	},
 	{
 		id: 'kb-swing',
-		photo: true,
 		name: 'Kettlebell-Swing',
 		kind: 'reps',
 		load: true,
@@ -855,23 +936,28 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'squat-bw',
-		photo: true,
 		name: 'Kniebeuge ohne Gewicht',
 		kind: 'reps',
 		short: 'Tiefe Kniebeuge mit Körpergewicht. Für zuhause und Runden.',
 		body: { feet: 'verwurzelt', core: 'aktiv', shoulders: 'gesetzt', breath: 'kraft' },
 		focus: ['Fersen unten, Knie nach außen, so tief es sauber geht.'],
 		steps: [
-			'Füße schulterbreit, Arme nach vorn.',
-			'Hüfte nach hinten unten, so tief wie sauber möglich.',
-			'Hochdrücken.'
+			'Füße schulterbreit, Zehen leicht nach außen.',
+			'Arme nach vorn strecken als Gegengewicht.',
+			'Hüfte nach hinten unten, Knie nach außen über die Zehen.',
+			'So tief, wie die Fersen unten bleiben und der Rücken gerade ist.',
+			'Über die ganze Fußsohle hochdrücken, oben Gesäß anspannen.'
+		],
+		feel: 'Oberschenkel, Gesäß.',
+		mistakes: [
+			{ wrong: 'Knie fallen nach innen.', fix: 'Knie aktiv nach außen drücken.' },
+			{ wrong: 'Fersen heben ab.', fix: 'Gewicht auf die ganze Fußsohle.' }
 		]
 	},
 
 	// ================================================================ core
 	{
 		id: 'dead-bug',
-		photo: true,
 		name: 'Toter Käfer',
 		kind: 'reps',
 		per_side: true,
@@ -884,11 +970,17 @@ export const EXERCISES: In[] = [
 			'Rechten Arm nach hinten und linkes Bein nach vorn strecken, während du ausatmest.',
 			'Zurück, Seite wechseln.'
 		],
-		feel: 'Tiefer Bauch.'
+		feel: 'Tiefer Bauch.',
+		mistakes: [
+			{
+				wrong: 'Unterer Rücken hebt vom Boden ab.',
+				fix: 'Bewegung kleiner machen: Bein höher strecken, bis der Rücken unten bleibt.'
+			},
+			{ wrong: 'Schnell und hektisch.', fix: 'Langsam, 3 s strecken, lang ausatmen.' }
+		]
 	},
 	{
 		id: 'pallof',
-		photo: true,
 		name: 'Pallof Press',
 		kind: 'reps',
 		per_side: true,
@@ -904,11 +996,14 @@ export const EXERCISES: In[] = [
 			'Griff gerade nach vorn ausdrücken, 2 s halten.',
 			'Zurück zur Brust. Nach allen Wiederholungen Seite wechseln.'
 		],
-		feel: 'Seitlicher Bauch.'
+		feel: 'Seitlicher Bauch.',
+		mistakes: [
+			{ wrong: 'Oberkörper dreht zum Kabel.', fix: 'Weniger Gewicht oder näher ans Kabel.' },
+			{ wrong: 'Schultern ziehen hoch.', fix: 'Schultern unten, Arme drücken nur gerade nach vorn.' }
+		]
 	},
 	{
 		id: 'side-plank',
-		photo: true,
 		name: 'Seitstütz',
 		kind: 'time',
 		per_side: true,
@@ -932,11 +1027,17 @@ export const EXERCISES: In[] = [
 		body: { shoulders: 'locker', hands: 'locker', breath: 'lang' },
 		focus: ['Ellbogen so gerade wie möglich, nicht durchdrücken.', 'Die verkürzte Seite länger.'],
 		steps: [
-			'Arm nach vorn strecken, Handfläche nach vorn, Finger zeigen nach unten.',
-			'Mit der anderen Hand die Finger sanft Richtung Körper ziehen.',
-			'Bis es im Unterarm bis zum Ellbogen zieht. Lang ausatmen.'
+			'Arm auf Schulterhöhe nach vorn strecken.',
+			'Handfläche nach vorn drehen, Finger zeigen nach unten.',
+			'Ellbogen so gerade wie möglich machen, ohne ihn durchzudrücken.',
+			'Mit der anderen Hand die Finger sanft Richtung Körper ziehen, bis es im Unterarm bis zum Ellbogen zieht.',
+			'Halten und lang ausatmen.'
 		],
 		feel: 'Unterarm innen bis zum Ellbogen.',
+		mistakes: [
+			{ wrong: 'Ellbogen ist gebeugt.', fix: 'Arm strecken, sonst wird die Dehnung schwach.' },
+			{ wrong: 'Zu fest ziehen.', fix: 'Nur bis zum Ziehen, Kribbeln heißt sofort lockerer.' }
+		],
 		stop: 'Kribbeln in den Fingern oder stechender Schmerz.'
 	},
 	{
@@ -949,11 +1050,17 @@ export const EXERCISES: In[] = [
 		body: { feet: 'verwurzelt', shoulders: 'gesetzt', hands: 'locker', breath: 'lang' },
 		focus: ['Daumen zeigt nach oben, Arm gestreckt.', 'Schulter bleibt unten, weg vom Ohr.'],
 		steps: [
-			'Handfläche auf Schulterhöhe an den Türrahmen oder einen Pfosten, Arm gestreckt.',
-			'Langsam den Oberkörper von der Hand wegdrehen.',
-			'Bis Brust, Bizeps und Ellbogen-Innenseite ziehen. Lang ausatmen.'
+			'Neben einen Türrahmen stellen.',
+			'Handfläche auf Schulterhöhe flach an den Rahmen legen, Daumen zeigt nach oben.',
+			'Arm komplett strecken, ohne den Ellbogen durchzudrücken.',
+			'Langsam den Oberkörper von der Hand wegdrehen, bis Bizeps, Ellbogen-Innenseite und Brust ziehen.',
+			'Halten und lang ausatmen. Schulter bleibt unten.'
 		],
 		feel: 'Bizeps, Ellbogen innen, Brust.',
+		mistakes: [
+			{ wrong: 'Schulter zieht zum Ohr.', fix: 'Schulterblatt nach hinten unten, dann weiterdrehen.' },
+			{ wrong: 'Ellbogen gebeugt.', fix: 'Arm ganz strecken, das ist der Kern der Übung.' }
+		],
 		stop: 'Kribbeln in den Fingern.'
 	},
 	{
@@ -972,11 +1079,17 @@ export const EXERCISES: In[] = [
 			'Ohne Gewicht: mit der anderen Hand gegen die Faust drücken, halbe Kraft.'
 		],
 		feel: 'Unterarm, außen und innen.',
+		mistakes: [
+			{
+				wrong: 'Gewicht zu schwer, die Hand zittert stark.',
+				fix: 'Leichter nehmen, es soll anstrengend, aber ruhig sein.'
+			},
+			{ wrong: 'Handgelenk knickt ab.', fix: 'Hand bleibt gerade in Verlängerung des Unterarms.' }
+		],
 		stop: 'Schmerz über 3 von 10.'
 	},
 	{
 		id: 'wrist-eccentric',
-		photo: true,
 		name: 'Handgelenk langsam absenken',
 		kind: 'reps',
 		per_side: true,
@@ -1008,11 +1121,17 @@ export const EXERCISES: In[] = [
 			'Zum Halten an einem Türrahmen oder Pfosten festhalten.',
 			'Ruhig atmen, mit jedem Ausatmen etwas tiefer sinken.'
 		],
-		feel: 'Hüfte, Leiste, Waden.'
+		feel: 'Hüfte, Leiste, Waden.',
+		mistakes: [
+			{
+				wrong: 'Fersen heben ab.',
+				fix: 'Füße breiter, Zehen mehr nach außen oder ein Buch unter die Fersen.'
+			},
+			{ wrong: 'Rücken komplett rund.', fix: 'Festhalten und die Brust nach vorn oben schieben.' }
+		]
 	},
 	{
 		id: 'kneeling-hip-flexor',
-		photo: true,
 		name: 'Kniender Hüftbeuger',
 		kind: 'time',
 		per_side: true,
@@ -1023,11 +1142,17 @@ export const EXERCISES: In[] = [
 			'Oberkörper aufrecht, kein Hohlkreuz.'
 		],
 		steps: [
-			'Halbkniestand, hinteres Knie auf einem Kissen.',
-			'Gesäß hinten fest anspannen, Steißbein nach unten.',
-			'Becken langsam nach vorn schieben, bis es vorne in der Hüfte zieht.'
+			'Halbkniestand: ein Knie auf einem Kissen, der andere Fuß steht vorn, Knie über dem Knöchel.',
+			'Oberkörper aufrecht, Hände auf dem vorderen Knie oder in die Hüfte.',
+			'Gesäß des hinteren Beins fest anspannen und das Becken leicht einrollen, Steißbein nach unten.',
+			'Becken langsam ein paar Zentimeter nach vorn schieben, bis es vorne in der Hüfte des hinteren Beins zieht.',
+			'Halten, ruhig atmen. Nach der Zeit Seite wechseln.'
 		],
-		feel: 'Vorne in der Hüfte des hinteren Beins.'
+		feel: 'Vorne in der Hüfte des hinteren Beins.',
+		mistakes: [
+			{ wrong: 'Ins Hohlkreuz fallen.', fix: 'Gesäß fester, Rippen nach unten, weniger weit nach vorn.' },
+			{ wrong: 'Weit nach vorn schieben.', fix: 'Wenige Zentimeter reichen, wenn das Becken eingerollt ist.' }
+		]
 	},
 	{
 		id: 'hip-9090',
@@ -1038,11 +1163,17 @@ export const EXERCISES: In[] = [
 		body: { core: 'aktiv', shoulders: 'locker', breath: 'lang' },
 		focus: ['Aufrecht sitzen, Brust über das vordere Schienbein.', 'Hände frei für die Karten.'],
 		steps: [
-			'Am Boden sitzen, vorderes Bein 90° vor dir, hinteres Bein 90° seitlich nach hinten.',
-			'Aufrecht sitzen, beide Sitzbeinhöcker so gut es geht am Boden.',
-			'Leicht nach vorn über das vordere Schienbein lehnen, bis es im Gesäß zieht.'
+			'Auf den Boden setzen. Das vordere Bein liegt vor dir, Knie 90° gebeugt, Schienbein quer vor dem Körper.',
+			'Das hintere Bein liegt seitlich neben dir, ebenfalls Knie 90°, Schienbein zeigt nach hinten.',
+			'Beide Knie zeigen in dieselbe Richtung, die Oberschenkel bilden zusammen etwa einen rechten Winkel.',
+			'Aufrecht sitzen, beide Sitzbeinhöcker so gut es geht am Boden. Notfalls ein Kissen unter das Gesäß.',
+			'Mit geradem Rücken leicht nach vorn über das vordere Schienbein lehnen, bis es im Gesäß zieht. Nach der Zeit die Beine wechseln.'
 		],
-		feel: 'Gesäß vorne, Hüfte innen hinten.'
+		feel: 'Gesäß vorne, Hüfte innen hinten.',
+		mistakes: [
+			{ wrong: 'Rund zusammensacken.', fix: 'Brust nach vorn oben, die Bewegung kommt aus der Hüfte.' },
+			{ wrong: 'Knie schmerzt.', fix: 'Winkel etwas öffnen oder Kissen unter das Gesäß.' }
+		]
 	},
 	{
 		id: 'seiza',
@@ -1052,15 +1183,20 @@ export const EXERCISES: In[] = [
 		body: { core: 'aktiv', shoulders: 'locker', breath: 'lang' },
 		focus: ['Aufrecht sitzen, Kissen zwischen Po und Fersen, wenn es zu stark zieht.'],
 		steps: [
-			'Knien, Füße flach nach hinten, Fußrücken am Boden.',
-			'Gesäß auf die Fersen setzen.',
-			'Aufrecht bleiben und atmen.'
+			'Auf eine weiche Unterlage knien, Knie zusammen.',
+			'Füße flach nach hinten ausstrecken, Fußrücken liegt am Boden.',
+			'Langsam das Gesäß auf die Fersen setzen.',
+			'Aufrecht sitzen, Schultern locker. Zu stark? Kissen zwischen Po und Fersen.',
+			'Ruhig atmen, die Karten in den Händen.'
 		],
-		feel: 'Fußrücken, Schienbein, Oberschenkel vorn.'
+		feel: 'Fußrücken, Schienbein, Oberschenkel vorn.',
+		mistakes: [
+			{ wrong: 'Schmerz im Knie.', fix: 'Kissen zwischen Po und Fersen, oder Zeit kürzen.' },
+			{ wrong: 'Rund im Rücken zusammensacken.', fix: 'Scheitel nach oben, aufrecht sitzen.' }
+		]
 	},
 	{
 		id: 'calf-wall',
-		photo: true,
 		name: 'Wade an der Wand',
 		kind: 'time',
 		per_side: true,
@@ -1068,11 +1204,17 @@ export const EXERCISES: In[] = [
 		body: { feet: 'verwurzelt', core: 'aktiv', breath: 'lang' },
 		focus: ['Ferse am Boden, Knie gestreckt.'],
 		steps: [
-			'Fußballen an die Wand, Ferse am Boden.',
-			'Knie gestreckt, Hüfte langsam Richtung Wand.',
-			'Halten, atmen.'
+			'Vor eine Wand stellen.',
+			'Fußballen eines Fußes an die Wand, Ferse bleibt am Boden.',
+			'Bein gestreckt lassen.',
+			'Hüfte langsam Richtung Wand schieben, bis es in der Wade zieht.',
+			'Halten, ruhig atmen, dann Seite wechseln.'
 		],
-		feel: 'Wade.'
+		feel: 'Wade.',
+		mistakes: [
+			{ wrong: 'Knie beugt sich.', fix: 'Bein gestreckt, sonst dehnst du nur die untere Wade.' },
+			{ wrong: 'Ferse hebt ab.', fix: 'Fußballen tiefer an die Wand setzen.' }
+		]
 	},
 	{
 		id: 'couch-stretch',
@@ -1101,11 +1243,17 @@ export const EXERCISES: In[] = [
 		body: { core: 'locker', shoulders: 'locker', breath: 'lang' },
 		focus: ['Knie bleiben aufeinander, der Blick folgt der Hand.'],
 		steps: [
-			'Auf die Seite legen, Knie 90° angewinkelt übereinander, Arme gestreckt vor dir.',
-			'Oberen Arm in einem Bogen nach hinten aufklappen.',
-			'Beim letzten Mal 30 s offen liegen und lang ausatmen.'
+			'Auf die Seite legen, Kopf auf einem Kissen.',
+			'Knie 90° anwinkeln und übereinander legen. Mit der unteren Hand die Knie am Boden halten.',
+			'Beide Arme gestreckt auf Schulterhöhe vor dir.',
+			'Den oberen Arm in einem großen Bogen nach hinten aufklappen, der Blick folgt der Hand.',
+			'Zurück und wiederholen. Beim letzten Mal 30 s offen liegen und lang ausatmen.'
 		],
-		feel: 'Brust, Brustwirbelsäule.'
+		feel: 'Brust, Brustwirbelsäule.',
+		mistakes: [
+			{ wrong: 'Knie rutschen auseinander.', fix: 'Knie bleiben aufeinander, sonst dreht nur das Becken.' },
+			{ wrong: 'Arm mit Gewalt zum Boden drücken.', fix: 'Schwerkraft arbeiten lassen und ausatmen.' }
+		]
 	},
 	{
 		id: 'pec-doorway',
@@ -1116,11 +1264,20 @@ export const EXERCISES: In[] = [
 		body: { feet: 'verwurzelt', core: 'aktiv', shoulders: 'gesetzt', breath: 'lang' },
 		focus: ['Schulter bleibt hinten, nicht nach vorn rutschen.'],
 		steps: [
-			'Unterarm senkrecht an den Rahmen, Ellbogen auf Schulterhöhe.',
-			'Gleiches Bein einen Schritt nach vorn.',
-			'Brustkorb langsam vom Arm wegdrehen, bis es in der Brust zieht.'
+			'Neben einen Türrahmen oder Pfosten stellen.',
+			'Unterarm senkrecht an den Rahmen legen, Ellbogen genau auf Schulterhöhe, 90° gebeugt.',
+			'Mit dem Bein derselben Seite einen kleinen Schritt nach vorn gehen.',
+			'Brustkorb langsam vom Arm wegdrehen, bis es vorne in der Brust zieht.',
+			'Halten und lang ausatmen. Im zweiten Durchgang den Ellbogen etwas höher setzen.'
 		],
-		feel: 'Brust, vordere Schulter.'
+		feel: 'Brust, vordere Schulter.',
+		mistakes: [
+			{
+				wrong: 'Schulter rutscht nach vorn, es zieht vorne im Gelenk.',
+				fix: 'Schulterblatt nach hinten unten ziehen, weniger weit drehen.'
+			},
+			{ wrong: 'Ruckartig in die Dehnung.', fix: 'Langsam hineingehen, mit jedem Ausatmen ein Stück weiter.' }
+		]
 	},
 	{
 		id: 'sleeper-stretch',
@@ -1132,11 +1289,23 @@ export const EXERCISES: In[] = [
 		body: { core: 'locker', shoulders: 'locker', breath: 'lang' },
 		focus: ['Ganz sanft, nur bis zum Ziehen hinten in der Schulter.'],
 		steps: [
-			'Auf die Seite legen, untere Schulter unter dir, Ellbogen auf Schulterhöhe, 90° gebeugt.',
-			'Mit der oberen Hand den Unterarm sanft Richtung Boden drücken.',
-			'Halten und lang ausatmen.'
+			'Auf die Seite legen, ein Kissen unter den Kopf.',
+			'Die untere Schulter liegt direkt unter dir, leicht nach vorn gerollt, damit du nicht auf dem Gelenk liegst.',
+			'Den unteren Arm auf Schulterhöhe vor dich legen, Ellbogen 90° gebeugt, Finger zeigen zur Decke.',
+			'Mit der oberen Hand den Unterarm am Handgelenk sanft Richtung Boden drücken.',
+			'Nur bis es hinten in der Schulter zieht, halten und lang ausatmen.'
 		],
 		feel: 'Hintere Schulter.',
+		mistakes: [
+			{
+				wrong: 'Zu stark drücken, es zwickt vorne.',
+				fix: 'Ganz sanft, nur leichter Druck. Vorne darf es nie wehtun.'
+			},
+			{
+				wrong: 'Auf dem Gelenk liegen.',
+				fix: 'Oberkörper etwas nach hinten drehen, bis du auf dem Schulterblatt liegst.'
+			}
+		],
 		stop: 'Schmerz vorne im Schultergelenk.'
 	},
 	{
@@ -1157,6 +1326,13 @@ export const EXERCISES: In[] = [
 			'Von unten nach oben aufrollen, der Kopf kommt zuletzt.'
 		],
 		feel: 'Hintere Oberschenkel, ganzer Rücken.',
+		mistakes: [
+			{
+				wrong: 'Aus der Hüfte klappen statt rollen.',
+				fix: 'Kinn zuerst zur Brust, dann Wirbel für Wirbel einrollen.'
+			},
+			{ wrong: 'Zu schwer oder zu schnell.', fix: 'Leichtes Gewicht, jede Wiederholung etwa 10 s.' }
+		],
 		stop: 'Stechender Schmerz im Rücken.',
 		stress: ['spine']
 	},
@@ -1169,11 +1345,17 @@ export const EXERCISES: In[] = [
 		body: { feet: 'verwurzelt', core: 'aktiv', shoulders: 'gesetzt', breath: 'frei' },
 		focus: ['Gestrecktes Bein: Zehen zur Decke.', 'Ferse des gebeugten Beins unten.'],
 		steps: [
-			'Sehr breiter Stand.',
-			'Seitlich auf ein Bein sinken, das andere bleibt gestreckt.',
-			'So tief, wie die Ferse unten bleibt, zur anderen Seite wechseln.'
+			'Sehr breiter Stand, Zehen leicht nach außen.',
+			'Gewicht auf ein Bein verlagern und tief in dieses Knie sinken.',
+			'Das andere Bein bleibt gestreckt, die Zehen zeigen zur Decke.',
+			'Ferse des gebeugten Beins bleibt am Boden, Brust bleibt oben. Arme nach vorn als Gegengewicht.',
+			'Über die Mitte zur anderen Seite wechseln.'
 		],
-		feel: 'Innenseite Oberschenkel, Leiste.'
+		feel: 'Innenseite Oberschenkel, Leiste.',
+		mistakes: [
+			{ wrong: 'Ferse hebt ab.', fix: 'Nur so tief, wie die Ferse unten bleibt.' },
+			{ wrong: 'Rücken wird rund.', fix: 'Brust aufrecht, notfalls an einem Pfosten festhalten.' }
+		]
 	},
 	{
 		id: 'pails-hip',
@@ -1190,7 +1372,11 @@ export const EXERCISES: In[] = [
 			'Loslassen, ausatmen und etwas tiefer sinken.',
 			'Zweimal wiederholen.'
 		],
-		feel: 'Gesäß, tiefe Hüfte.'
+		feel: 'Gesäß, tiefe Hüfte.',
+		mistakes: [
+			{ wrong: 'Mit voller Kraft drücken.', fix: 'Etwa halbe Kraft, es soll fordern, nicht wehtun.' },
+			{ wrong: 'Luft anhalten.', fix: 'Ruhig weiteratmen, beim Loslassen lang ausatmen.' }
+		]
 	},
 	{
 		id: 'legs-up-wall',
@@ -1200,10 +1386,13 @@ export const EXERCISES: In[] = [
 		body: { core: 'locker', shoulders: 'locker', breath: 'lang' },
 		focus: ['4 s ein, 8 s aus.'],
 		steps: [
-			'Gesäß nah an die Wand, Beine senkrecht hoch.',
-			'Arme locker zur Seite.',
-			'4 s einatmen, 8 s ausatmen.'
+			'Seitlich nah an eine Wand setzen.',
+			'Auf den Rücken rollen und dabei die Beine senkrecht an der Wand hochlegen.',
+			'Gesäß so nah an die Wand, wie es angenehm ist.',
+			'Arme locker zur Seite, Handflächen nach oben.',
+			'4 s durch die Nase einatmen, 8 s langsam ausatmen.'
 		],
-		feel: 'Ruhe.'
+		feel: 'Ruhe, die Beine werden leicht.',
+		mistakes: [{ wrong: 'Gedanklich weiter beim Lernstoff.', fix: 'Nur auf das lange Ausatmen achten.' }]
 	}
 ];

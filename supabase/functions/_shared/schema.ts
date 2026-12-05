@@ -103,13 +103,7 @@ export const Exercise = z.object({
 	stress: z.array(Stress).max(4).default([]),
 	easier: slug.optional().describe('Regression, e.g. knee push-up for push-up'),
 	harder: slug.optional().describe('Progression'),
-	home: slug.optional().describe('Alternative without gym equipment'),
-	photo: z
-		.boolean()
-		.default(false)
-		.describe(
-			'A start and end photo exists in the app (static/photos/<id>/0.jpg, 1.jpg). Leave false for new exercises.'
-		)
+	home: slug.optional().describe('Alternative without gym equipment')
 });
 export type ExerciseT = z.infer<typeof Exercise>;
 

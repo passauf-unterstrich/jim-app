@@ -1,60 +1,95 @@
 <script lang="ts">
-	// One exercise in three layers: at a glance (body line, one focus),
-	// one tap deeper (steps, feel, mistakes, stop), and the full card when it is new.
+	// One exercise in two layers. At a glance: the body line and one focus.
+	// One tap deeper: everything, precisely, in a fixed order that never changes,
+	// so after a few times you know exactly where to look.
 	import type { ExerciseT } from '#shared/schema.ts';
-	import { STRESS } from '#shared/schema.ts';
+	import { BODY, BODY_LABEL, BODY_POINTS } from '#shared/schema.ts';
 	import BodyLine from './BodyLine.svelte';
-	import Photos from './Photos.svelte';
 
 	let {
 		ex,
 		focusIndex = 0,
-		expanded = false,
-		photo = true
-	}: { ex: ExerciseT; focusIndex?: number; expanded?: boolean; photo?: boolean } = $props();
+		expanded = false
+	}: { ex: ExerciseT; focusIndex?: number; expanded?: boolean } = $props();
 
 	let more = $derived(expanded);
 	const focus = $derived(ex.focus[focusIndex % ex.focus.length]);
+	const points = $derived(BODY_POINTS.filter((p) => ex.body[p]));
+	const meaning = (p: (typeof BODY_POINTS)[number]) =>
+		(BODY[p] as Record<string, string>)[ex.body[p] as string];
 </script>
 
 <article class="card">
-	{#if photo && ex.photo}<Photos id={ex.id} />{/if}
 	<BodyLine body={ex.body} />
 	<p class="focus">{focus}</p>
 
 	<button class="more small" onclick={() => (more = !more)} aria-expanded={more}>
-		{more ? 'Weniger' : 'Anleitung'}
+		{more ? 'Schließen' : 'Genau erklärt'}
 	</button>
 
 	{#if more}
 		<div class="details">
 			<p class="muted">{ex.short}</p>
-			{#if ex.focus.length > 1}
-				<ul class="cues">
-					{#each ex.focus.filter((f) => f !== focus) as f, i (i)}<li>{f}</li>{/each}
-				</ul>
-			{/if}
-			<ol class="steps">
-				{#each ex.steps as s, i (i)}<li>{s}</li>{/each}
-			</ol>
-			{#if ex.feel}
-				<p class="small"><span class="muted">Spüren:</span> {ex.feel}</p>
-			{/if}
-			{#if ex.mistakes.length}
-				<div class="mistakes">
-					{#each ex.mistakes as m, i (i)}
-						<p class="small"><span class="muted">{m.wrong}</span> {m.fix}</p>
-					{/each}
-				</div>
-			{/if}
-			{#if ex.stop}
-				<p class="small stop"><b>Stopp, wenn:</b> {ex.stop}</p>
-			{/if}
+
 			{#if ex.equipment}
-				<p class="tiny muted">{ex.equipment}</p>
+				<section>
+					<h4>Ausrüstung</h4>
+					<p class="small">{ex.equipment}</p>
+				</section>
 			{/if}
-			{#if ex.stress.length}
-				<p class="tiny faint">Belastet: {ex.stress.map((s) => STRESS[s]).join(', ')}</p>
+
+			<section>
+				<h4>So geht's</h4>
+				<ol class="steps">
+					{#each ex.steps as s, i (i)}<li>{s}</li>{/each}
+				</ol>
+			</section>
+
+			{#if points.length}
+				<section>
+					<h4>Körper</h4>
+					<dl class="body">
+						{#each points as p (p)}
+							<dt>{BODY_LABEL[p]} <b>{ex.body[p]}</b></dt>
+							<dd>{meaning(p)}</dd>
+						{/each}
+					</dl>
+				</section>
+			{/if}
+
+			<section>
+				<h4>Wichtig</h4>
+				<ul class="cues">
+					{#each ex.focus as f, i (i)}<li>{f}</li>{/each}
+				</ul>
+			</section>
+
+			{#if ex.feel}
+				<section>
+					<h4>Spüren</h4>
+					<p class="small">{ex.feel}</p>
+				</section>
+			{/if}
+
+			{#if ex.mistakes.length}
+				<section>
+					<h4>Typische Fehler</h4>
+					<div class="mistakes">
+						{#each ex.mistakes as m, i (i)}
+							<div>
+								<p class="small muted">{m.wrong}</p>
+								<p class="small">{m.fix}</p>
+							</div>
+						{/each}
+					</div>
+				</section>
+			{/if}
+
+			{#if ex.stop}
+				<section>
+					<h4 class="stop">Stopp, wenn</h4>
+					<p class="small">{ex.stop}</p>
+				</section>
 			{/if}
 		</div>
 	{/if}
@@ -79,22 +114,54 @@
 	}
 	.details {
 		display: grid;
-		gap: 12px;
+		gap: 18px;
 		padding-top: 4px;
+	}
+	section {
+		display: grid;
+		gap: 8px;
+		padding-top: 14px;
+		border-top: 0.5px solid var(--line);
+	}
+	h4 {
+		margin: 0;
+		font-size: 13px;
+		font-weight: 500;
+		color: var(--muted);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
 	}
 	.steps,
 	.cues {
 		margin: 0;
 		padding-left: 20px;
 		display: grid;
-		gap: 6px;
+		gap: 8px;
+		font-size: 16px;
+	}
+	.body {
+		margin: 0;
+		display: grid;
+		gap: 4px;
+	}
+	.body dt {
+		font-size: 15px;
+		color: var(--muted);
+		margin-top: 6px;
+	}
+	.body dt b {
+		color: var(--text);
+		font-weight: 600;
+	}
+	.body dd {
+		margin: 0;
+		font-size: 15px;
 	}
 	.mistakes {
 		display: grid;
-		gap: 6px;
+		gap: 12px;
 	}
-	.stop b {
+	.stop {
 		color: var(--yellow);
-		font-weight: 600;
 	}
 </style>

@@ -3,7 +3,7 @@
 Jim ist ein Trainingsbuch für intensive, effiziente Gym-Einheiten von etwa einer Stunde. Geplant und angepasst wird im Chat (Claude), der über einen eigenen Connector direkt in Jim liest und schreibt. Im Gym führt Jim dich Schritt für Schritt durch die Einheit.
 
 - **Einheit:** Aufwärmen, Supersätze ohne Leerlauf, Backyard-Runden (Pensum pro 5-Minuten-Uhr, Restzeit ist Pause), Fokus-Dehnen. Pausenuhr, Töne, Bildschirm bleibt an.
-- **Übungen:** Start- und Endfoto, fünf feste Körperpunkte (Füße, Bauch, Schultern, Hände, Atmung) mit kleiner fester Sprache, ein Fokus pro Satz, die ganze Anleitung einen Tipp tiefer. Neue Übungen öffnen automatisch die volle Karte.
+- **Übungen:** fünf feste Körperpunkte (Füße, Bauch, Schultern, Hände, Atmung) mit kleiner fester Sprache, ein Fokus pro Satz, die ganze Anleitung einen Tipp tiefer. Neue Übungen öffnen automatisch die volle Karte.
 - **Routinen:** Morgens beim Karteikartenlernen, abends für Ellbogen und Handgelenk. Ton-Takt, kein Blick aufs Handy nötig.
 - **Gelenke:** Schmerzampel vor und nach der Einheit und morgens. Der Chat passt den Plan an, wenn es gelb oder rot wird.
 - **Unterwegs:** Im Chat „Ich bin ab Montag Skifahren“ sagen, dann zeigt Jim das Heimprogramm.
@@ -76,7 +76,5 @@ tests/                 Datenbank-Tests
 Die frühere native iOS-Version liegt im Git-Tag `v1-ios`.
 
 ## Lizenz
-
-Übungsfotos aus [free-exercise-db](https://github.com/yuhonas/free-exercise-db), gemeinfrei (Unlicense).
 
 MIT

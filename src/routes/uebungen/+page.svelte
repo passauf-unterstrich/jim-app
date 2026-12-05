@@ -49,7 +49,6 @@
 			</a>
 		{/each}
 	</div>
-	<p class="tiny faint">Fotos: free-exercise-db, gemeinfrei (Unlicense).</p>
 </div>
 
 <style>

@@ -18,6 +18,14 @@ describe('content', () => {
 		}
 	});
 
+	it('describes every planned exercise completely', () => {
+		const thin = referencedIds(startPlan).filter((id) => {
+			const e = library.get(id)!;
+			return e.steps.length < 4 || !e.mistakes.length || !e.feel;
+		});
+		expect(thin).toEqual([]);
+	});
+
 	it('ends phases in order', () => {
 		const ends = startPlan.phases.map((p) => p.until_session);
 		expect([...ends].sort((a, b) => a - b)).toEqual(ends);
