@@ -1,5 +1,6 @@
 <script lang="ts">
-	// One exercise in two layers. At a glance: the body line and one focus.
+	// One exercise in two layers. At a glance: the idea (a picture in the head and
+	// the purpose), the body line and one focus.
 	// One tap deeper: everything, precisely, in a fixed order that never changes,
 	// so after a few times you know exactly where to look.
 	import type { ExerciseT } from '#shared/schema.ts';
@@ -20,8 +21,9 @@
 </script>
 
 <article class="card">
+	<p class="idea">{ex.idea}</p>
 	<BodyLine body={ex.body} />
-	<p class="focus">{focus}</p>
+	<p class="focus"><span class="muted">Achte auf:</span> {focus}</p>
 
 	<button class="more small" onclick={() => (more = !more)} aria-expanded={more}>
 		{more ? 'Schließen' : 'Genau erklärt'}
@@ -29,8 +31,6 @@
 
 	{#if more}
 		<div class="details">
-			<p class="muted">{ex.short}</p>
-
 			{#if ex.equipment}
 				<section>
 					<h4>Ausrüstung</h4>
@@ -100,10 +100,14 @@
 		display: grid;
 		gap: 14px;
 	}
-	.focus {
+	.idea {
 		font-size: 19px;
 		font-weight: 500;
 		line-height: 1.35;
+	}
+	.focus {
+		font-size: 16px;
+		line-height: 1.4;
 	}
 	.more {
 		justify-self: start;

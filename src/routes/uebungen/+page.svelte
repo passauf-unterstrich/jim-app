@@ -6,7 +6,7 @@
 	let query = $state('');
 	const list = $derived(
 		[...training.lib.values()]
-			.filter((e) => !query || `${e.name} ${e.short}`.toLowerCase().includes(query.toLowerCase()))
+			.filter((e) => !query || `${e.name} ${e.idea}`.toLowerCase().includes(query.toLowerCase()))
 			.sort((a, b) => a.name.localeCompare(b.name, 'de'))
 	);
 	const inPlan = $derived(
@@ -43,7 +43,7 @@
 			<a class="list-item" href="{resolve('/uebung')}?id={e.id}">
 				<div style="flex:1">
 					<div>{e.name}</div>
-					<div class="tiny muted">{e.short}</div>
+					<div class="tiny muted">{e.idea}</div>
 				</div>
 				{#if inPlan.has(e.id)}<span class="tiny muted">im Plan</span>{/if}
 			</a>

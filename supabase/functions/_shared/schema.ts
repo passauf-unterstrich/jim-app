@@ -86,6 +86,9 @@ export const Exercise = z.object({
 	per_side: z.boolean().default(false).describe('Done for each side; plan items inherit this'),
 	increment: z.number().min(0.5).max(20).optional().describe('Next weight step in kg'),
 	equipment: text(80).default(''),
+	idea: line(180).describe(
+		'The idea in one sentence: a picture in the head plus the purpose, e.g. "Wie ein Z am Boden sitzen: beide Knie im rechten Winkel. Dehnt die Hüfte von innen und außen." Shown first, big.'
+	),
 	short: line(200).describe('One sentence: what it is and why it is in the plan'),
 	body: Body,
 	focus: z
