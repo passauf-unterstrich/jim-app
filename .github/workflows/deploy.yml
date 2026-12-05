@@ -38,8 +38,13 @@ jobs:
             --data @"$RUNNER_TEMP/query.json" > /dev/null
       - name: Expose the jim schema to the Data API
         if: env.SUPABASE_ACCESS_TOKEN != ''
+        # A token without access to project settings cannot do this; then it is a
+        # one-time click in the dashboard (Project Settings → Data API → Exposed schemas).
         run: |
-          current=$(curl -sS --fail-with-body "$API/postgrest" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" | jq -r .db_schema)
+          if ! current=$(curl -sS --fail "$API/postgrest" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" | jq -r .db_schema); then
+            echo "::warning::Kein Zugriff auf die Data-API-Einstellungen. Bitte 'jim' einmalig im Dashboard unter Exposed schemas eintragen."
+            exit 0
+          fi
           if echo ",${current// /}," | grep -q ",jim,"; then
             echo "jim already exposed: $current"
           else
