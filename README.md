@@ -3,7 +3,7 @@
 Jim ist ein Trainingsbuch für intensive, effiziente Gym-Einheiten von etwa einer Stunde. Geplant und angepasst wird im Chat (Claude), der über einen eigenen Connector direkt in Jim liest und schreibt. Im Gym führt Jim dich Schritt für Schritt durch die Einheit.
 
 - **Einheit:** Aufwärmen, Supersätze ohne Leerlauf, Backyard-Runden (Pensum pro 5-Minuten-Uhr, Restzeit ist Pause), Fokus-Dehnen. Pausenuhr, Töne, Bildschirm bleibt an.
-- **Übungen:** bewegte Figur im Tempo der Übung, fünf feste Körperpunkte (Füße, Bauch, Schultern, Hände, Atmung) mit kleiner fester Sprache, ein Fokus pro Satz, die ganze Anleitung einen Tipp tiefer. Neue Übungen öffnen automatisch die volle Karte.
+- **Übungen:** Start- und Endfoto, fünf feste Körperpunkte (Füße, Bauch, Schultern, Hände, Atmung) mit kleiner fester Sprache, ein Fokus pro Satz, die ganze Anleitung einen Tipp tiefer. Neue Übungen öffnen automatisch die volle Karte.
 - **Routinen:** Morgens beim Karteikartenlernen, abends für Ellbogen und Handgelenk. Ton-Takt, kein Blick aufs Handy nötig.
 - **Gelenke:** Schmerzampel vor und nach der Einheit und morgens. Der Chat passt den Plan an, wenn es gelb oder rot wird.
 - **Unterwegs:** Im Chat „Ich bin ab Montag Skifahren“ sagen, dann zeigt Jim das Heimprogramm.
@@ -12,7 +12,7 @@ Jim ist ein Trainingsbuch für intensive, effiziente Gym-Einheiten von etwa eine
 
 ## Wie es gebaut ist
 
-Gleiche Architektur wie Jeff:
+Gleiche Architektur wie Jeff, im selben Supabase-Projekt:
 
 | Teil            | Technik                                                    | Läuft auf    |
 | --------------- | ---------------------------------------------------------- | ------------ |
@@ -29,14 +29,24 @@ Gleiche Architektur wie Jeff:
 
 `get_training`, `get_exercise`, `update_plan`, `upsert_exercise`, `log_session` (Training per Diktat), `log_checkin`, `set_away`, `log_measurement`, `update_profile`. Die Coach-Anleitung steht in `supabase/functions/_shared/coach.ts` und wird vom Connector mitgeschickt.
 
-## Einrichtung (ca. 15 Minuten)
+## Einrichtung
 
-Genau wie bei Jeff, mit einem eigenen Supabase-Projekt:
+Jim teilt sich das Supabase-Projekt mit Jeff, ohne dessen Daten zu berühren:
 
-1. **Supabase:** neues Projekt „jim“ anlegen. Project URL, Publishable Key und ein Access Token notieren.
-2. **GitHub:** Repository anlegen, unter Settings → Pages die Quelle auf GitHub Actions stellen. Secrets `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`; Variables `SUPABASE_PROJECT_REF`, `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_KEY`. Dann Actions → Deploy → Run workflow.
-3. **Supabase Auth:** Site URL und Redirect URL auf die Pages-Adresse, OAuth Server an (Authorization Path `/oauth/consent`, Dynamic Client Registration erlauben), eigenes Konto anlegen, neue Registrierungen ausschalten.
-4. **Chat verbinden:** In Jim unter Profil steht die Connector-Adresse und eine Anleitung.
+- Alle Tabellen liegen im eigenen Schema `jim` mit eigener Row Level Security. Das Schema `public` von Jeff bleibt unverändert (die Datenbank-Tests prüfen das).
+- `supabase/jim.sql` ist idempotent und wird bei jedem Deploy über die Supabase Management API angewendet, nicht als Migration. Jeffs Migrationsverlauf bleibt dadurch sauber.
+- Der Deploy ergänzt `jim` in den freigegebenen Schemas der Data API.
+- Der Chat-Connector ist die eigene Edge Function `jim-mcp`; Jeffs Funktion `mcp` bleibt unberührt.
+- Login und Chat-Freigabe laufen über dasselbe Supabase Auth wie Jeff: gleiches Konto, die Freigabeseite ist die von Jeff.
+
+Schritte:
+
+1. GitHub → Settings → Secrets and variables → Actions: Secret `SUPABASE_ACCESS_TOKEN`; Variables `SUPABASE_PROJECT_REF`, `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_KEY` (dieselben Werte wie bei Jeff). Pages-Quelle: GitHub Actions.
+2. Supabase → Authentication → URL Configuration: `https://NAME.github.io/jim-app/**` als zusätzliche Redirect URL.
+3. Actions → Deploy → Run workflow.
+4. In Claude einen eigenen Connector mit der Adresse aus dem Jim-Profil hinzufügen (`…/functions/v1/jim-mcp`).
+
+Ohne diese Werte läuft Jim als reine Geräte-App ohne Konto.
 
 ## Entwickeln
 
@@ -58,13 +68,15 @@ npm run test:db                 # Schema und RLS gegen ein lokales Postgres
 ```
 src/routes/            Heute, Einheit, Routine, Plan, Übungen, Verlauf, Profil, Login, OAuth-Freigabe
 src/lib/               Daten mit Offline-Ausgang, laufende Einheit, Figur, Töne
-supabase/functions/    mcp/ = Chat-Connector, _shared/ = Schema, Übungen, Startplan, Logik, Coach-Anleitung
-supabase/migrations/   Datenbank: Tabellen und RLS
+supabase/functions/    jim-mcp/ = Chat-Connector, _shared/ = Schema, Übungen, Startplan, Logik, Coach-Anleitung
+supabase/jim.sql       Datenbank: Schema jim, Tabellen und RLS (idempotent)
 tests/                 Datenbank-Tests
 ```
 
 Die frühere native iOS-Version liegt im Git-Tag `v1-ios`.
 
 ## Lizenz
+
+Übungsfotos aus [free-exercise-db](https://github.com/yuhonas/free-exercise-db), gemeinfrei (Unlicense).
 
 MIT

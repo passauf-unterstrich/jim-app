@@ -4,18 +4,21 @@
 	import type { ExerciseT } from '#shared/schema.ts';
 	import { STRESS } from '#shared/schema.ts';
 	import BodyLine from './BodyLine.svelte';
+	import Photos from './Photos.svelte';
 
 	let {
 		ex,
 		focusIndex = 0,
-		expanded = false
-	}: { ex: ExerciseT; focusIndex?: number; expanded?: boolean } = $props();
+		expanded = false,
+		photo = true
+	}: { ex: ExerciseT; focusIndex?: number; expanded?: boolean; photo?: boolean } = $props();
 
 	let more = $derived(expanded);
 	const focus = $derived(ex.focus[focusIndex % ex.focus.length]);
 </script>
 
 <article class="card">
+	{#if photo && ex.photo}<Photos id={ex.id} />{/if}
 	<BodyLine body={ex.body} />
 	<p class="focus">{focus}</p>
 

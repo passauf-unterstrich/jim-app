@@ -122,6 +122,7 @@
 			</button>
 
 			{#if grants.length}
+				<p class="tiny muted">Verbundene Chats gelten für Jim und Jeff gemeinsam.</p>
 				<div class="list">
 					{#each grants as g (g.client.id)}
 						<div class="list-item">

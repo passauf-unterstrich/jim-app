@@ -43,7 +43,7 @@
 	<form class="card" onsubmit={submit}>
 		<img src="{base}/icon.svg" alt="" width="64" height="64" />
 		<h1>Jim</h1>
-		<p class="muted">Dein Trainingsbuch.</p>
+		<p class="muted">Dein Trainingsbuch. Anmelden mit deinem Jeff-Konto.</p>
 
 		{#if configured}
 			<div class="segmented" role="group" aria-label="Anmeldeart">

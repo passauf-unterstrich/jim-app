@@ -10,6 +10,7 @@ export const EXERCISES: In[] = [
 	// ================================================================ warm-up
 	{
 		id: 'row-easy',
+		photo: true,
 		name: 'Rudern locker',
 		kind: 'time',
 		equipment: 'Rudergerät',
@@ -32,6 +33,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'row-sprint',
+		photo: true,
 		name: 'Rudern zügig',
 		kind: 'reps',
 		equipment: 'Rudergerät',
@@ -52,6 +54,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'bike-easy',
+		photo: true,
 		name: 'Rad locker',
 		kind: 'time',
 		equipment: 'Ergometer oder Spinning-Rad',
@@ -85,6 +88,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'arm-circles',
+		photo: true,
 		name: 'Schulterkreisen',
 		kind: 'reps',
 		short: 'Große Armkreise vorwärts und rückwärts. Die Schultern werden warm und frei.',
@@ -100,6 +104,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'worlds-greatest',
+		photo: true,
 		name: 'Weltgrößte Dehnung',
 		kind: 'reps',
 		short:
@@ -123,6 +128,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'cat-cow',
+		photo: true,
 		name: 'Katze und Kuh',
 		kind: 'reps',
 		short:
@@ -143,6 +149,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'glute-bridge',
+		photo: true,
 		name: 'Beckenheben',
 		kind: 'reps',
 		short: 'In Rückenlage das Becken heben. Weckt das Gesäß, dehnt die Hüftbeuger.',
@@ -258,6 +265,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'incline-pushup',
+		photo: true,
 		name: 'Liegestütz erhöht',
 		kind: 'reps',
 		equipment: 'Bank oder Multipresse-Stange',
@@ -279,6 +287,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'pushup',
+		photo: true,
 		name: 'Liegestütz',
 		kind: 'reps',
 		equipment: 'Kurzhanteln oder Liegestützgriffe',
@@ -297,6 +306,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'db-bench',
+		photo: true,
 		name: 'Kurzhantel-Bankdrücken',
 		kind: 'reps',
 		load: true,
@@ -328,6 +338,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'db-incline-press',
+		photo: true,
 		name: 'Schrägbankdrücken',
 		kind: 'reps',
 		load: true,
@@ -382,6 +393,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'cable-fly',
+		photo: true,
 		name: 'Kabel-Fliegende',
 		kind: 'reps',
 		load: true,
@@ -452,6 +464,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'lat-pulldown',
+		photo: true,
 		name: 'Latzug',
 		kind: 'reps',
 		load: true,
@@ -475,6 +488,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'chest-supported-row',
+		photo: true,
 		name: 'Brustgestütztes Rudern',
 		kind: 'reps',
 		load: true,
@@ -499,6 +513,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'cable-row',
+		photo: true,
 		name: 'Rudern am Kabel',
 		kind: 'reps',
 		load: true,
@@ -518,6 +533,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'face-pull',
+		photo: true,
 		name: 'Face Pull',
 		kind: 'reps',
 		load: true,
@@ -555,6 +571,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'band-pull-apart',
+		photo: true,
 		name: 'Band auseinanderziehen',
 		kind: 'reps',
 		equipment: 'Widerstandsband',
@@ -571,6 +588,7 @@ export const EXERCISES: In[] = [
 	// ================================================================ arms
 	{
 		id: 'hammer-curl',
+		photo: true,
 		name: 'Hammer-Curl',
 		kind: 'reps',
 		load: true,
@@ -614,6 +632,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'rope-pushdown',
+		photo: true,
 		name: 'Trizepsdrücken am Seil',
 		kind: 'reps',
 		load: true,
@@ -638,6 +657,7 @@ export const EXERCISES: In[] = [
 	// ================================================================ legs & hips
 	{
 		id: 'goblet-squat',
+		photo: true,
 		name: 'Goblet-Kniebeuge',
 		kind: 'reps',
 		load: true,
@@ -685,6 +705,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'db-rdl',
+		photo: true,
 		name: 'Rumänisches Kreuzheben',
 		kind: 'reps',
 		load: true,
@@ -728,6 +749,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'hip-thrust',
+		photo: true,
 		name: 'Hip Thrust',
 		kind: 'reps',
 		load: true,
@@ -747,6 +769,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'reverse-lunge',
+		photo: true,
 		name: 'Ausfallschritt rückwärts',
 		kind: 'reps',
 		per_side: true,
@@ -767,6 +790,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'step-up',
+		photo: true,
 		name: 'Aufsteiger',
 		kind: 'reps',
 		per_side: true,
@@ -803,6 +827,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'kb-swing',
+		photo: true,
 		name: 'Kettlebell-Swing',
 		kind: 'reps',
 		load: true,
@@ -830,6 +855,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'squat-bw',
+		photo: true,
 		name: 'Kniebeuge ohne Gewicht',
 		kind: 'reps',
 		short: 'Tiefe Kniebeuge mit Körpergewicht. Für zuhause und Runden.',
@@ -845,6 +871,7 @@ export const EXERCISES: In[] = [
 	// ================================================================ core
 	{
 		id: 'dead-bug',
+		photo: true,
 		name: 'Toter Käfer',
 		kind: 'reps',
 		per_side: true,
@@ -861,6 +888,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'pallof',
+		photo: true,
 		name: 'Pallof Press',
 		kind: 'reps',
 		per_side: true,
@@ -880,6 +908,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'side-plank',
+		photo: true,
 		name: 'Seitstütz',
 		kind: 'time',
 		per_side: true,
@@ -947,6 +976,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'wrist-eccentric',
+		photo: true,
 		name: 'Handgelenk langsam absenken',
 		kind: 'reps',
 		per_side: true,
@@ -982,6 +1012,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'kneeling-hip-flexor',
+		photo: true,
 		name: 'Kniender Hüftbeuger',
 		kind: 'time',
 		per_side: true,
@@ -1029,6 +1060,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'calf-wall',
+		photo: true,
 		name: 'Wade an der Wand',
 		kind: 'time',
 		per_side: true,

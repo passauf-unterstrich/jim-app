@@ -231,7 +231,7 @@ class Training {
 		for (const table of TABLES) {
 			this.#channel.on(
 				'postgres_changes',
-				{ event: '*', schema: 'public', table, filter: `user_id=eq.${userId}` },
+				{ event: '*', schema: 'jim', table, filter: `user_id=eq.${userId}` },
 				() => this.#reloadSoon(table)
 			);
 		}
@@ -360,8 +360,11 @@ class Training {
 							.eq('id', op.row.id as string)
 					: await supabase.from(op.table).upsert(op.row, { onConflict: op.conflict });
 				if (res.error) {
-					// Network trouble: keep the queue and try again later.
-					if (!res.error.code || res.error.message.includes('fetch')) break;
+					// Only a row the database rejects as invalid (Postgres class 22/23) is
+					// dropped. Anything else (offline, expired login, server not ready)
+					// keeps the queue, so nothing typed in the gym is ever lost.
+					const invalid = /^2[23]/.test(res.error.code ?? '');
+					if (!invalid) break;
 					notify(`Nicht gespeichert: ${res.error.message}`, 'error');
 				}
 				this.#outbox.shift();
