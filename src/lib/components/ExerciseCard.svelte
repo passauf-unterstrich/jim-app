@@ -6,12 +6,14 @@
 	import type { ExerciseT } from '#shared/schema.ts';
 	import { BODY, BODY_LABEL, BODY_POINTS } from '#shared/schema.ts';
 	import BodyLine from './BodyLine.svelte';
+	import Photos from './Photos.svelte';
 
 	let {
 		ex,
 		focusIndex = 0,
-		expanded = false
-	}: { ex: ExerciseT; focusIndex?: number; expanded?: boolean } = $props();
+		expanded = false,
+		photo = true
+	}: { ex: ExerciseT; focusIndex?: number; expanded?: boolean; photo?: boolean } = $props();
 
 	let more = $derived(expanded);
 	const focus = $derived(ex.focus[focusIndex % ex.focus.length]);
@@ -21,6 +23,7 @@
 </script>
 
 <article class="card">
+	{#if photo && ex.photo}<Photos id={ex.id} />{/if}
 	<p class="idea">{ex.idea}</p>
 	<BodyLine body={ex.body} />
 	<p class="focus"><span class="muted">Achte auf:</span> {focus}</p>

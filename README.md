@@ -77,4 +77,6 @@ Die frühere native iOS-Version liegt im Git-Tag `v1-ios`.
 
 ## Lizenz
 
+Übungsfotos (wo vorhanden) aus [free-exercise-db](https://github.com/yuhonas/free-exercise-db), gemeinfrei (Unlicense).
+
 MIT

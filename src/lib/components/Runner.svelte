@@ -9,6 +9,7 @@
 	import { unlockSound } from '#lib/sound.ts';
 	import { training } from '#lib/training.svelte.ts';
 	import ExerciseCard from './ExerciseCard.svelte';
+	import Photos from './Photos.svelte';
 	import Icon from './Icon.svelte';
 	import PainInput from './PainInput.svelte';
 
@@ -161,6 +162,7 @@
 						<h1>{name(step.item.exercise)}</h1>
 						<p class="muted">{target(step.item)}{step.item.note ? ` · ${step.item.note}` : ''}</p>
 					</div>
+					{#if e?.photo}<Photos id={e.id} />{/if}
 
 					{#if timed}
 						{@const total = itemSeconds(step.item)}
@@ -238,7 +240,12 @@
 						</button>
 					{/if}
 
-					{#if e}<ExerciseCard ex={e} focusIndex={step.r} expanded={timesDone(e.id) < 1 && !timed} />{/if}
+					{#if e}<ExerciseCard
+							ex={e}
+							focusIndex={step.r}
+							expanded={timesDone(e.id) < 1 && !timed}
+							photo={false}
+						/>{/if}
 
 					<div class="spread foot">
 						<span class="tiny muted">Danach: {nextLabel}</span>

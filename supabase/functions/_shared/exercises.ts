@@ -10,6 +10,7 @@ export const EXERCISES: In[] = [
 	// ================================================================ warm-up
 	{
 		id: 'row-easy',
+		photo: true,
 		idea: 'Wie ein Ruderer im Boot: Beine stoßen weg, dann ziehen die Arme. Macht den ganzen Körper warm.',
 		name: 'Rudern locker',
 		kind: 'time',
@@ -33,6 +34,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'row-sprint',
+		photo: true,
 		idea: 'Kurzer, kräftiger Ruder-Sprint: Beine drücken das Boot nach vorn. Bringt den Puls in den Runden hoch.',
 		name: 'Rudern zügig',
 		kind: 'reps',
@@ -54,6 +56,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'bike-easy',
+		photo: true,
 		idea: 'Locker radeln wie zum Bäcker. Puls leicht hoch, Gelenke ohne Last.',
 		name: 'Rad locker',
 		kind: 'time',
@@ -101,6 +104,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'arm-circles',
+		photo: true,
 		idea: 'Wie eine Windmühle mit gestreckten Armen. Die Schultern werden warm und frei.',
 		name: 'Schulterkreisen',
 		kind: 'reps',
@@ -124,6 +128,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'worlds-greatest',
+		photo: true,
 		idea: 'Großer Ausfallschritt, dann den Arm zur Decke aufdrehen wie ein Fenster öffnen. Hüfte und Brustwirbelsäule in einer Bewegung.',
 		name: 'Weltgrößte Dehnung',
 		kind: 'reps',
@@ -148,6 +153,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'cat-cow',
+		photo: true,
 		idea: 'Im Vierfüßlerstand abwechselnd Katzenbuckel und Hängebauch. Macht die Wirbelsäule beweglich.',
 		name: 'Katze und Kuh',
 		kind: 'reps',
@@ -176,6 +182,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'glute-bridge',
+		photo: true,
 		idea: 'Auf dem Rücken liegen und das Becken hochdrücken wie eine Brücke. Weckt das Gesäß.',
 		name: 'Beckenheben',
 		kind: 'reps',
@@ -316,6 +323,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'incline-pushup',
+		photo: true,
 		idea: 'Ein Liegestütz mit den Händen auf einer Bank. Je höher die Hände, desto leichter.',
 		name: 'Liegestütz erhöht',
 		kind: 'reps',
@@ -338,6 +346,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'pushup',
+		photo: true,
 		idea: 'Der klassische Liegestütz auf Griffen: Brett von Ferse bis Kopf, Brust runter, hochdrücken.',
 		name: 'Liegestütz',
 		kind: 'reps',
@@ -361,6 +370,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'db-bench',
+		photo: true,
 		idea: 'Auf der Bank liegen und zwei Hanteln von der Brust nach oben drücken. Die Kraftübung für die Brust.',
 		name: 'Kurzhantel-Bankdrücken',
 		kind: 'reps',
@@ -393,6 +403,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'db-incline-press',
+		photo: true,
 		idea: 'Wie Bankdrücken, aber die Bank ist schräg gestellt. Trifft die obere Brust.',
 		name: 'Schrägbankdrücken',
 		kind: 'reps',
@@ -470,6 +481,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'cable-fly',
+		photo: true,
 		idea: 'Zwischen zwei Seilzügen stehen und die Arme vor der Brust zusammenführen, als würdest du einen Baum umarmen. Brust in der Dehnung.',
 		name: 'Kabel-Fliegende',
 		kind: 'reps',
@@ -560,6 +572,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'lat-pulldown',
+		photo: true,
 		idea: 'Sitzend eine Stange von oben zur Brust ziehen, wie ein Klimmzug im Sitzen. Für einen breiten Rücken.',
 		name: 'Latzug',
 		kind: 'reps',
@@ -591,6 +604,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'chest-supported-row',
+		photo: true,
 		idea: 'Bäuchlings auf der Schrägbank liegen und zwei Hanteln zur Hüfte rudern. Rücken stark, unterer Rücken hat Pause.',
 		name: 'Brustgestütztes Rudern',
 		kind: 'reps',
@@ -616,6 +630,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'cable-row',
+		photo: true,
 		idea: 'Aufrecht sitzen und einen Griff zum Bauch ziehen, wie beim Rudern. Für den mittleren Rücken und eine gerade Haltung.',
 		name: 'Rudern am Kabel',
 		kind: 'reps',
@@ -645,6 +660,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'face-pull',
+		photo: true,
 		idea: 'Ein Seil zum Gesicht ziehen und die Hände auseinander, als würdest du deine Muskeln zeigen. Für gesunde Schultern.',
 		name: 'Face Pull',
 		kind: 'reps',
@@ -689,6 +705,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'band-pull-apart',
+		photo: true,
 		idea: 'Ein Band vor der Brust auseinanderziehen, bis es die Brust berührt. Hintere Schulter, überall machbar.',
 		name: 'Band auseinanderziehen',
 		kind: 'reps',
@@ -709,6 +726,7 @@ export const EXERCISES: In[] = [
 	// ================================================================ arms
 	{
 		id: 'hammer-curl',
+		photo: true,
 		idea: 'Hanteln hochbeugen, die Daumen zeigen nach oben wie beim Hammer halten. Bizeps, schonend für Ellbogen.',
 		name: 'Hammer-Curl',
 		kind: 'reps',
@@ -757,6 +775,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'rope-pushdown',
+		photo: true,
 		idea: 'Ein Seil am Kabelzug von der Brust nach unten drücken und unten auseinanderziehen. Für die Rückseite des Oberarms.',
 		name: 'Trizepsdrücken am Seil',
 		kind: 'reps',
@@ -782,6 +801,7 @@ export const EXERCISES: In[] = [
 	// ================================================================ legs & hips
 	{
 		id: 'goblet-squat',
+		photo: true,
 		idea: 'Eine Hantel wie einen Pokal vor der Brust halten und tief in die Hocke setzen. Beine und Rumpf.',
 		name: 'Goblet-Kniebeuge',
 		kind: 'reps',
@@ -835,6 +855,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'db-rdl',
+		photo: true,
 		idea: 'Po nach hinten schieben, als wolltest du mit dem Hintern eine Tür zumachen, Hanteln gleiten an den Beinen runter. Beinrückseite und Gesäß.',
 		name: 'Rumänisches Kreuzheben',
 		kind: 'reps',
@@ -883,6 +904,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'hip-thrust',
+		photo: true,
 		idea: 'Schultern auf der Bank, Gewicht auf der Hüfte, Becken hochdrücken wie eine Brücke. Das stärkste Gesäß-Training.',
 		name: 'Hip Thrust',
 		kind: 'reps',
@@ -907,6 +929,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'reverse-lunge',
+		photo: true,
 		idea: 'Einen großen Schritt nach hinten machen und tief sinken, bis das hintere Knie fast den Boden berührt. Beine und Balance.',
 		name: 'Ausfallschritt rückwärts',
 		kind: 'reps',
@@ -935,6 +958,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'step-up',
+		photo: true,
 		idea: 'Auf eine Box steigen wie auf eine hohe Treppenstufe, nur das obere Bein drückt. Beine für die Runden.',
 		name: 'Aufsteiger',
 		kind: 'reps',
@@ -989,6 +1013,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'kb-swing',
+		photo: true,
 		idea: 'Die Kettlebell zwischen den Beinen nach hinten schwingen und mit einem Hüftstoß nach vorn schießen. Puls und Gesäß.',
 		name: 'Kettlebell-Swing',
 		kind: 'reps',
@@ -1017,6 +1042,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'squat-bw',
+		photo: true,
 		idea: 'Tiefe Kniebeuge ohne Gewicht, Arme nach vorn. Für zuhause und die Runden.',
 		name: 'Kniebeuge ohne Gewicht',
 		kind: 'reps',
@@ -1040,6 +1066,7 @@ export const EXERCISES: In[] = [
 	// ================================================================ core
 	{
 		id: 'dead-bug',
+		photo: true,
 		idea: 'Auf dem Rücken wie ein Käfer, Arme und Beine in der Luft, dann diagonal Arm und Bein strecken. Bauchspannung ohne Hohlkreuz.',
 		name: 'Toter Käfer',
 		kind: 'reps',
@@ -1064,6 +1091,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'pallof',
+		photo: true,
 		idea: 'Seitlich zum Kabelzug den Griff vor der Brust wegdrücken, ohne dich mitdrehen zu lassen. Bauch, der Drehung widersteht.',
 		name: 'Pallof Press',
 		kind: 'reps',
@@ -1088,6 +1116,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'side-plank',
+		photo: true,
 		idea: 'Seitlich auf dem Unterarm, die Hüfte hoch wie ein Brett. Seitlicher Bauch.',
 		name: 'Seitstütz',
 		kind: 'time',
@@ -1183,6 +1212,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'wrist-eccentric',
+		photo: true,
 		idea: 'Mit der anderen Hand hochheben, allein ganz langsam absenken. Baut die Sehnen am Unterarm wieder auf.',
 		name: 'Handgelenk langsam absenken',
 		kind: 'reps',
@@ -1231,6 +1261,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'kneeling-hip-flexor',
+		photo: true,
 		idea: 'Wie beim Heiratsantrag knien, Gesäß anspannen, Becken leicht nach vorn. Dehnt die Hüfte vom vielen Sitzen.',
 		name: 'Kniender Hüftbeuger',
 		kind: 'time',
@@ -1299,6 +1330,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'calf-wall',
+		photo: true,
 		idea: 'Fußspitze an die Wand, Ferse unten, Hüfte zur Wand. Dehnt die Wade.',
 		name: 'Wade an der Wand',
 		kind: 'time',

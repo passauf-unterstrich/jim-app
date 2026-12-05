@@ -1,0 +1,59 @@
+<script lang="ts">
+	// Start and end position as two real photos that fade into each other.
+	// Black and white so they sit calmly in the dark interface.
+	import { resolve } from '$app/paths';
+
+	const base = resolve('/').replace(/\/$/, '');
+
+	let { id }: { id: string } = $props();
+	let end = $state(false);
+	let paused = $state(false);
+
+	$effect(() => {
+		if (paused) return;
+		const t = setInterval(() => (end = !end), 1600);
+		return () => clearInterval(t);
+	});
+</script>
+
+<button class="photos" onclick={() => (paused = !paused)} aria-label={paused ? 'Abspielen' : 'Anhalten'}>
+	<img src="{base}/photos/{id}/0.jpg" alt="Startposition" loading="lazy" />
+	<img src="{base}/photos/{id}/1.jpg" alt="Endposition" loading="lazy" class="top" class:show={end} />
+	<span class="label tiny">{end ? 'Ende' : 'Start'}</span>
+</button>
+
+<style>
+	.photos {
+		position: relative;
+		display: block;
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		border-radius: 12px;
+		overflow: hidden;
+		background: var(--fill);
+	}
+	img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: grayscale(1) contrast(1.05) brightness(0.9);
+	}
+	.top {
+		opacity: 0;
+		transition: opacity 0.5s ease;
+	}
+	.top.show {
+		opacity: 1;
+	}
+	.label {
+		position: absolute;
+		left: 10px;
+		bottom: 8px;
+		padding: 2px 8px;
+		border-radius: 999px;
+		background: rgba(0, 0, 0, 0.6);
+		color: var(--text);
+	}
+</style>
