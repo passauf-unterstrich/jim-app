@@ -48,10 +48,13 @@ jobs:
           if echo ",${current// /}," | grep -q ",jim,"; then
             echo "jim already exposed: $current"
           else
-            curl -sS --fail-with-body -X PATCH "$API/postgrest" \
+            if curl -sS --fail -X PATCH "$API/postgrest" \
               -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
-              --data "$(jq -n --arg s "$current, jim" '{db_schema: $s}')" > /dev/null
-            echo "exposed: $current, jim"
+              --data "$(jq -n --arg s "$current, jim" '{db_schema: $s}')" > /dev/null; then
+              echo "exposed: $current, jim"
+            else
+              echo "::warning::Darf die Data-API-Einstellungen nicht ändern. Bitte 'jim' einmalig im Dashboard unter Exposed schemas eintragen (aktuell: $current)."
+            fi
           fi
       - name: Deploy chat connector
         if: env.SUPABASE_ACCESS_TOKEN != ''
