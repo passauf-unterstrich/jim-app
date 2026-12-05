@@ -60,7 +60,7 @@ jobs:
         if: env.SUPABASE_ACCESS_TOKEN != ''
         run: |
           npm ci
-          npx supabase functions deploy jim-mcp --remote="$PROJECT_REF" --no-verify-jwt
+          npx supabase functions deploy jim-mcp --remote="$PROJECT_REF" --no-verify-jwt --yes
 
   # The app itself: static files on GitHub Pages.
   pages:
