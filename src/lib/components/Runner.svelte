@@ -8,7 +8,6 @@
 	import { itemSeconds, live } from '#lib/live.svelte.ts';
 	import { unlockSound } from '#lib/sound.ts';
 	import { training } from '#lib/training.svelte.ts';
-	import BodyLine from './BodyLine.svelte';
 	import ExerciseCard from './ExerciseCard.svelte';
 	import Icon from './Icon.svelte';
 	import PainInput from './PainInput.svelte';
@@ -54,6 +53,9 @@
 		reps = prev?.reps ?? prevRound?.reps ?? (range ? range[range.length - 1] : undefined);
 		weight = prev?.weight ?? prevRound?.weight ?? live.suggestion(step.item).weight;
 	});
+
+	// Backyard: which quota item shows its full explanation.
+	let openInfo = $state<number | null>(null);
 
 	const nextStep = $derived(s ? live.steps[s.step + 1] : undefined);
 	const nextLabel = $derived.by(() => {
@@ -274,23 +276,40 @@
 						{#each step.block.items as it, i (i)}
 							{@const on = s.ticked.includes(i)}
 							{@const qe = ex(it.exercise)}
-							<button
-								class="list-item"
-								class:on
-								onclick={() => live.toggleQuota(i)}
-								disabled={s.clockAt == null}
-							>
-								<span class="tick" class:on>
-									{#if on}<Icon name="check" size={18} />{/if}
-								</span>
-								<span class="q">
-									<span class="qn">
-										{it.reps ?? ''}
-										{name(it.exercise)}{it.weight ? ` · ${it.weight} kg` : ''}
-									</span>
-									{#if qe && !on}<span class="tiny muted">{qe.focus[0]}</span>{/if}
-								</span>
-							</button>
+							<div class="qrow">
+								<div class="qline">
+									<button
+										class="list-item"
+										class:on
+										onclick={() => live.toggleQuota(i)}
+										disabled={s.clockAt == null}
+									>
+										<span class="tick" class:on>
+											{#if on}<Icon name="check" size={18} />{/if}
+										</span>
+										<span class="q">
+											<span class="qn">
+												{it.reps ?? ''}
+												{name(it.exercise)}{it.weight ? ` · ${it.weight} kg` : ''}
+											</span>
+											{#if qe && !on && openInfo !== i}<span class="tiny muted">{qe.focus[0]}</span>{/if}
+										</span>
+									</button>
+									{#if qe}
+										<button
+											class="icon-btn"
+											aria-label="{qe.name} genau erklärt"
+											aria-expanded={openInfo === i}
+											onclick={() => (openInfo = openInfo === i ? null : i)}
+										>
+											<Icon name="info" size={20} />
+										</button>
+									{/if}
+								</div>
+								{#if qe && openInfo === i}
+									<div class="qcard"><ExerciseCard ex={qe} expanded /></div>
+								{/if}
+							</div>
 						{/each}
 					</div>
 					{#if s.clockAt == null}
@@ -302,21 +321,6 @@
 						<p class="tiny muted num">
 							Bisher: {times.map((t) => (t == null ? 'nicht geschafft' : clock(t))).join(' · ')}
 						</p>
-					{/if}
-					{#if s.clockAt == null && step.r === 0}
-						<details class="howto">
-							<summary class="small muted">Übungen ansehen</summary>
-							{#each step.block.items as it, i (i)}
-								{@const qe = ex(it.exercise)}
-								{#if qe}
-									<div class="howto-item">
-										<h3>{qe.name}</h3>
-										<BodyLine body={qe.body} />
-										<p class="small">{qe.focus.join(' ')}</p>
-									</div>
-								{/if}
-							{/each}
-						</details>
 					{/if}
 					<div class="spread foot">
 						<span class="tiny muted">Danach: {nextLabel}</span>
@@ -487,18 +491,16 @@
 	.list-item.on .qn {
 		color: var(--faint);
 	}
-	.howto {
-		border-top: 0.5px solid var(--line);
-		padding-top: 12px;
+	.qline {
+		display: flex;
+		align-items: center;
+		gap: 4px;
 	}
-	.howto summary {
-		cursor: pointer;
+	.qline .list-item {
+		flex: 1;
 	}
-	.howto-item {
-		display: grid;
-		gap: 6px;
-		padding: 14px 0;
-		border-bottom: 0.5px solid var(--line);
+	.qcard {
+		padding: 0 0 18px 44px;
 	}
 	.effort {
 		display: grid;

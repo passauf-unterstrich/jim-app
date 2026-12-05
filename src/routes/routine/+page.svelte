@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import type { WorkoutT } from '#shared/schema.ts';
-	import BodyLine from '#lib/components/BodyLine.svelte';
+	import ExerciseCard from '#lib/components/ExerciseCard.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Runner from '#lib/components/Runner.svelte';
 	import { live } from '#lib/live.svelte.ts';
@@ -53,10 +53,7 @@
 							{it.seconds ? `${it.seconds} s` : `${it.reps} ×`}{sides ? ' je Seite' : ''}
 						</span>
 					</div>
-					{#if ex}
-						<p class="small">{ex.focus[0]}</p>
-						<BodyLine body={ex.body} />
-					{/if}
+					{#if ex}<ExerciseCard {ex} />{/if}
 					{#if it.note}<p class="tiny muted">{it.note}</p>{/if}
 				</li>
 			{/each}

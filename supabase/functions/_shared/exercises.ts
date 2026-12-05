@@ -241,9 +241,14 @@ export const EXERCISES: In[] = [
 		body: { feet: 'federnd', core: 'aktiv', shoulders: 'locker', breath: 'frei' },
 		focus: ['Leise landen, auf den Fußballen.'],
 		steps: [
-			'Füße zusammen, Arme unten.',
-			'Springend Beine grätschen und Arme über den Kopf.',
-			'Zurück und weiter im lockeren Rhythmus.'
+			'Aufrecht hinstellen, Füße zusammen, Arme seitlich am Körper.',
+			'Leicht abspringen, die Beine etwas weiter als schulterbreit grätschen und gleichzeitig die Arme seitlich über den Kopf führen.',
+			'Wieder abspringen, Beine zusammen, Arme zurück an den Körper.',
+			'Locker und rhythmisch weiter, leise auf den Fußballen landen.'
+		],
+		feel: 'Puls, Waden, Schultern.',
+		mistakes: [
+			{ wrong: 'Laut auf den Fersen landen.', fix: 'Auf den Fußballen landen, Knie leicht gebeugt.' }
 		],
 		stress: ['impact']
 	},
@@ -332,6 +337,10 @@ export const EXERCISES: In[] = [
 			'Hochdrücken, oben Schulterblätter weit.'
 		],
 		feel: 'Brust, Schulter vorn, Trizeps, Bauch.',
+		mistakes: [
+			{ wrong: 'Hüfte hängt durch.', fix: 'Gesäß und Bauch fest, Körper ein Brett.' },
+			{ wrong: 'Ellbogen 90° zur Seite.', fix: 'Ellbogen etwa 45° schräg nach hinten.' }
+		],
 		stress: ['wrist_ext', 'elbow'],
 		easier: 'knee-pushup'
 	},
@@ -422,9 +431,21 @@ export const EXERCISES: In[] = [
 		body: { feet: 'verwurzelt', core: 'aktiv', shoulders: 'hoch', hands: 'gerade', breath: 'kraft' },
 		focus: ['Hüfte hoch wie ein umgedrehtes V.', 'Kopf vor die Hände, nicht zwischen.'],
 		steps: [
-			'Liegestützposition, Füße Richtung Hände laufen, Hüfte hoch.',
-			'Ellbogen beugen, Kopf vor die Hände senken.',
-			'Zurückdrücken.'
+			'In die Liegestützposition gehen, Hände schulterbreit, am besten auf Griffen oder Fäusten.',
+			'Mit den Füßen Richtung Hände laufen, bis die Hüfte hoch steht und der Körper ein umgedrehtes V bildet.',
+			'Ellbogen beugen und den Kopf vor den Händen Richtung Boden senken, Ellbogen zeigen schräg nach hinten.',
+			'Kurz vor dem Boden kraftvoll zurück nach oben drücken, bis die Arme gestreckt sind.'
+		],
+		feel: 'Schultern, Trizeps.',
+		mistakes: [
+			{
+				wrong: 'Hüfte sinkt ab, es wird ein normaler Liegestütz.',
+				fix: 'Hüfte bleibt hoch, Füße näher an die Hände.'
+			},
+			{
+				wrong: 'Kopf zwischen die Hände senken.',
+				fix: 'Kopf landet vor den Händen, so entsteht ein Dreieck.'
+			}
 		],
 		stress: ['wrist_ext', 'overhead']
 	},
@@ -503,9 +524,15 @@ export const EXERCISES: In[] = [
 		body: { core: 'aktiv', shoulders: 'gesetzt', hands: 'haken', breath: 'frei' },
 		focus: ['5 s ablassen, gleichmäßig.'],
 		steps: [
-			'Mit Box in die obere Position springen, Kinn über der Stange.',
-			'In 5 s gleichmäßig ablassen.',
-			'Absteigen, neu ansetzen.'
+			'Eine Box unter die Klimmzugstange stellen.',
+			'Stange mit neutralem oder schulterbreitem Griff fassen und mit Hilfe der Box in die obere Position springen, Kinn über der Stange.',
+			'Schultern unten halten, Bauch aktiv.',
+			'In 5 Sekunden gleichmäßig nach unten ablassen, bis die Arme lang sind.',
+			'Auf die Box steigen und neu ansetzen.'
+		],
+		feel: 'Breiter Rücken, Bizeps.',
+		mistakes: [
+			{ wrong: 'Oben loslassen und fallen.', fix: 'Gleichmäßig ablassen, lieber weniger Wiederholungen.' }
 		],
 		stress: ['grip', 'elbow']
 	},
@@ -626,6 +653,11 @@ export const EXERCISES: In[] = [
 			'Brust zur Kante ziehen, Schulterblätter zusammen.',
 			'Langsam ablassen.'
 		],
+		feel: 'Rücken zwischen den Schulterblättern, Bizeps.',
+		mistakes: [
+			{ wrong: 'Hüfte hängt durch.', fix: 'Gesäß fest, Körper gerade wie ein Brett.' },
+			{ wrong: 'Tisch wackelt.', fix: 'Nur an einem sehr stabilen Tisch, sonst lieber Band-Übungen.' }
+		],
 		stress: ['grip']
 	},
 	{
@@ -637,10 +669,13 @@ export const EXERCISES: In[] = [
 		body: { feet: 'verwurzelt', core: 'aktiv', shoulders: 'gesetzt', hands: 'locker', breath: 'kraft' },
 		focus: ['Arme gestreckt, Band bis zur Brust.'],
 		steps: [
-			'Band schulterbreit vor der Brust, Arme gestreckt.',
-			'Auseinanderziehen, bis das Band die Brust berührt.',
-			'Langsam zurück.'
-		]
+			'Aufrecht stehen, Widerstandsband schulterbreit mit beiden Händen greifen.',
+			'Arme gestreckt auf Schulterhöhe vor dem Körper halten.',
+			'Band auseinanderziehen, bis es die Brust berührt. Schulterblätter kommen dabei zusammen.',
+			'Langsam und kontrolliert zurück nach vorn.'
+		],
+		feel: 'Hintere Schulter, zwischen den Schulterblättern.',
+		mistakes: [{ wrong: 'Schultern ziehen hoch.', fix: 'Schultern unten lassen, nur die Arme öffnen sich.' }]
 	},
 
 	// ================================================================ arms
@@ -681,10 +716,13 @@ export const EXERCISES: In[] = [
 		body: { feet: 'verwurzelt', core: 'aktiv', shoulders: 'gesetzt', hands: 'gerade', breath: 'kraft' },
 		focus: ['Ellbogen am Körper, langsam zurück.'],
 		steps: [
-			'Auf das Band stellen, Enden greifen, Daumen nach vorn.',
-			'Hochbeugen, Ellbogen bleiben am Körper.',
-			'Langsam ablassen.'
+			'Mit beiden Füßen mittig auf das Band stellen.',
+			'Die Enden greifen, Daumen zeigen nach vorn, Arme hängen gestreckt.',
+			'Ellbogen an die Seiten, dann die Hände Richtung Schultern hochbeugen.',
+			'In 3 Sekunden ablassen, bis die Arme gestreckt sind.'
 		],
+		feel: 'Bizeps, Unterarm.',
+		mistakes: [{ wrong: 'Mit dem Oberkörper Schwung holen.', fix: 'Oberkörper still, Bauch aktiv.' }],
 		stress: ['elbow']
 	},
 	{
@@ -800,10 +838,13 @@ export const EXERCISES: In[] = [
 		body: { feet: 'verwurzelt', core: 'aktiv', shoulders: 'gesetzt', breath: 'frei' },
 		focus: ['Becken bleibt gerade, nicht aufdrehen.'],
 		steps: [
-			'Auf einem Bein stehen, Knie leicht gebeugt.',
-			'Oberkörper nach vorn, hinteres Bein lang nach hinten.',
-			'Bis waagerecht, zurück.'
-		]
+			'Auf einem Bein stehen, Knie leicht gebeugt, das andere Bein locker daneben.',
+			'Hüfte nach hinten schieben und den Oberkörper nach vorn kippen. Das freie Bein geht gestreckt nach hinten, Oberkörper und Bein bleiben eine Linie.',
+			'Bis der Oberkörper etwa waagerecht ist oder es hinten im Oberschenkel deutlich zieht.',
+			'Über das Gesäß des Standbeins wieder aufrichten. Nach allen Wiederholungen Seite wechseln.'
+		],
+		feel: 'Gesäß und Beinrückseite des Standbeins.',
+		mistakes: [{ wrong: 'Becken dreht nach außen auf.', fix: 'Beide Hüftknochen zeigen zum Boden.' }]
 	},
 	{
 		id: 'hip-thrust',
@@ -1011,9 +1052,14 @@ export const EXERCISES: In[] = [
 		body: { feet: 'verwurzelt', core: 'fest', shoulders: 'gesetzt', breath: 'frei' },
 		focus: ['Hüfte hoch, Körper eine Linie.'],
 		steps: [
-			'Seitlich auf den Unterarm, Ellbogen unter der Schulter.',
-			'Hüfte heben, bis der Körper gerade ist.',
-			'Halten, ruhig atmen.'
+			'Auf die Seite legen, Ellbogen direkt unter der Schulter, Unterarm nach vorn.',
+			'Beine gestreckt übereinander oder unteres Knie gebeugt für die leichtere Version.',
+			'Hüfte anheben, bis Kopf, Hüfte und Füße eine gerade Linie bilden.',
+			'Halten und ruhig atmen, dann Seite wechseln.'
+		],
+		feel: 'Seitlicher Bauch.',
+		mistakes: [
+			{ wrong: 'Hüfte sackt ab.', fix: 'Hüfte aktiv zur Decke schieben oder unteres Knie absetzen.' }
 		]
 	},
 
@@ -1104,6 +1150,10 @@ export const EXERCISES: In[] = [
 			'Danach mit Handfläche oben wiederholen.'
 		],
 		feel: 'Unterarm.',
+		mistakes: [
+			{ wrong: 'Absenken zu schnell.', fix: 'Langsam bis 4 zählen.' },
+			{ wrong: 'Zu schweres Gewicht.', fix: 'Start mit 2 kg, es darf nicht über 3 von 10 wehtun.' }
+		],
 		stop: 'Schmerz über 3 von 10.'
 	},
 

@@ -18,11 +18,10 @@ describe('content', () => {
 		}
 	});
 
-	it('describes every planned exercise completely', () => {
-		const thin = referencedIds(startPlan).filter((id) => {
-			const e = library.get(id)!;
-			return e.steps.length < 4 || !e.mistakes.length || !e.feel;
-		});
+	it('describes every exercise completely', () => {
+		const thin = [...library.values()]
+			.filter((e) => e.steps.length < 4 || !e.mistakes.length || !e.feel)
+			.map((e) => e.id);
 		expect(thin).toEqual([]);
 	});
 
