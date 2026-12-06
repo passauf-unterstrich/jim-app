@@ -115,7 +115,7 @@
 			{#each plan.routines as r (r.id)}
 				{@const ok = training.checkin(today, r.id)}
 				<a class="list-item" href="{resolve('/routine')}?id={r.id}">
-					<Icon name={r.id === 'morning' ? 'sun' : 'moon'} />
+					<Icon name={r.id === 'morning' ? 'sun' : r.id === 'evening' ? 'moon' : 'today'} />
 					<div style="flex:1">
 						<div>{r.title}</div>
 						<div class="tiny muted">{r.when} · {routineMinutes(r)} min</div>

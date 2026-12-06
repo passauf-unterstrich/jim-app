@@ -1237,6 +1237,77 @@ export const EXERCISES: In[] = [
 
 	// ================================================================ mobility & stretching
 	{
+		id: 'finger-glides',
+		idea: 'Die Finger nacheinander in fünf Formen bringen: gestreckt, Haken, Faust, gerade Faust, Tisch. Lässt die Sehnen sanft gleiten, gut für steife Finger.',
+		name: 'Sehnengleiten Finger',
+		kind: 'time',
+		short: 'Fünf Handpositionen langsam nacheinander. Mobilisiert Fingersehnen und -gelenke ohne Last.',
+		body: { shoulders: 'locker', hands: 'gerade', breath: 'frei' },
+		focus: ['Jede Position 3 s halten, ganz bewusst.', 'Der verletzte Finger darf langsamer sein.'],
+		steps: [
+			'Unterarm aufrecht, Handgelenk gerade, Finger gestreckt und zusammen.',
+			'Haken: nur die vorderen zwei Fingerglieder einrollen, die Knöchel bleiben gerade. 3 s.',
+			'Faust: alle Finger komplett einrollen, Daumen außen. 3 s.',
+			'Gerade Faust: Fingerspitzen berühren den Handballen, die vorderen Glieder bleiben gestreckt. 3 s.',
+			'Tisch: Finger gestreckt, nur in den Knöcheln 90° beugen. 3 s. Dann wieder von vorn, beide Hände.'
+		],
+		feel: 'Leichtes Ziehen in Fingern und Handfläche.',
+		mistakes: [
+			{ wrong: 'Schnell durchklappen.', fix: 'Langsam, jede Position klar erkennbar.' },
+			{
+				wrong: 'In den Schmerz drücken.',
+				fix: 'Nur so weit, wie es angenehm geht. Die Beweglichkeit kommt mit der Zeit.'
+			}
+		],
+		stop: 'Stechender Schmerz oder Schwellung im Finger.'
+	},
+	{
+		id: 'wrist-rocks',
+		idea: 'Im Vierfüßlerstand die Handflächen flach am Boden und den Körper sanft vor und zurück wiegen. Holt die Streckung im Handgelenk Stück für Stück zurück.',
+		name: 'Handgelenk wiegen',
+		kind: 'reps',
+		short:
+			'Kontrollierte Last auf die gestreckten Handgelenke, in kleinen Schritten. Rehab für alte Handgelenkverletzungen.',
+		body: { core: 'aktiv', shoulders: 'weit', hands: 'gerade', breath: 'frei' },
+		focus: ['Nur so weit nach vorn, wie es angenehm zieht.', 'Jede Woche ein kleines Stück weiter.'],
+		steps: [
+			'Vierfüßlerstand, Hände schulterbreit flach am Boden, Finger zeigen nach vorn, Knie unter der Hüfte.',
+			'Langsam das Gewicht nach vorn verlagern, die Schultern wandern vor die Hände. Die Handballen bleiben am Boden.',
+			'Am Punkt, wo es im Handgelenk zieht, 2 s bleiben.',
+			'Zurück nach hinten Richtung Fersen. Danach mit den Fingern nach hinten gedreht wiederholen, ganz vorsichtig.'
+		],
+		feel: 'Ziehen auf der Innenseite von Handgelenk und Unterarm.',
+		mistakes: [
+			{ wrong: 'Handballen heben ab.', fix: 'Weniger weit nach vorn, der Ballen bleibt unten.' },
+			{ wrong: 'Ruckartig wiegen.', fix: 'Langsam, 2 s nach vorn, 2 s zurück.' }
+		],
+		stop: 'Stechen im Handgelenk. Dann auf Fäusten weitermachen oder auslassen.',
+		stress: ['wrist_ext']
+	},
+	{
+		id: 'squat-jump',
+		idea: 'Tief in die Kniebeuge, dann explosiv nach oben springen und weich landen. Puls hoch, Beine schnell.',
+		name: 'Kniebeuge mit Sprung',
+		kind: 'reps',
+		short: 'Kniebeuge mit Strecksprung. Macht die Runden zuhause deutlich härter.',
+		body: { feet: 'federnd', core: 'aktiv', shoulders: 'locker', breath: 'kraft' },
+		focus: ['Leise landen, Knie über den Zehen.', 'Landung geht direkt in die nächste Kniebeuge.'],
+		steps: [
+			'Füße schulterbreit, Arme vor der Brust.',
+			'In eine halbe bis tiefe Kniebeuge sinken.',
+			'Explosiv nach oben springen, die Arme schwingen nach unten hinten.',
+			'Weich auf den Fußballen landen, Knie federn ab und gehen direkt in die nächste Kniebeuge.'
+		],
+		feel: 'Oberschenkel, Gesäß, Puls.',
+		mistakes: [
+			{ wrong: 'Laut und steif landen.', fix: 'Leise auf den Fußballen, Knie weich.' },
+			{ wrong: 'Knie fallen bei der Landung nach innen.', fix: 'Knie aktiv über die Zehen.' }
+		],
+		stop: 'Schmerz im Knie oder Sprunggelenk. Dann normale Kniebeugen.',
+		stress: ['impact'],
+		easier: 'squat-bw'
+	},
+	{
 		id: 'deep-squat-hold',
 		idea: 'So tief hocken wie ein Kind beim Spielen und dort bleiben. Hüfte, Sprunggelenk und Rücken.',
 		name: 'Tiefe Hocke',

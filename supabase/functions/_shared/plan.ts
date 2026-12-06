@@ -292,6 +292,25 @@ export const START_PLAN: In = {
 			]
 		},
 		{
+			id: 'between',
+			title: 'Zwischendurch',
+			when: 'Im Zimmer, ohne Geräte, ca. 15 Minuten',
+			note: 'Erst Ellbogen, Handgelenk und Finger, dann der ganze Körper. Jede Woche ein bisschen tiefer oder länger halten, so erarbeitest du dir die Beweglichkeit.',
+			items: [
+				{ exercise: 'wrist-prep', seconds: 60 },
+				{ exercise: 'finger-glides', seconds: 60 },
+				{ exercise: 'wrist-iso', seconds: 45, note: 'Ohne Gewicht: mit der anderen Hand dagegen drücken' },
+				{ exercise: 'forearm-flexor-stretch', seconds: 45 },
+				{ exercise: 'elbow-ext-door', seconds: 45 },
+				{ exercise: 'wrist-rocks', reps: '10' },
+				{ exercise: 'worlds-greatest', reps: '5' },
+				{ exercise: 'deep-squat-hold', seconds: 60 },
+				{ exercise: 'couch-stretch', seconds: 60 },
+				{ exercise: 'pails-hip', seconds: 60 },
+				{ exercise: 'open-book', reps: '6' }
+			]
+		},
+		{
 			id: 'evening',
 			title: 'Abends',
 			when: 'Vor dem Schlafen',
@@ -311,7 +330,7 @@ export const START_PLAN: In = {
 	away: {
 		id: 'U',
 		title: 'Unterwegs',
-		subtitle: 'Ohne Geräte, etwa 25 Minuten',
+		subtitle: 'Ohne Geräte, etwa 25 Minuten. Dehnen machst du separat.',
 		minutes: 25,
 		blocks: [
 			{
@@ -319,31 +338,24 @@ export const START_PLAN: In = {
 				title: 'Aufwärmen',
 				rounds: 1,
 				items: [
-					{ exercise: 'march-in-place', seconds: 120 },
+					{ exercise: 'jumping-jacks', seconds: 60 },
 					{ exercise: 'wrist-prep', seconds: 60 },
-					{ exercise: 'cat-cow', reps: '8' }
+					{ exercise: 'squat-bw', reps: '10' },
+					{ exercise: 'scap-pushup', reps: '10' }
 				]
 			},
 			{
 				kind: 'backyard',
 				title: 'Backyard',
-				rounds: 3,
+				rounds: 4,
 				round_s: 300,
+				note: 'Eine Runde mehr und mehr Pensum als beim ersten Mal.',
 				items: [
-					{ exercise: 'squat-bw', reps: '15' },
-					{ exercise: 'knee-pushup', reps: '8' },
-					{ exercise: 'glute-bridge', reps: '15' },
-					{ exercise: 'reverse-lunge', reps: '6' }
-				]
-			},
-			{
-				kind: 'stretch',
-				title: 'Dehnen',
-				rounds: 1,
-				items: [
-					{ exercise: 'couch-stretch', seconds: 60 },
-					{ exercise: 'hip-9090', seconds: 60 },
-					{ exercise: 'forearm-flexor-stretch', seconds: 45 }
+					{ exercise: 'squat-jump', reps: '10' },
+					{ exercise: 'knee-pushup', reps: '12' },
+					{ exercise: 'reverse-lunge', reps: '8' },
+					{ exercise: 'glute-bridge', reps: '20' },
+					{ exercise: 'dead-bug', reps: '8' }
 				]
 			}
 		]
