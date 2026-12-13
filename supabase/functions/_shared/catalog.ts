@@ -1,0 +1,2502 @@
+// Muscle catalog: extra exercises behind the body in the Übungen tab.
+// They are not part of the training plan; the chat can add them to it.
+import type { z } from 'zod';
+import type { Exercise } from './schema.ts';
+
+export const CATALOG: z.input<typeof Exercise>[] = [
+	{
+		id: 'low-high-cable-fly',
+		photo: true,
+		idea: 'Die Griffe von tief unten in einem Bogen nach oben vor das Gesicht führen, als würdest du etwas hochschaufeln. Trifft gezielt die obere Brust.',
+		name: 'Kabelzug von unten nach oben',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Kabelzug, zwei Griffe',
+		short: 'Fliegende im Aufwärtsbogen. Die obere Brust arbeitet über den ganzen Weg unter Spannung.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Ellbogen leicht gebeugt und fest.', 'Hände enden auf Kinnhöhe, nicht höher.'],
+		steps: [
+			'Beide Seilzüge ganz unten einstellen, Griffe fassen und einen Schritt nach vorn in die Mitte gehen.',
+			'Arme seitlich tief neben den Hüften, Handflächen nach vorn, Ellbogen leicht gebeugt.',
+			'Die Hände in einem Bogen nach vorn oben vor das Kinn führen und dort kurz zusammendrücken.',
+			'In 3 s zurück nach unten, bis es in der oberen Brust zieht.'
+		],
+		feel: 'Obere Brust unter dem Schlüsselbein.',
+		mistakes: [
+			{
+				wrong: 'Mit den Armen ziehen wie beim Curl.',
+				fix: 'Ellbogenwinkel bleibt gleich, die Bewegung kommt aus der Schulter.'
+			},
+			{
+				wrong: 'Schultern ziehen hoch.',
+				fix: 'Schulterblätter gesetzt lassen, Hände nur bis Kinnhöhe.'
+			}
+		],
+		stop: 'Schmerz vorne in der Schulter.',
+		stress: [],
+		muscles: ['chest-upper'],
+		home: 'feet-elevated-pushup'
+	},
+	{
+		id: 'feet-elevated-pushup',
+		idea: 'Ein Liegestütz, bei dem die Füße auf einer Bank liegen. Der Körper zeigt schräg nach unten, dadurch arbeitet die obere Brust mehr.',
+		name: 'Liegestütz mit erhöhten Füßen',
+		kind: 'reps',
+		load: false,
+		equipment: 'Bank oder Stuhl, Liegestützgriffe',
+		short: 'Schwerere Liegestütz-Variante für obere Brust und Schulter, ganz ohne Gewicht.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Körper ein Brett von Ferse bis Kopf.', 'Brust bis knapp über die Griffe.'],
+		steps: [
+			'Griffe schulterbreit auf den Boden, Handflächen zueinander.',
+			'Füße hinten auf eine Bank oder einen Stuhl legen, Körper gerade.',
+			'In 2 s absenken, Ellbogen 45° schräg nach hinten.',
+			'Kraftvoll hochdrücken, oben Schulterblätter weit.'
+		],
+		feel: 'Obere Brust, vordere Schulter, Trizeps.',
+		mistakes: [
+			{
+				wrong: 'Hüfte hängt durch.',
+				fix: 'Gesäß und Bauch fest.'
+			},
+			{
+				wrong: 'Kopf zuerst zum Boden.',
+				fix: 'Die Brust führt, der Nacken bleibt lang.'
+			}
+		],
+		stop: 'Stechen in Handgelenk oder Schulter.',
+		stress: ['wrist_ext'],
+		muscles: ['chest-upper', 'delt-front'],
+		easier: 'knee-pushup'
+	},
+	{
+		id: 'incline-machine-press',
+		idea: 'Sitzend die Griffe schräg nach oben wegdrücken. Die Maschine führt die Bahn, du kannst sicher bis ans Limit gehen.',
+		name: 'Schrägbankdrücken an der Maschine',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Schrägbank-Brustpresse',
+		short: 'Geführte Schrägbankpresse für die obere Brust. Ideal für harte letzte Sätze.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Sitz so, dass die Griffe auf Höhe der oberen Brust sind.', 'Langsam zurück, unten kurz dehnen.'],
+		steps: [
+			'Sitzhöhe einstellen: Griffe auf Höhe der oberen Brust.',
+			'Rücken fest an die Lehne, Schulterblätter zusammen und unten.',
+			'Griffe kraftvoll nach vorn oben drücken, ohne die Ellbogen ganz durchzudrücken.',
+			'In 3 s zurück, bis die Brust gedehnt ist.'
+		],
+		feel: 'Obere Brust, vordere Schulter.',
+		mistakes: [
+			{
+				wrong: 'Schultern lösen sich von der Lehne.',
+				fix: 'Schulterblätter bleiben fest an der Lehne.'
+			},
+			{
+				wrong: 'Gewicht knallt zurück.',
+				fix: 'Langsam ablassen, die Platten berühren sich nicht.'
+			}
+		],
+		stop: 'Schmerz vorne in der Schulter.',
+		stress: [],
+		muscles: ['chest-upper', 'delt-front'],
+		home: 'feet-elevated-pushup'
+	},
+	{
+		id: 'machine-chest-press',
+		photo: true,
+		idea: 'Sitzend die Griffe gerade nach vorn wegdrücken. Die stabilste Art, die Brust schwer und sicher zu trainieren.',
+		name: 'Brustpresse an der Maschine',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Brustpresse',
+		short: 'Geführtes Drücken für die mittlere Brust, schont das Handgelenk mit neutralem Griff.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Griffe auf Brustwarzenhöhe.', '3 s zurück, 1 s nach vorn.'],
+		steps: [
+			'Sitz so einstellen, dass die Griffe auf Höhe der Brustwarzen sind.',
+			'Neutralen Griff wählen, wenn möglich, Rücken an die Lehne.',
+			'Nach vorn drücken, bis die Arme fast gestreckt sind.',
+			'Langsam zurück, bis die Brust deutlich gedehnt ist.'
+		],
+		feel: 'Mitte der Brust, Trizeps.',
+		mistakes: [
+			{
+				wrong: 'Schultern rollen nach vorn.',
+				fix: 'Schulterblätter zusammen, Brust bleibt offen.'
+			},
+			{
+				wrong: 'Zu kurzer Weg.',
+				fix: 'Zurück bis in die Dehnung, dort wächst der Muskel am meisten.'
+			}
+		],
+		stop: 'Ziehen am Ellbogen.',
+		stress: [],
+		muscles: ['chest-mid', 'triceps'],
+		home: 'pushup'
+	},
+	{
+		id: 'pec-deck',
+		photo: true,
+		idea: 'Die Arme wie eine Umarmung vor der Brust zusammenführen. Isoliert die Brust, ganz ohne Druck auf die Handgelenke.',
+		name: 'Butterfly an der Maschine',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Butterfly-Maschine',
+		short: 'Brust isoliert mit konstanter Spannung, gut als Abschluss.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Vorne 1 s fest zusammendrücken.', 'Hinten nur so weit, wie die Schulter ruhig bleibt.'],
+		steps: [
+			'Sitz so einstellen, dass die Griffe auf Schulterhöhe sind.',
+			'Rücken an die Lehne, Ellbogen leicht gebeugt.',
+			'Griffe vor der Brust zusammenführen und 1 s halten.',
+			'In 3 s zurück, bis es in der Brust zieht.'
+		],
+		feel: 'Brust, vor allem innen.',
+		mistakes: [
+			{
+				wrong: 'Mit Schwung zusammenklatschen.',
+				fix: 'Kontrolliert, vorne bewusst halten.'
+			},
+			{
+				wrong: 'Schultern kommen nach vorn.',
+				fix: 'Brust raus, Schulterblätter gesetzt.'
+			}
+		],
+		stop: 'Schmerz vorne in der Schulter.',
+		stress: [],
+		muscles: ['chest-mid']
+	},
+	{
+		id: 'svend-press',
+		photo: true,
+		idea: 'Zwei Scheiben flach zwischen den Händen zusammenpressen und vor der Brust nach vorn schieben. Die Brust arbeitet durch das Zusammendrücken.',
+		name: 'Svend-Press',
+		kind: 'reps',
+		load: true,
+		increment: 1.25,
+		equipment: 'Eine oder zwei Hantelscheiben',
+		short: 'Kreative Brustübung mit leichtem Gewicht und viel Spannung.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'frei'
+		},
+		focus: ['Die Scheiben die ganze Zeit fest zusammenpressen.', 'Langsam, 2 s raus, 2 s zurück.'],
+		steps: [
+			'Zwei leichte Scheiben flach zwischen den Handflächen halten, auf Brusthöhe.',
+			'Die Scheiben fest zusammendrücken, als wolltest du sie zerquetschen.',
+			'Mit dieser Spannung die Arme gerade nach vorn strecken.',
+			'Mit Spannung zurück an die Brust.'
+		],
+		feel: 'Mitte der Brust, schnell brennend.',
+		mistakes: [
+			{
+				wrong: 'Drücken lässt nach.',
+				fix: 'Der Druck zwischen den Händen ist die Übung, nie locker lassen.'
+			}
+		],
+		stop: 'Schmerz im Handgelenk.',
+		stress: [],
+		muscles: ['chest-mid']
+	},
+	{
+		id: 'chest-dips',
+		photo: true,
+		idea: 'Am Barren stützen und mit vorgeneigtem Oberkörper absinken. Die Neigung nach vorn macht daraus eine der stärksten Übungen für die untere Brust.',
+		name: 'Dips für die Brust',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Dip-Barren',
+		short: 'Klassiker für untere Brust und Trizeps. Erst wenn die Schultern sich gut anfühlen.',
+		body: {
+			feet: 'locker',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Oberkörper etwa 30° nach vorn neigen.', 'Nur bis Oberarm parallel zum Boden.'],
+		steps: [
+			'Am Barren hochstützen, Arme gestreckt, Schultern weg von den Ohren.',
+			'Beine leicht nach hinten, Oberkörper nach vorn neigen.',
+			'Langsam absinken, bis die Oberarme etwa waagerecht sind.',
+			'Kraftvoll hochdrücken, oben Schultern runter.'
+		],
+		feel: 'Untere Brust, Trizeps.',
+		mistakes: [
+			{
+				wrong: 'Zu tief absinken.',
+				fix: 'Nur bis Oberarm waagerecht, sonst leidet die Schulter.'
+			},
+			{
+				wrong: 'Schultern ziehen zu den Ohren.',
+				fix: 'Unten und oben aktiv runterdrücken.'
+			}
+		],
+		stop: 'Schmerz vorne in der Schulter oder im Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['chest-lower', 'triceps'],
+		easier: 'assisted-dip'
+	},
+	{
+		id: 'assisted-dip',
+		photo: true,
+		idea: 'Dips mit Gegengewicht unter den Knien. Gleiche Bewegung wie am Barren, aber genau dosierbar.',
+		name: 'Dips an der Maschine',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Dip-Maschine mit Unterstützung',
+		short: 'Der sichere Einstieg in Dips. Weniger Unterstützung heißt mehr Arbeit.',
+		body: {
+			feet: 'locker',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Leicht nach vorn lehnen für die Brust.', 'Unten kurz halten, nicht federn.'],
+		steps: [
+			'Gegengewicht so wählen, dass 10 saubere Wiederholungen gehen.',
+			'Knie aufs Polster, Griffe fassen, Arme gestreckt.',
+			'Langsam absinken, bis die Oberarme waagerecht sind.',
+			'Hochdrücken, ohne die Ellbogen durchzuschlagen.'
+		],
+		feel: 'Untere Brust, Trizeps.',
+		mistakes: [
+			{
+				wrong: 'Ruckartig nach unten fallen.',
+				fix: '3 s absinken, die Kontrolle macht die Kraft.'
+			}
+		],
+		stop: 'Schmerz in Schulter oder Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['chest-lower', 'triceps'],
+		harder: 'chest-dips'
+	},
+	{
+		id: 'high-low-cable-fly',
+		idea: 'Die Griffe von schräg oben nach unten vor den Bauch ziehen, wie zwei Schwerter, die sich kreuzen. Trifft die untere Brust.',
+		name: 'Kabelzug von oben nach unten',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Kabelzug, zwei Griffe',
+		short: 'Fliegende im Abwärtsbogen für die untere Brust.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Hände treffen sich vor dem Bauchnabel.', 'Brust bleibt offen, nicht rund werden.'],
+		steps: [
+			'Beide Seilzüge oben einstellen, Griffe fassen, einen Schritt nach vorn.',
+			'Oberkörper leicht nach vorn, Arme seitlich oben, Ellbogen leicht gebeugt.',
+			'Hände in einem Bogen nach unten vor den Bauch führen und zusammendrücken.',
+			'In 3 s zurück nach oben in die Dehnung.'
+		],
+		feel: 'Untere Brust.',
+		mistakes: [
+			{
+				wrong: 'Rund im Rücken zusammenklappen.',
+				fix: 'Brust raus, nur die Arme bewegen sich.'
+			}
+		],
+		stop: 'Schmerz vorne in der Schulter.',
+		stress: [],
+		muscles: ['chest-lower'],
+		home: 'incline-pushup'
+	},
+	{
+		id: 'decline-db-press',
+		photo: true,
+		idea: 'Auf einer leicht abwärts geneigten Bank liegen, Kopf tiefer als Hüfte, und die Hanteln nach oben drücken. Trifft die untere Brust, schont die Schulter.',
+		name: 'Negativ-Bankdrücken mit Kurzhanteln',
+		kind: 'reps',
+		load: true,
+		increment: 2,
+		equipment: 'Kurzhanteln, Negativbank',
+		short: 'Drücken auf der Negativbank für die untere Brust.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'halten'
+		},
+		focus: ['Bank nur leicht negativ, 15–20°.', 'Handflächen zueinander.'],
+		steps: [
+			'Bank leicht negativ stellen, Beine unter den Polstern sichern.',
+			'Hanteln über der Brust, Handflächen zueinander, Schulterblätter zusammen.',
+			'Langsam neben die untere Brust absenken.',
+			'Kraftvoll hochdrücken.'
+		],
+		feel: 'Untere Brust, Trizeps.',
+		mistakes: [
+			{
+				wrong: 'Bank zu steil.',
+				fix: 'Leichte Neigung reicht, sonst wird es unangenehm im Kopf.'
+			}
+		],
+		stop: 'Schwindel oder Druck im Kopf: aufsetzen.',
+		stress: ['elbow'],
+		muscles: ['chest-lower', 'triceps'],
+		home: 'incline-pushup'
+	},
+	{
+		id: 'machine-shoulder-press',
+		photo: true,
+		idea: 'Sitzend die Griffe über den Kopf drücken, die Maschine hält die Bahn stabil. Kräftige Schultern ohne Balanceakt.',
+		name: 'Schulterpresse an der Maschine',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Schulterpresse',
+		short: 'Geführtes Überkopfdrücken, schonender als mit der Langhantel.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Rippen unten, kein Hohlkreuz.', 'Unten bis knapp unter Kinnhöhe.'],
+		steps: [
+			'Sitz so einstellen, dass die Griffe auf Schulterhöhe starten.',
+			'Rücken an die Lehne, Bauch fest.',
+			'Griffe nach oben drücken, bis die Arme fast gestreckt sind.',
+			'In 2 s zurück bis auf Kinnhöhe.'
+		],
+		feel: 'Vordere und seitliche Schulter, Trizeps.',
+		mistakes: [
+			{
+				wrong: 'Hohlkreuz beim Drücken.',
+				fix: 'Bauch fest, unterer Rücken an der Lehne.'
+			}
+		],
+		stop: 'Stechen in der Schulter.',
+		stress: ['overhead'],
+		muscles: ['delt-front', 'triceps'],
+		home: 'pike-pushup'
+	},
+	{
+		id: 'cable-front-raise',
+		photo: true,
+		idea: 'Den Griff mit gestrecktem Arm vor dem Körper bis auf Schulterhöhe heben. Das Kabel hält die Spannung auch unten.',
+		name: 'Frontheben am Kabel',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Kabelzug unten, Griff oder Seil',
+		short: 'Isolation der vorderen Schulter mit gleichmäßigem Zug.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Nur bis Schulterhöhe.', 'Kein Schwung aus dem Rücken.'],
+		steps: [
+			'Kabel ganz unten, mit dem Rücken zum Turm stellen, Griff zwischen den Beinen.',
+			'Arm fast gestreckt, Bauch aktiv.',
+			'Griff nach vorn oben bis auf Schulterhöhe heben.',
+			'In 3 s zurück.'
+		],
+		feel: 'Vordere Schulter.',
+		mistakes: [
+			{
+				wrong: 'Mit dem Oberkörper nach hinten lehnen.',
+				fix: 'Weniger Gewicht, Oberkörper still.'
+			}
+		],
+		stop: 'Schmerz vorne in der Schulter.',
+		stress: [],
+		muscles: ['delt-front']
+	},
+	{
+		id: 'arnold-press',
+		photo: true,
+		idea: 'Hanteln vor dem Gesicht starten, Handflächen zu dir, und beim Hochdrücken nach außen aufdrehen. Die Schulter arbeitet aus mehreren Richtungen.',
+		name: 'Arnold-Press',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Kurzhanteln, Bank mit Lehne',
+		short: 'Schulterdrücken mit Drehung, trifft vordere und seitliche Schulter.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Drehung gleichmäßig während des Drückens.', 'Leichtes Gewicht, saubere Bahn.'],
+		steps: [
+			'Aufrecht auf eine Bank mit Lehne setzen, Hanteln vor dem Gesicht, Handflächen zeigen zu dir.',
+			'Beim Hochdrücken die Hände nach außen drehen.',
+			'Oben zeigen die Handflächen nach vorn, Arme fast gestreckt.',
+			'Auf demselben Weg zurückdrehen und absenken.'
+		],
+		feel: 'Vordere und seitliche Schulter.',
+		mistakes: [
+			{
+				wrong: 'Drehen erst oben.',
+				fix: 'Drehung und Drücken gleichzeitig.'
+			}
+		],
+		stop: 'Schmerz in der Schulter oder im Handgelenk.',
+		stress: ['overhead'],
+		muscles: ['delt-front', 'delt-side']
+	},
+	{
+		id: 'cable-lateral-raise',
+		idea: 'Mit einem Arm den Griff seitlich vom Körper weg bis auf Schulterhöhe führen. Breite Schultern, das Kabel zieht auch unten schon.',
+		name: 'Seitheben am Kabel',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Kabelzug unten, Einzelgriff',
+		short: 'Die beste Übung für die seitliche Schulter, mit Spannung über den ganzen Weg.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Mit dem Ellbogen führen, nicht mit der Hand.', 'Nur bis Schulterhöhe.'],
+		steps: [
+			'Seitlich neben den Kabelturm stellen, Kabel ganz unten, Griff mit der äußeren Hand vor dem Körper.',
+			'Mit der freien Hand festhalten, leicht vom Turm weglehnen.',
+			'Arm seitlich bis auf Schulterhöhe heben, Ellbogen leicht gebeugt.',
+			'In 3 s zurück. Nach allen Wiederholungen Seite wechseln.'
+		],
+		feel: 'Seitliche Schulter.',
+		mistakes: [
+			{
+				wrong: 'Schulter zieht zum Ohr.',
+				fix: 'Schulter unten lassen, weniger Gewicht.'
+			}
+		],
+		stop: 'Stechen in der Schulter.',
+		stress: [],
+		muscles: ['delt-side'],
+		home: 'db-lateral-raise'
+	},
+	{
+		id: 'db-lateral-raise',
+		photo: true,
+		idea: 'Die Arme seitlich anheben wie Flügel, bis auf Schulterhöhe. Der Klassiker für breite Schultern.',
+		name: 'Seitheben mit Kurzhanteln',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Leichte Kurzhanteln',
+		short: 'Seitliche Schulter mit leichtem Gewicht und vielen Wiederholungen.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Ellbogen führt, kleiner Finger nicht höher als Daumen.', 'Langsam runter.'],
+		steps: [
+			'Aufrecht stehen, Hanteln seitlich, Oberkörper minimal nach vorn.',
+			'Ellbogen leicht gebeugt.',
+			'Arme seitlich bis auf Schulterhöhe heben.',
+			'In 3 s zurück, unten nicht ganz ablegen.'
+		],
+		feel: 'Seitliche Schulter.',
+		mistakes: [
+			{
+				wrong: 'Mit Schwung aus den Knien.',
+				fix: 'Leichter nehmen, Körper bleibt still.'
+			}
+		],
+		stop: 'Stechen in der Schulter.',
+		stress: [],
+		muscles: ['delt-side']
+	},
+	{
+		id: 'machine-lateral-raise',
+		idea: 'Sitzend die Polster mit den Unterarmen seitlich nach oben drücken. Die Maschine nimmt jede Ausweichbewegung weg.',
+		name: 'Seitheben an der Maschine',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Seitheben-Maschine',
+		short: 'Seitliche Schulter isoliert, ideal für Dropsätze.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Mit den Ellbogen drücken, Hände locker.', 'Oben 1 s halten.'],
+		steps: [
+			'Sitz so einstellen, dass die Schulter auf Höhe der Drehachse ist.',
+			'Unterarme an die Polster, Griffe locker.',
+			'Arme seitlich bis Schulterhöhe drücken und 1 s halten.',
+			'Langsam zurück.'
+		],
+		feel: 'Seitliche Schulter.',
+		mistakes: [
+			{
+				wrong: 'Schultern ziehen hoch.',
+				fix: 'Schultern unten, weniger Gewicht.'
+			}
+		],
+		stop: 'Stechen in der Schulter.',
+		stress: [],
+		muscles: ['delt-side'],
+		home: 'db-lateral-raise'
+	},
+	{
+		id: 'cable-upright-row',
+		photo: true,
+		idea: 'Ein Seil vor dem Körper nach oben ziehen, die Ellbogen führen nach außen, bis knapp unter Brusthöhe. Seitliche Schulter mit viel Gewicht.',
+		name: 'Aufrechtes Rudern am Kabel',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Kabelzug unten, Seil',
+		short: 'Kräftige Übung für seitliche Schulter und Trapez, mit weitem Griff schulterschonend.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Ellbogen höher als die Hände.', 'Nur bis zur unteren Brust.'],
+		steps: [
+			'Kabel unten, Seil mit beiden Händen greifen, aufrecht stehen.',
+			'Hände schulterbreit am Seil.',
+			'Ellbogen seitlich nach oben ziehen, bis die Hände auf Höhe der unteren Brust sind.',
+			'Langsam ablassen.'
+		],
+		feel: 'Seitliche Schulter, Trapez.',
+		mistakes: [
+			{
+				wrong: 'Zu hoch bis unters Kinn.',
+				fix: 'Bis zur unteren Brust reicht, das schont die Schulter.'
+			}
+		],
+		stop: 'Zwicken vorne in der Schulter.',
+		stress: [],
+		muscles: ['delt-side', 'traps']
+	},
+	{
+		id: 'lu-raise',
+		idea: 'Mit gestreckten Armen seitlich bis ganz über den Kopf heben, Daumen nach oben. Schon mit 2 kg extrem anstrengend.',
+		name: 'Lu-Raise',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Ganz leichte Kurzhanteln oder Scheiben',
+		short: 'Schulter über den ganzen Bewegungsumfang, stärkt und macht beweglich.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'hoch',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Daumen zeigen nach oben.', 'Sehr leichtes Gewicht.'],
+		steps: [
+			'Aufrecht stehen, sehr leichte Gewichte seitlich, Daumen nach vorn.',
+			'Arme gestreckt seitlich nach oben heben.',
+			'Weiter bis über den Kopf, die Hände treffen sich fast.',
+			'Langsam auf dem gleichen Weg zurück.'
+		],
+		feel: 'Ganze Schulter, oberer Rücken.',
+		mistakes: [
+			{
+				wrong: 'Zu schwer.',
+				fix: 'Mit 1–2 kg starten, mehr braucht es nicht.'
+			}
+		],
+		stop: 'Stechen in der Schulter über Kopf.',
+		stress: ['overhead'],
+		muscles: ['delt-side', 'delt-front']
+	},
+	{
+		id: 'reverse-pec-deck',
+		idea: 'Andersherum an der Butterfly-Maschine sitzen und die Griffe nach hinten auseinanderziehen. Für die hintere Schulter und eine aufrechte Haltung.',
+		name: 'Reverse Butterfly',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Butterfly-Maschine',
+		short: 'Hintere Schulter isoliert, sehr schonend.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Arme fast gestreckt, Hände locker.', 'Hinten 1 s halten.'],
+		steps: [
+			'Mit der Brust zur Rückenlehne setzen, Griffe auf Schulterhöhe.',
+			'Griffe locker fassen, Arme fast gestreckt.',
+			'Arme in einem Bogen nach hinten öffnen, bis sie in einer Linie mit dem Körper sind.',
+			'1 s halten, langsam zurück.'
+		],
+		feel: 'Hintere Schulter, zwischen den Schulterblättern.',
+		mistakes: [
+			{
+				wrong: 'Schultern ziehen hoch.',
+				fix: 'Schultern weg von den Ohren, weniger Gewicht.'
+			}
+		],
+		stop: 'Schmerz in der Schulter.',
+		stress: [],
+		muscles: ['delt-rear', 'mid-back'],
+		home: 'band-pull-apart'
+	},
+	{
+		id: 'cable-rear-delt-fly',
+		photo: true,
+		idea: 'Die Kabel über Kreuz greifen und die Arme nach hinten auseinanderziehen. Kreative Variante mit Spannung über den ganzen Weg.',
+		name: 'Hintere Schulter am Kabel',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Kabelzug, zwei Seilzüge auf Schulterhöhe',
+		short: 'Hintere Schulter mit gekreuzten Kabeln.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Arme bleiben fast gestreckt.', 'Nur die Arme bewegen sich.'],
+		steps: [
+			'Beide Seilzüge auf Schulterhöhe, ohne Griff: Kabelende über Kreuz greifen, rechte Hand das linke Kabel.',
+			'In die Mitte stellen, Arme vor dem Körper gekreuzt.',
+			'Arme nach hinten außen ziehen, bis sie seitlich gestreckt sind.',
+			'Langsam zurück über Kreuz.'
+		],
+		feel: 'Hintere Schulter.',
+		mistakes: [
+			{
+				wrong: 'Mit dem Rücken ziehen.',
+				fix: 'Leichter, die Schulterblätter bewegen sich kaum.'
+			}
+		],
+		stop: 'Schmerz in der Schulter.',
+		stress: [],
+		muscles: ['delt-rear'],
+		home: 'band-pull-apart'
+	},
+	{
+		id: 'prone-y-raise',
+		idea: 'Bäuchlings auf der Schrägbank die Arme zu einem Y nach vorn oben heben. Stärkt die kleinen Muskeln, die die Schulter gesund halten.',
+		name: 'Y-Heben auf der Schrägbank',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Schrägbank, leichte Kurzhanteln',
+		short: 'Für unteren Trapez und hintere Schulter. Sehr wichtig für Werferschultern.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Daumen zeigen nach oben.', 'Schulterblätter nach hinten unten ziehen.'],
+		steps: [
+			'Schrägbank auf etwa 30°, bäuchlings drauflegen, Brust an der Kante.',
+			'Leichte Hanteln hängen nach unten, Daumen nach oben.',
+			'Arme gestreckt schräg nach vorn oben zu einem Y heben.',
+			'2 s halten, langsam ablassen.'
+		],
+		feel: 'Zwischen und unter den Schulterblättern.',
+		mistakes: [
+			{
+				wrong: 'Schultern ziehen zu den Ohren.',
+				fix: 'Schulterblätter aktiv nach unten, weniger Gewicht.'
+			}
+		],
+		stop: 'Schmerz in der Schulter.',
+		stress: [],
+		muscles: ['delt-rear', 'traps'],
+		home: 'superman'
+	},
+	{
+		id: 'straight-arm-pulldown',
+		photo: true,
+		idea: 'Mit fast gestreckten Armen eine Stange von oben bis zu den Oberschenkeln ziehen, als würdest du ein Seil runterziehen. Isoliert den breiten Rücken ohne Bizeps.',
+		name: 'Überzüge am Kabel',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Kabelzug oben, Stange oder Seil',
+		short: 'Lat-Isolation, perfekt um den breiten Rücken zu spüren.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Arme bleiben fast gestreckt.', 'Unten 1 s die Achseln zusammendrücken.'],
+		steps: [
+			'Kabel oben, Stange schulterbreit greifen, einen Schritt zurück.',
+			'Oberkörper leicht nach vorn, Arme fast gestreckt vor dir.',
+			'Stange in einem Bogen nach unten bis an die Oberschenkel ziehen.',
+			'Langsam zurück nach oben, bis die Lats gedehnt sind.'
+		],
+		feel: 'Breiter Rücken unter den Achseln.',
+		mistakes: [
+			{
+				wrong: 'Arme beugen sich.',
+				fix: 'Ellbogen fest, die Bewegung kommt aus der Schulter.'
+			}
+		],
+		stop: 'Schmerz im Ellbogen oder in der Schulter.',
+		stress: [],
+		muscles: ['lats']
+	},
+	{
+		id: 'single-arm-cable-row',
+		idea: 'Einen Griff mit einem Arm zur Hüfte ziehen, mit leichter Drehung. Jede Seite arbeitet für sich, das gleicht Werfer-Ungleichgewichte aus.',
+		name: 'Einarmiges Kabelrudern',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Kabelzug, Einzelgriff',
+		short: 'Einseitiges Rudern für breiten und mittleren Rücken.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Ellbogen eng zur Hüfte.', 'Vorne ganz lang werden lassen.'],
+		steps: [
+			'Kabel auf Brusthöhe, Einzelgriff fassen, einen Schritt zurück, Schrittstellung.',
+			'Arm lang nach vorn, Schulterblatt darf mitgehen.',
+			'Griff zur Hüfte ziehen, Ellbogen streift am Körper.',
+			'Langsam zurück, nach allen Wiederholungen Seite wechseln.'
+		],
+		feel: 'Breiter Rücken, zwischen den Schulterblättern.',
+		mistakes: [
+			{
+				wrong: 'Oberkörper dreht weit mit.',
+				fix: 'Leichte Drehung ja, der Rumpf bleibt stabil.'
+			}
+		],
+		stop: 'Schmerz im Ellbogen.',
+		stress: ['grip'],
+		muscles: ['lats', 'mid-back']
+	},
+	{
+		id: 'machine-row',
+		idea: 'Brust ans Polster, Griffe nach hinten ziehen. Der Rücken arbeitet allein, der untere Rücken hat Pause.',
+		name: 'Rudern an der Maschine',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Rudermaschine mit Brustpolster',
+		short: 'Brustgestütztes Rudern an der Maschine, sehr schwer und sicher.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Brust bleibt am Polster.', 'Hinten 1 s Schulterblätter zusammen.'],
+		steps: [
+			'Sitz und Polster so einstellen, dass du die Griffe mit langen Armen erreichst.',
+			'Brust ans Polster, Griffe fassen.',
+			'Ellbogen nach hinten ziehen, Schulterblätter zusammen.',
+			'Langsam zurück, vorne ganz lang werden.'
+		],
+		feel: 'Mittlerer Rücken.',
+		mistakes: [
+			{
+				wrong: 'Brust löst sich vom Polster.',
+				fix: 'Weniger Gewicht, die Brust bleibt dran.'
+			}
+		],
+		stop: 'Schmerz im Ellbogen oder Mittelfinger.',
+		stress: ['grip'],
+		muscles: ['mid-back', 'lats'],
+		home: 'towel-row'
+	},
+	{
+		id: 'single-arm-db-row',
+		photo: true,
+		idea: 'Eine Hand und ein Knie auf der Bank, mit der anderen Hand die Hantel zur Hüfte ziehen. Der Klassiker für einen dicken Rücken.',
+		name: 'Einarmiges Kurzhantelrudern',
+		kind: 'reps',
+		load: true,
+		increment: 2,
+		equipment: 'Kurzhantel, Bank',
+		short: 'Einseitiges Rudern mit großem Bewegungsweg.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Rücken flach wie ein Tisch.', 'Hantel zur Hüfte, nicht zur Brust.'],
+		steps: [
+			'Linke Hand und linkes Knie auf die Bank, rechter Fuß am Boden.',
+			'Rücken gerade, Hantel hängt unter der Schulter.',
+			'Hantel zur Hüfte ziehen, Ellbogen nah am Körper.',
+			'Langsam ablassen, unten ganz lang. Dann Seite wechseln.'
+		],
+		feel: 'Breiter und mittlerer Rücken.',
+		mistakes: [
+			{
+				wrong: 'Oberkörper dreht auf.',
+				fix: 'Schultern bleiben parallel zur Bank.'
+			}
+		],
+		stop: 'Schmerz im Ellbogen.',
+		stress: ['grip'],
+		muscles: ['mid-back', 'lats'],
+		home: 'towel-row'
+	},
+	{
+		id: 'db-shrug',
+		photo: true,
+		idea: 'Schwere Hanteln halten und die Schultern gerade zu den Ohren hochziehen. Für einen starken Nacken und oberen Trapez.',
+		name: 'Schulterheben mit Kurzhanteln',
+		kind: 'reps',
+		load: true,
+		increment: 2,
+		equipment: 'Kurzhanteln',
+		short: 'Einfach, schwer, effektiv für den oberen Trapez.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'hoch',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Gerade hoch, nicht kreisen.', 'Oben 1 s halten.'],
+		steps: [
+			'Aufrecht stehen, Hanteln seitlich, Arme gestreckt.',
+			'Schultern gerade nach oben zu den Ohren ziehen.',
+			'Oben 1 s halten.',
+			'Langsam ablassen und ganz lang werden.'
+		],
+		feel: 'Oberer Trapez, seitlich am Nacken.',
+		mistakes: [
+			{
+				wrong: 'Schultern kreisen.',
+				fix: 'Nur hoch und runter.'
+			}
+		],
+		stop: 'Schmerz im Nacken.',
+		stress: ['grip'],
+		muscles: ['traps']
+	},
+	{
+		id: 'farmers-walk',
+		photo: true,
+		idea: 'Zwei schwere Gewichte nehmen und aufrecht gehen wie mit vollen Einkaufstaschen. Griff, Rumpf und Nacken arbeiten zusammen.',
+		name: "Farmer's Walk",
+		kind: 'time',
+		load: true,
+		increment: 2,
+		equipment: 'Schwere Kurzhanteln oder Kettlebells',
+		short: 'Tragen für Griffkraft, Rumpf und Haltung.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'frei'
+		},
+		focus: ['Aufrecht, Schultern unten.', 'Kurze, ruhige Schritte.'],
+		steps: [
+			'Zwei schwere Hanteln mit geradem Rücken aufheben.',
+			'Aufrecht hinstellen, Schultern nach hinten unten, Bauch fest.',
+			'Mit kurzen, kontrollierten Schritten gehen.',
+			'Am Ende kontrolliert abstellen, mit geradem Rücken.'
+		],
+		feel: 'Unterarme, Trapez, Bauch.',
+		mistakes: [
+			{
+				wrong: 'Nach vorn gebeugt laufen.',
+				fix: 'Brust raus, Blick geradeaus.'
+			}
+		],
+		stop: 'Schmerz im Mittelfinger oder Ellbogen: leichter oder Zughilfen.',
+		stress: ['grip'],
+		muscles: ['forearms', 'traps']
+	},
+	{
+		id: 'wall-slides',
+		idea: 'Mit Rücken und Armen an der Wand die Arme wie einen Schneeengel hochschieben. Aktiviert den unteren Trapez und macht die Schultern beweglich.',
+		name: 'Wandgleiten',
+		kind: 'reps',
+		load: false,
+		equipment: 'Wand',
+		short: 'Schulterpflege ohne Geräte.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'frei'
+		},
+		focus: ['Unterarme bleiben an der Wand.', 'Rippen unten, Rücken flach.'],
+		steps: [
+			'Mit dem Rücken an eine Wand stellen, Füße eine Fußlänge davor.',
+			'Arme wie ein W an die Wand, Unterarme und Handrücken berühren sie.',
+			'Arme langsam nach oben schieben, ohne den Kontakt zu verlieren.',
+			'Wieder zurück in das W, Schulterblätter nach unten ziehen.'
+		],
+		feel: 'Zwischen und unter den Schulterblättern.',
+		mistakes: [
+			{
+				wrong: 'Hohlkreuz.',
+				fix: 'Rippen runter, unterer Rücken flach an die Wand.'
+			}
+		],
+		stop: 'Schmerz in der Schulter.',
+		stress: [],
+		muscles: ['traps', 'delt-rear']
+	},
+	{
+		id: 'back-extension',
+		photo: true,
+		idea: 'In der Hyperextension-Bank den Oberkörper absenken und wieder bis zur Linie aufrichten. Stärkt den unteren Rücken und das Gesäß.',
+		name: 'Rückenstrecker an der Bank',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Hyperextension-Bank',
+		short: 'Kräftiger unterer Rücken als Schutz für alles andere.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Oben nur bis zur geraden Linie.', 'Gesäß anspannen beim Hochkommen.'],
+		steps: [
+			'Polster knapp unter die Hüftknochen einstellen, Füße fest.',
+			'Arme vor der Brust kreuzen.',
+			'Oberkörper mit geradem Rücken absenken.',
+			'Bis zur geraden Linie aufrichten, Gesäß fest, nicht überstrecken.'
+		],
+		feel: 'Unterer Rücken, Gesäß.',
+		mistakes: [
+			{
+				wrong: 'Oben ins Hohlkreuz.',
+				fix: 'Nur bis zur Linie Kopf–Hüfte–Ferse.'
+			}
+		],
+		stop: 'Stechen im Rücken.',
+		stress: ['spine'],
+		muscles: ['lower-back', 'glutes'],
+		home: 'superman'
+	},
+	{
+		id: 'superman',
+		photo: true,
+		idea: 'Bäuchlings liegen und Arme und Beine gleichzeitig leicht vom Boden heben, wie Superman im Flug. Stärkt den ganzen Rücken.',
+		name: 'Superman halten',
+		kind: 'time',
+		load: false,
+		equipment: 'Matte',
+		short: 'Rückenstrecker ohne Geräte.',
+		body: {
+			feet: 'locker',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'frei'
+		},
+		focus: ['Nur leicht heben, Blick zum Boden.', 'Gesäß fest.'],
+		steps: [
+			'Bäuchlings auf die Matte legen, Arme nach vorn gestreckt.',
+			'Gesäß anspannen.',
+			'Arme, Brust und Beine wenige Zentimeter vom Boden heben.',
+			'Halten und ruhig atmen, dann ablegen.'
+		],
+		feel: 'Unterer Rücken, Gesäß, Schultern.',
+		mistakes: [
+			{
+				wrong: 'Kopf in den Nacken.',
+				fix: 'Blick zum Boden, Nacken lang.'
+			}
+		],
+		stop: 'Stechen im Rücken.',
+		stress: ['spine'],
+		muscles: ['lower-back', 'glutes']
+	},
+	{
+		id: 'bayesian-curl',
+		idea: 'Mit dem Rücken zum Kabel stehen und den Griff von hinten nach vorn hochbeugen. Der Bizeps arbeitet aus der vollen Dehnung, besonders wirksam.',
+		name: 'Bayesian-Curl am Kabel',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Kabelzug unten, Einzelgriff',
+		short: 'Bizeps-Curl aus der Dehnung, sportwissenschaftlich einer der besten.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Ellbogen bleibt hinter dem Körper.', 'Unten ganz strecken.'],
+		steps: [
+			'Kabel unten, Rücken zum Turm, Einzelgriff in einer Hand, Schritt nach vorn.',
+			'Arm hängt hinter dem Körper, Handfläche nach vorn.',
+			'Griff nach vorn oben beugen, der Ellbogen bleibt hinten.',
+			'In 3 s zurück in die Dehnung. Dann Seite wechseln.'
+		],
+		feel: 'Bizeps, besonders unten.',
+		mistakes: [
+			{
+				wrong: 'Ellbogen wandert nach vorn.',
+				fix: 'Oberarm bleibt hinter dem Körper.'
+			}
+		],
+		stop: 'Ziehen innen am Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['biceps'],
+		home: 'band-curl'
+	},
+	{
+		id: 'incline-db-curl',
+		photo: true,
+		idea: 'Zurückgelehnt auf der Schrägbank liegen, die Arme hängen nach hinten, und die Hanteln hochbeugen. Lange Dehnung, starker Reiz.',
+		name: 'Schrägbank-Curl',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Kurzhanteln, Schrägbank',
+		short: 'Bizeps aus der Dehnung, sehr wirksam für Muskelaufbau.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Arme hängen senkrecht.', 'Langsam runter, 3 s.'],
+		steps: [
+			'Schrägbank auf etwa 60°, zurücklehnen, Hanteln hängen senkrecht.',
+			'Handflächen nach vorn.',
+			'Hanteln hochbeugen, die Oberarme bleiben senkrecht.',
+			'In 3 s zurück, unten ganz strecken.'
+		],
+		feel: 'Bizeps.',
+		mistakes: [
+			{
+				wrong: 'Schultern kommen nach vorn.',
+				fix: 'Rücken und Schultern an der Lehne.'
+			}
+		],
+		stop: 'Ziehen innen am Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['biceps']
+	},
+	{
+		id: 'preacher-curl-machine',
+		photo: true,
+		idea: 'Die Oberarme liegen auf dem Polster, du beugst nur die Unterarme. Kein Schummeln möglich, der Bizeps arbeitet ganz allein.',
+		name: 'Bizeps-Maschine',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Bizeps-Curl-Maschine (Scottbank)',
+		short: 'Isolierter Bizeps, gut für Dropsätze.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Unten nicht ganz durchstrecken.', 'Oben 1 s halten.'],
+		steps: [
+			'Sitz so einstellen, dass die Achseln am Polster liegen.',
+			'Griffe fassen, Arme fast gestreckt.',
+			'Griffe zu den Schultern beugen, 1 s halten.',
+			'In 3 s zurück, kurz vor ganz gestreckt umkehren.'
+		],
+		feel: 'Bizeps.',
+		mistakes: [
+			{
+				wrong: 'Unten ruckartig durchstrecken.',
+				fix: 'Kontrolliert, kurz vor dem Strecken umkehren schont den Ellbogen.'
+			}
+		],
+		stop: 'Ziehen innen am Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['biceps']
+	},
+	{
+		id: 'overhead-cable-extension',
+		photo: true,
+		idea: 'Mit dem Rücken zum Kabel das Seil von hinter dem Kopf nach vorn oben strecken. Trifft den langen Kopf des Trizeps, den größten Teil.',
+		name: 'Überkopf-Trizeps am Seil',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Kabelzug, Seil',
+		short: 'Trizeps aus der Dehnung, wichtig für Armumfang.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'hoch',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Ellbogen zeigen nach vorn.', 'Hinten tief dehnen.'],
+		steps: [
+			'Kabel auf Kopfhöhe, Seil greifen, umdrehen, Schrittstellung.',
+			'Ellbogen neben dem Kopf, Seil hinter dem Kopf.',
+			'Arme nach vorn oben strecken.',
+			'Langsam zurück hinter den Kopf.'
+		],
+		feel: 'Trizeps, besonders hinten oben.',
+		mistakes: [
+			{
+				wrong: 'Ellbogen gehen weit auseinander.',
+				fix: 'Ellbogen bleiben schulterbreit.'
+			}
+		],
+		stop: 'Schmerz hinten im Ellbogen.',
+		stress: ['elbow', 'overhead'],
+		muscles: ['triceps'],
+		home: 'close-grip-pushup'
+	},
+	{
+		id: 'close-grip-pushup',
+		photo: true,
+		idea: 'Ein Liegestütz mit eng gesetzten Händen, die Ellbogen streifen am Körper. Trizeps ohne Geräte.',
+		name: 'Enger Liegestütz',
+		kind: 'reps',
+		load: false,
+		equipment: 'Liegestützgriffe oder Kurzhanteln',
+		short: 'Trizeps-Variante des Liegestützes.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Ellbogen eng am Körper.', 'Brett von Ferse bis Kopf.'],
+		steps: [
+			'Griffe etwa handbreit auseinander unter die Brust stellen.',
+			'Füße hinten, Körper gerade.',
+			'Absenken, die Ellbogen bleiben eng am Körper.',
+			'Hochdrücken. Zu schwer? Auf die Knie.'
+		],
+		feel: 'Trizeps, Brust.',
+		mistakes: [
+			{
+				wrong: 'Ellbogen gehen nach außen.',
+				fix: 'Ellbogen am Körper entlang führen.'
+			}
+		],
+		stop: 'Schmerz in Handgelenk oder Ellbogen.',
+		stress: ['wrist_ext', 'elbow'],
+		muscles: ['triceps', 'chest-mid'],
+		easier: 'knee-pushup'
+	},
+	{
+		id: 'cable-kickback',
+		idea: 'Vorgebeugt den Unterarm nach hinten strecken, bis der Arm gerade ist. Der Trizeps ist ganz zusammengezogen, das brennt.',
+		name: 'Trizeps-Kickback am Kabel',
+		kind: 'reps',
+		load: true,
+		increment: 1.25,
+		equipment: 'Kabelzug unten, ohne Griff',
+		short: 'Trizeps isoliert in der verkürzten Position.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Oberarm bleibt parallel zum Boden.', 'Hinten 1 s halten.'],
+		steps: [
+			'Kabel unten, Kabelende fassen, Oberkörper nach vorn beugen.',
+			'Oberarm neben dem Körper parallel zum Boden, Ellbogen 90°.',
+			'Unterarm nach hinten strecken, bis der Arm gerade ist, 1 s halten.',
+			'Langsam zurück. Seite wechseln.'
+		],
+		feel: 'Trizeps.',
+		mistakes: [
+			{
+				wrong: 'Oberarm schwingt mit.',
+				fix: 'Nur der Unterarm bewegt sich.'
+			}
+		],
+		stop: 'Schmerz im Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['triceps']
+	},
+	{
+		id: 'dead-hang',
+		idea: 'Einfach an einer Stange hängen und die Schultern lang werden lassen. Stärkt den Griff und dehnt die Schultern sanft.',
+		name: 'Hängen an der Stange',
+		kind: 'time',
+		load: false,
+		equipment: 'Klimmzugstange',
+		short: 'Griffkraft und Schulterdehnung in einem.',
+		body: {
+			feet: 'locker',
+			core: 'aktiv',
+			shoulders: 'hoch',
+			hands: 'locker',
+			breath: 'lang'
+		},
+		focus: ['Erst passiv hängen, später Schultern leicht aktiv.', 'Füße dürfen den Boden noch berühren.'],
+		steps: [
+			'Stange schulterbreit greifen, notfalls von einer Box aus.',
+			'Langsam das Gewicht in die Hände geben.',
+			'Schultern locker lassen, Körper lang.',
+			'Ruhig atmen, kontrolliert absteigen.'
+		],
+		feel: 'Unterarme, Finger, Schultern.',
+		mistakes: [
+			{
+				wrong: 'Mit Schwung hängen.',
+				fix: 'Ruhig hängen, Füße zur Sicherheit nah am Boden.'
+			}
+		],
+		stop: 'Schmerz im Mittelfinger oder Handgelenk.',
+		stress: ['grip'],
+		muscles: ['forearms', 'lats']
+	},
+	{
+		id: 'reverse-curl',
+		photo: true,
+		idea: 'Wie ein Bizeps-Curl, aber die Handrücken zeigen nach oben. Stärkt die Außenseite des Unterarms und schützt den Ellbogen.',
+		name: 'Curl im Obergriff',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Kurzhanteln oder SZ-Stange',
+		short: 'Unterarm-Strecker und Armbeuger, wichtig bei Ellbogenproblemen.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Handgelenk gerade.', 'Leichtes Gewicht.'],
+		steps: [
+			'Hanteln im Obergriff halten, Handrücken zeigen nach vorn.',
+			'Ellbogen am Körper.',
+			'Hochbeugen bis die Hände auf Schulterhöhe sind.',
+			'In 3 s ablassen.'
+		],
+		feel: 'Unterarm außen.',
+		mistakes: [
+			{
+				wrong: 'Handgelenk knickt ab.',
+				fix: 'Hand bleibt in Verlängerung des Unterarms.'
+			}
+		],
+		stop: 'Schmerz außen am Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['forearms', 'biceps']
+	},
+	{
+		id: 'cable-crunch',
+		photo: true,
+		idea: 'Vor dem Kabel knien und das Seil mit dem Oberkörper nach unten ziehen, als würdest du dich zusammenrollen. Bauch mit echtem Gewicht.',
+		name: 'Kabel-Crunch kniend',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Kabelzug oben, Seil',
+		short: 'Bauchtraining mit Gewicht, effektiver als hunderte Crunches.',
+		body: {
+			feet: 'locker',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Die Bewegung kommt aus dem Bauch, nicht aus der Hüfte.', 'Rippen Richtung Becken.'],
+		steps: [
+			'Kabel oben, Seil greifen, davor knien.',
+			'Hände neben dem Kopf, Hüfte bleibt still.',
+			'Oberkörper einrollen, Ellbogen Richtung Knie.',
+			'Langsam aufrollen.'
+		],
+		feel: 'Gerader Bauch.',
+		mistakes: [
+			{
+				wrong: 'Mit den Armen ziehen.',
+				fix: 'Hände bleiben am Kopf, der Bauch rollt ein.'
+			}
+		],
+		stop: 'Schmerz im unteren Rücken.',
+		stress: [],
+		muscles: ['abs'],
+		home: 'dead-bug'
+	},
+	{
+		id: 'hanging-knee-raise',
+		photo: true,
+		idea: 'An der Stange hängen oder in der Dip-Station stützen und die Knie zur Brust ziehen. Unterer Bauch und Griff zugleich.',
+		name: 'Hängendes Knieheben',
+		kind: 'reps',
+		load: false,
+		equipment: 'Klimmzugstange oder Dip-Station',
+		short: 'Unterer Bauch, ohne Schwung.',
+		body: {
+			feet: 'locker',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Becken einrollen, nicht nur Beine heben.', 'Kein Schwung.'],
+		steps: [
+			'An die Stange hängen oder in der Dip-Station mit gestreckten Armen stützen.',
+			'Schultern aktiv, Körper ruhig.',
+			'Knie zur Brust ziehen und das Becken einrollen.',
+			'Langsam ablassen, ohne zu schwingen.'
+		],
+		feel: 'Unterer Bauch, Hüftbeuger.',
+		mistakes: [
+			{
+				wrong: 'Schwingen.',
+				fix: 'Langsamer, kurz unten stoppen.'
+			}
+		],
+		stop: 'Schmerz im Mittelfinger: Dip-Station oder Schlaufen.',
+		stress: ['grip'],
+		muscles: ['abs'],
+		home: 'dead-bug'
+	},
+	{
+		id: 'ab-wheel',
+		photo: true,
+		idea: 'Auf den Knien das Rad nach vorn rollen und mit dem Bauch wieder zurückziehen. Eine der härtesten Bauchübungen.',
+		name: 'Ab-Wheel',
+		kind: 'reps',
+		load: false,
+		equipment: 'Bauchroller',
+		short: 'Anti-Streckung für einen sehr starken Rumpf.',
+		body: {
+			feet: 'locker',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'frei'
+		},
+		focus: ['Rücken bleibt rund, nicht durchhängen.', 'Nur so weit, wie du sicher zurückkommst.'],
+		steps: [
+			'Auf eine Matte knien, Rad unter den Schultern.',
+			'Bauch fest, Becken leicht eingerollt.',
+			'Langsam nach vorn rollen, so weit es kontrolliert geht.',
+			'Mit dem Bauch zurückziehen.'
+		],
+		feel: 'Ganzer Bauch.',
+		mistakes: [
+			{
+				wrong: 'Hüfte sackt durch, Hohlkreuz.',
+				fix: 'Kürzerer Weg, Becken eingerollt.'
+			}
+		],
+		stop: 'Schmerz im unteren Rücken.',
+		stress: ['wrist_ext'],
+		muscles: ['abs'],
+		easier: 'dead-bug'
+	},
+	{
+		id: 'hollow-hold',
+		idea: 'Auf dem Rücken wie eine Banane liegen, Schultern und Beine knapp über dem Boden, unterer Rücken am Boden. Turner-Bauch.',
+		name: 'Hollow Hold',
+		kind: 'time',
+		load: false,
+		equipment: 'Matte',
+		short: 'Statische Bauchspannung, Grundlage für Athletik.',
+		body: {
+			feet: 'locker',
+			core: 'fest',
+			shoulders: 'locker',
+			hands: 'gerade',
+			breath: 'frei'
+		},
+		focus: ['Unterer Rücken bleibt am Boden.', 'Zu schwer? Knie anwinkeln.'],
+		steps: [
+			'Auf den Rücken legen, Arme über den Kopf strecken.',
+			'Unteren Rücken in den Boden drücken.',
+			'Schultern und gestreckte Beine knapp vom Boden heben.',
+			'Halten und ruhig atmen.'
+		],
+		feel: 'Ganzer Bauch.',
+		mistakes: [
+			{
+				wrong: 'Rücken hebt ab.',
+				fix: 'Beine höher oder Knie anwinkeln.'
+			}
+		],
+		stop: 'Schmerz im unteren Rücken.',
+		stress: [],
+		muscles: ['abs']
+	},
+	{
+		id: 'cable-woodchop',
+		photo: true,
+		idea: 'Den Griff diagonal von oben nach unten ziehen wie beim Holzhacken. Rotationskraft wie beim Werfen und Schlagen.',
+		name: 'Holzhacker am Kabel',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Kabelzug, Griff',
+		short: 'Kraft aus der Drehung, sehr athletisch.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Die Drehung kommt aus Hüfte und Rumpf.', 'Arme bleiben lang.'],
+		steps: [
+			'Kabel oben, seitlich hinstellen, Griff mit beiden Händen.',
+			'Füße schulterbreit, Knie leicht gebeugt.',
+			'Griff diagonal nach unten zur anderen Hüfte ziehen, Hüfte dreht mit.',
+			'Kontrolliert zurück. Seite wechseln.'
+		],
+		feel: 'Seitlicher Bauch.',
+		mistakes: [
+			{
+				wrong: 'Nur aus den Armen.',
+				fix: 'Becken und Brust drehen gemeinsam.'
+			}
+		],
+		stop: 'Schmerz im unteren Rücken.',
+		stress: [],
+		muscles: ['obliques']
+	},
+	{
+		id: 'suitcase-carry',
+		idea: 'Ein schweres Gewicht nur in einer Hand tragen und dabei kerzengerade gehen. Der seitliche Bauch hält dich aufrecht.',
+		name: 'Koffer tragen',
+		kind: 'time',
+		load: true,
+		increment: 2,
+		equipment: 'Eine schwere Kurzhantel oder Kettlebell',
+		short: 'Einseitiges Tragen gegen das Wegkippen.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'frei'
+		},
+		focus: ['Nicht zur Seite kippen.', 'Schultern auf gleicher Höhe.'],
+		steps: [
+			'Gewicht in eine Hand nehmen, aufrecht hinstellen.',
+			'Bauch fest, Schultern gleich hoch.',
+			'Mit ruhigen Schritten gehen.',
+			'Nach der Zeit Hand wechseln.'
+		],
+		feel: 'Seitlicher Bauch, Griff.',
+		mistakes: [
+			{
+				wrong: 'Zur Gewichtsseite hängen.',
+				fix: 'Leichter, du bleibst senkrecht.'
+			}
+		],
+		stop: 'Schmerz im Mittelfinger.',
+		stress: ['grip'],
+		muscles: ['obliques', 'forearms']
+	},
+	{
+		id: 'landmine-rotation',
+		idea: 'Das Ende einer Langhantel mit gestreckten Armen wie einen Regenbogen von einer Hüfte zur anderen führen. Kraftvolle Drehung.',
+		name: 'Landmine-Rotation',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Langhantel in Landmine-Halter oder Ecke',
+		short: 'Rotationskraft für Rumpf und Schultern.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'frei'
+		},
+		focus: ['Arme lang, die Hüfte dreht mit.', 'Langsam und kontrolliert.'],
+		steps: [
+			'Hantelende mit beiden Händen vor der Brust halten, Arme gestreckt.',
+			'Breiter Stand, Bauch fest.',
+			'Stange in einem Bogen zur rechten Hüfte führen, Hüfte dreht mit.',
+			'Über oben zur linken Hüfte. Hin und zurück ist eine Wiederholung.'
+		],
+		feel: 'Seitlicher Bauch, Schultern.',
+		mistakes: [
+			{
+				wrong: 'Rücken dreht ohne Hüfte.',
+				fix: 'Füße und Hüfte drehen mit.'
+			}
+		],
+		stop: 'Schmerz im unteren Rücken.',
+		stress: ['spine'],
+		muscles: ['obliques', 'delt-front']
+	},
+	{
+		id: 'bulgarian-split-squat',
+		idea: 'Hinterer Fuß auf einer Bank, vorne tief in die Kniebeuge sinken. Eines der härtesten Beintrainings auf einem Bein.',
+		name: 'Bulgarische Kniebeuge',
+		kind: 'reps',
+		load: true,
+		increment: 2,
+		equipment: 'Bank, Kurzhanteln optional',
+		short: 'Einbeinige Kniebeuge für Oberschenkel und Gesäß.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Vorderes Knie über dem Fuß.', 'Oberkörper leicht nach vorn für mehr Gesäß.'],
+		steps: [
+			'Rücken zu einer Bank, Fußrücken des hinteren Beins auf die Bank legen.',
+			'Vorderer Fuß weit genug vorn, dass das Knie über dem Fuß bleibt.',
+			'Tief absinken, bis der vordere Oberschenkel fast waagerecht ist.',
+			'Über die vordere Ferse hochdrücken. Seite wechseln.'
+		],
+		feel: 'Oberschenkel vorn, Gesäß.',
+		mistakes: [
+			{
+				wrong: 'Vorderer Fuß zu nah an der Bank.',
+				fix: 'Weiter nach vorn stellen.'
+			}
+		],
+		stop: 'Schmerz im Knie.',
+		stress: ['grip'],
+		muscles: ['quads', 'glutes'],
+		home: 'reverse-lunge'
+	},
+	{
+		id: 'hack-squat',
+		photo: true,
+		idea: 'Mit dem Rücken an der schrägen Platte tief in die Kniebeuge gehen. Die Maschine stützt den Rücken, die Oberschenkel bekommen alles.',
+		name: 'Hackenschmidt-Kniebeuge',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Hackenschmidt-Maschine',
+		short: 'Schwere Kniebeuge ohne Last auf der Wirbelsäule.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'halten'
+		},
+		focus: ['Fersen bleiben auf der Platte.', 'Tief und kontrolliert.'],
+		steps: [
+			'Schultern unter die Polster, Rücken an die Platte, Füße schulterbreit mittig.',
+			'Sicherung lösen, Bauch fest.',
+			'Langsam tief absinken, Knie zeigen über die Zehen.',
+			'Über die ganze Fußsohle hochdrücken, Knie nicht durchdrücken.'
+		],
+		feel: 'Oberschenkel vorn.',
+		mistakes: [
+			{
+				wrong: 'Fersen heben ab.',
+				fix: 'Füße etwas höher auf die Platte.'
+			}
+		],
+		stop: 'Schmerz im Knie.',
+		stress: [],
+		muscles: ['quads'],
+		home: 'squat-bw'
+	},
+	{
+		id: 'leg-extension',
+		photo: true,
+		idea: 'Sitzend die Unterschenkel nach vorn oben strecken. Isoliert die Oberschenkel vorn, langsam runter macht es intensiv.',
+		name: 'Beinstrecker',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Beinstrecker-Maschine',
+		short: 'Oberschenkel-Isolation, gut für Knieschutz.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Oben 1 s halten.', '3 s runter.'],
+		steps: [
+			'Rückenlehne so, dass die Knie an der Drehachse sind, Polster vorn über den Knöcheln.',
+			'Griffe seitlich fassen.',
+			'Beine strecken, oben 1 s die Oberschenkel anspannen.',
+			'In 3 s zurück.'
+		],
+		feel: 'Oberschenkel vorn.',
+		mistakes: [
+			{
+				wrong: 'Mit Schwung hochkicken.',
+				fix: 'Langsamer, oben halten.'
+			}
+		],
+		stop: 'Schmerz im Knie.',
+		stress: [],
+		muscles: ['quads']
+	},
+	{
+		id: 'leg-press',
+		photo: true,
+		idea: 'Liegend die Platte mit den Beinen wegdrücken. Sehr schwere Beinarbeit, sicher und ohne Balance.',
+		name: 'Beinpresse',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Beinpresse',
+		short: 'Grundübung für starke Beine.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'halten'
+		},
+		focus: ['Unterer Rücken bleibt an der Lehne.', 'Knie nicht durchdrücken.'],
+		steps: [
+			'Füße schulterbreit mittig auf die Platte.',
+			'Rücken fest an die Lehne, Griffe fassen.',
+			'Langsam absenken, bis die Knie etwa 90° gebeugt sind.',
+			'Kraftvoll wegdrücken, oben Knie leicht gebeugt lassen.'
+		],
+		feel: 'Oberschenkel, Gesäß.',
+		mistakes: [
+			{
+				wrong: 'Becken rollt unten ein.',
+				fix: 'Nur so tief, wie der Rücken an der Lehne bleibt.'
+			}
+		],
+		stop: 'Schmerz im Knie oder unteren Rücken.',
+		stress: [],
+		muscles: ['quads', 'glutes']
+	},
+	{
+		id: 'seated-leg-curl',
+		photo: true,
+		idea: 'Sitzend die Unterschenkel unter den Sitz ziehen. Im Sitzen ist der Beinbeuger gedehnt und wächst am besten.',
+		name: 'Beinbeuger sitzend',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Beinbeuger-Maschine sitzend',
+		short: 'Beinbeuger isoliert in der Dehnung.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Oberkörper leicht nach vorn.', 'Langsam zurück.'],
+		steps: [
+			'Lehne so einstellen, dass die Knie an der Drehachse sind, Polster über die Waden.',
+			'Oberschenkelpolster fest.',
+			'Unterschenkel nach unten hinten ziehen, unten 1 s halten.',
+			'In 3 s zurück.'
+		],
+		feel: 'Hintere Oberschenkel.',
+		mistakes: [
+			{
+				wrong: 'Hüfte hebt vom Sitz.',
+				fix: 'Oberschenkelpolster fester einstellen.'
+			}
+		],
+		stop: 'Krampf oder Schmerz im Knie.',
+		stress: [],
+		muscles: ['hamstrings'],
+		home: 'nordic-curl'
+	},
+	{
+		id: 'lying-leg-curl',
+		photo: true,
+		idea: 'Bäuchlings liegend die Fersen zum Po ziehen. Klassiker für die Oberschenkelrückseite.',
+		name: 'Beinbeuger liegend',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Beinbeuger-Maschine liegend',
+		short: 'Beinbeuger mit Fokus auf das Zusammenziehen.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Hüfte bleibt auf der Bank.', 'Oben 1 s halten.'],
+		steps: [
+			'Bäuchlings auf die Maschine, Knie knapp über der Kante, Polster über den Fersen.',
+			'Griffe fassen, Hüfte runter.',
+			'Fersen zum Po ziehen, 1 s halten.',
+			'In 3 s ablassen.'
+		],
+		feel: 'Hintere Oberschenkel.',
+		mistakes: [
+			{
+				wrong: 'Hüfte hebt ab.',
+				fix: 'Weniger Gewicht, Becken bleibt unten.'
+			}
+		],
+		stop: 'Krampf im Oberschenkel.',
+		stress: [],
+		muscles: ['hamstrings']
+	},
+	{
+		id: 'nordic-curl',
+		photo: true,
+		idea: 'Kniend die Füße festhalten lassen und den Körper ganz langsam nach vorn sinken lassen. Extrem wirksam gegen Verletzungen der Oberschenkelrückseite.',
+		name: 'Nordic Curl',
+		kind: 'reps',
+		load: false,
+		equipment: 'Partner, Sprossenwand oder Langhantel zum Festhaken',
+		short: 'Exzentrisches Beinbeuger-Training, sportwissenschaftlich top.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'frei'
+		},
+		focus: ['So langsam wie möglich fallen.', 'Hände fangen dich ab.'],
+		steps: [
+			'Auf eine weiche Matte knien, Fersen unter einer Stange oder von einem Partner gehalten.',
+			'Körper gerade von Knie bis Kopf, Gesäß fest.',
+			'So langsam wie möglich nach vorn sinken.',
+			'Mit den Händen abfangen und mit Hilfe zurückdrücken.'
+		],
+		feel: 'Hintere Oberschenkel.',
+		mistakes: [
+			{
+				wrong: 'In der Hüfte abknicken.',
+				fix: 'Körper bleibt ein Brett.'
+			}
+		],
+		stop: 'Stechen in der Oberschenkelrückseite.',
+		stress: [],
+		muscles: ['hamstrings']
+	},
+	{
+		id: 'adductor-machine',
+		photo: true,
+		idea: 'Sitzend die Beine gegen die Polster zusammendrücken. Stärkt die Innenseite der Oberschenkel und stabilisiert die Knie.',
+		name: 'Adduktoren-Maschine',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Adduktoren-Maschine',
+		short: 'Oberschenkel innen, wichtig für Hüfte und Knie.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Langsam öffnen.', 'Zusammen 1 s halten.'],
+		steps: [
+			'Beinpolster so weit öffnen, dass es innen angenehm zieht.',
+			'Aufrecht sitzen.',
+			'Beine zusammendrücken, 1 s halten.',
+			'In 3 s öffnen.'
+		],
+		feel: 'Oberschenkel innen.',
+		mistakes: [
+			{
+				wrong: 'Zu weit öffnen.',
+				fix: 'Nur bis angenehm ziehend.'
+			}
+		],
+		stop: 'Schmerz in der Leiste.',
+		stress: [],
+		muscles: ['adductors'],
+		home: 'copenhagen-plank'
+	},
+	{
+		id: 'copenhagen-plank',
+		idea: 'Im Seitstütz das obere Bein auf eine Bank legen und die Hüfte hochdrücken. Die Innenseite des Oberschenkels hält dich.',
+		name: 'Copenhagen-Plank',
+		kind: 'time',
+		load: false,
+		equipment: 'Bank',
+		short: 'Starke Adduktoren gegen Leistenverletzungen.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'frei'
+		},
+		focus: ['Hüfte hoch.', 'Zu schwer? Knie auf die Bank statt Fuß.'],
+		steps: [
+			'Seitlich neben eine Bank legen, Unterarm am Boden.',
+			'Oberes Bein auf die Bank: Knie (leichter) oder Fuß (schwer).',
+			'Hüfte heben, bis der Körper gerade ist, unteres Bein hängt locker.',
+			'Halten, dann Seite wechseln.'
+		],
+		feel: 'Oberschenkel innen, seitlicher Bauch.',
+		mistakes: [
+			{
+				wrong: 'Hüfte sackt ab.',
+				fix: 'Leichtere Variante mit Knie auf der Bank.'
+			}
+		],
+		stop: 'Schmerz in der Leiste.',
+		stress: [],
+		muscles: ['adductors', 'obliques']
+	},
+	{
+		id: 'sumo-goblet-squat',
+		photo: true,
+		idea: 'Sehr breiter Stand, Zehen nach außen, Gewicht vor der Brust tief runter. Trifft die Innenseite der Oberschenkel.',
+		name: 'Sumo-Kniebeuge',
+		kind: 'reps',
+		load: true,
+		increment: 2,
+		equipment: 'Kurzhantel oder Kettlebell',
+		short: 'Breite Kniebeuge für Adduktoren und Gesäß.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'locker',
+			breath: 'halten'
+		},
+		focus: ['Knie zeigen über die Zehen nach außen.', 'Oberkörper aufrecht.'],
+		steps: [
+			'Füße deutlich breiter als schulterbreit, Zehen 45° nach außen.',
+			'Gewicht vor der Brust.',
+			'Gerade nach unten sinken, Knie nach außen.',
+			'Hochdrücken, oben Gesäß fest.'
+		],
+		feel: 'Oberschenkel innen, Gesäß.',
+		mistakes: [
+			{
+				wrong: 'Knie fallen nach innen.',
+				fix: 'Aktiv nach außen drücken.'
+			}
+		],
+		stop: 'Schmerz in Knie oder Leiste.',
+		stress: [],
+		muscles: ['adductors', 'glutes'],
+		home: 'cossack-squat'
+	},
+	{
+		id: 'side-lunge',
+		idea: 'Ein großer Schritt zur Seite und tief in dieses Bein sinken, das andere bleibt gestreckt. Kraft und Beweglichkeit für die Hüfte.',
+		name: 'Seitlicher Ausfallschritt',
+		kind: 'reps',
+		load: false,
+		equipment: 'Keine, Kurzhantel optional',
+		short: 'Seitliche Bewegung, die im Alltagstraining fehlt.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Gesäß nach hinten.', 'Ferse bleibt unten.'],
+		steps: [
+			'Aufrecht stehen, Füße zusammen.',
+			'Großer Schritt zur Seite.',
+			'Gesäß nach hinten unten in das Schrittbein sinken, das andere Bein gestreckt.',
+			'Kräftig zurückdrücken. Seiten abwechseln.'
+		],
+		feel: 'Oberschenkel innen, Gesäß.',
+		mistakes: [
+			{
+				wrong: 'Knie schiebt weit über die Zehen.',
+				fix: 'Gesäß weiter nach hinten.'
+			}
+		],
+		stop: 'Schmerz im Knie.',
+		stress: [],
+		muscles: ['adductors', 'glutes']
+	},
+	{
+		id: 'abductor-machine',
+		photo: true,
+		idea: 'Sitzend die Beine gegen die Polster nach außen drücken. Stärkt die Hüftaußenseite, die das Knie stabil hält.',
+		name: 'Abduktoren-Maschine',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Abduktoren-Maschine',
+		short: 'Hüfte außen und seitliches Gesäß.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Oberkörper leicht nach vorn für mehr Gesäß.', 'Außen 1 s halten.'],
+		steps: [
+			'Polster an die Außenseite der Knie.',
+			'Aufrecht oder leicht nach vorn geneigt sitzen.',
+			'Beine nach außen drücken, 1 s halten.',
+			'Langsam zurück.'
+		],
+		feel: 'Hüfte außen, seitliches Gesäß.',
+		mistakes: [
+			{
+				wrong: 'Mit Schwung.',
+				fix: 'Langsam, außen halten.'
+			}
+		],
+		stop: 'Schmerz in der Hüfte.',
+		stress: [],
+		muscles: ['abductors', 'glutes'],
+		home: 'side-lying-leg-raise'
+	},
+	{
+		id: 'cable-hip-abduction',
+		idea: 'Mit einer Fußschlaufe das Bein seitlich wegführen. Gezielt für die Hüfte außen, jede Seite einzeln.',
+		name: 'Bein abspreizen am Kabel',
+		kind: 'reps',
+		load: true,
+		increment: 1.25,
+		equipment: 'Kabelzug unten, Fußschlaufe',
+		short: 'Hüftabduktion stehend, gut für Kniestabilität.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Oberkörper bleibt aufrecht.', 'Langsam zurück.'],
+		steps: [
+			'Schlaufe um den äußeren Knöchel, seitlich zum Turm stellen.',
+			'Am Turm festhalten.',
+			'Bein gestreckt seitlich wegführen.',
+			'In 2 s zurück. Seite wechseln.'
+		],
+		feel: 'Hüfte außen.',
+		mistakes: [
+			{
+				wrong: 'Oberkörper kippt zur Seite.',
+				fix: 'Kleinerer Weg, aufrecht bleiben.'
+			}
+		],
+		stop: 'Schmerz in der Hüfte.',
+		stress: [],
+		muscles: ['abductors']
+	},
+	{
+		id: 'side-lying-leg-raise',
+		idea: 'In Seitlage das obere Bein gestreckt anheben, Ferse führt. Hüfte außen ohne Geräte.',
+		name: 'Seitliches Beinheben',
+		kind: 'reps',
+		load: false,
+		equipment: 'Matte',
+		short: 'Einfach, aber richtig gemacht sehr intensiv.',
+		body: {
+			feet: 'locker',
+			core: 'aktiv',
+			shoulders: 'locker',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Ferse führt, Zehen leicht nach unten.', 'Becken nicht nach hinten kippen.'],
+		steps: [
+			'Auf die Seite legen, unteres Bein leicht gebeugt.',
+			'Oberes Bein gestreckt in Verlängerung des Körpers.',
+			'Bein anheben, Ferse zuerst, Zehen zeigen leicht nach unten.',
+			'Langsam ablassen. Seite wechseln.'
+		],
+		feel: 'Hüfte außen.',
+		mistakes: [
+			{
+				wrong: 'Bein wandert nach vorn.',
+				fix: 'Bein leicht hinter der Körperlinie.'
+			}
+		],
+		stop: 'Schmerz in der Hüfte.',
+		stress: [],
+		muscles: ['abductors']
+	},
+	{
+		id: 'lateral-band-walk',
+		idea: 'Ein Band um die Knie oder Knöchel und in leichter Hocke seitwärts gehen. Die Hüfte außen brennt nach wenigen Schritten.',
+		name: 'Seitwärts gehen mit Band',
+		kind: 'reps',
+		load: false,
+		equipment: 'Mini-Band',
+		short: 'Aktivierung der Hüfte, gut vor dem Beintraining.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'locker',
+			breath: 'frei'
+		},
+		focus: ['Spannung auf dem Band halten.', 'Knie nach außen.'],
+		steps: [
+			'Band knapp über die Knie oder um die Knöchel.',
+			'Leicht in die Knie, Oberkörper leicht nach vorn.',
+			'Seitwärts kleine Schritte, das Band bleibt gespannt.',
+			'Gleich viele Schritte zurück.'
+		],
+		feel: 'Hüfte außen, Gesäß.',
+		mistakes: [
+			{
+				wrong: 'Füße kommen zusammen.',
+				fix: 'Immer Spannung im Band lassen.'
+			}
+		],
+		stop: 'Schmerz in der Hüfte.',
+		stress: [],
+		muscles: ['abductors', 'glutes']
+	},
+	{
+		id: 'clamshell',
+		idea: 'In Seitlage die Knie öffnen wie eine Muschel, die Füße bleiben zusammen. Weckt das seitliche Gesäß.',
+		name: 'Muschel',
+		kind: 'reps',
+		load: false,
+		equipment: 'Matte, Band optional',
+		short: 'Hüfte außen, gut als Aufwärmen.',
+		body: {
+			feet: 'locker',
+			core: 'aktiv',
+			shoulders: 'locker',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Becken bleibt still.', 'Oben 1 s halten.'],
+		steps: [
+			'Auf die Seite legen, Knie 90° gebeugt, Füße übereinander.',
+			'Becken leicht nach vorn kippen.',
+			'Oberes Knie öffnen, die Füße bleiben zusammen.',
+			'Langsam schließen. Seite wechseln.'
+		],
+		feel: 'Seitliches Gesäß.',
+		mistakes: [
+			{
+				wrong: 'Becken dreht mit nach hinten.',
+				fix: 'Kleinerer Weg, Becken still.'
+			}
+		],
+		stop: 'Schmerz in der Hüfte.',
+		stress: [],
+		muscles: ['abductors', 'glutes']
+	},
+	{
+		id: 'standing-calf-raise',
+		photo: true,
+		idea: 'Auf einer Stufe stehen und auf die Zehenspitzen drücken, unten tief dehnen. Starke Waden für Sprung und Sprint.',
+		name: 'Wadenheben stehend',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Wadenmaschine oder Stufe',
+		short: 'Wade mit großem Bewegungsweg.',
+		body: {
+			feet: 'federnd',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Unten 2 s dehnen.', 'Oben 1 s halten.'],
+		steps: [
+			'Fußballen auf die Kante der Plattform, Schultern unter die Polster.',
+			'Knie gestreckt, nicht durchgedrückt.',
+			'Ganz hoch auf die Zehenspitzen drücken, 1 s halten.',
+			'Langsam tief absenken, unten 2 s dehnen.'
+		],
+		feel: 'Wade.',
+		mistakes: [
+			{
+				wrong: 'Kurz und schnell wippen.',
+				fix: 'Volle Bewegung, langsam.'
+			}
+		],
+		stop: 'Schmerz in der Achillessehne.',
+		stress: [],
+		muscles: ['calves'],
+		home: 'single-leg-calf-raise'
+	},
+	{
+		id: 'seated-calf-raise',
+		photo: true,
+		idea: 'Sitzend mit Gewicht auf den Knien die Fersen heben. Trifft den tieferen Wadenmuskel.',
+		name: 'Wadenheben sitzend',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Wadenmaschine sitzend',
+		short: 'Für den Schollenmuskel, unterstützt Sprunggelenk und Knie.',
+		body: {
+			feet: 'federnd',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Unten tief dehnen.', 'Oben halten.'],
+		steps: [
+			'Hinsetzen, Fußballen auf die Kante, Polster auf die Oberschenkel.',
+			'Sicherung lösen.',
+			'Fersen so hoch wie möglich drücken, 1 s halten.',
+			'Langsam ganz tief absenken.'
+		],
+		feel: 'Untere Wade.',
+		mistakes: [
+			{
+				wrong: 'Halber Weg.',
+				fix: 'Unten ganz dehnen, oben ganz hoch.'
+			}
+		],
+		stop: 'Schmerz in der Achillessehne.',
+		stress: [],
+		muscles: ['calves']
+	},
+	{
+		id: 'leg-press-calf-raise',
+		photo: true,
+		idea: 'Nur die Fußballen auf der Platte und mit den Waden wegdrücken. Sehr schwer möglich, ohne den Rücken zu belasten.',
+		name: 'Wadenheben an der Beinpresse',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Beinpresse',
+		short: 'Schweres Wadentraining in der Beinpresse.',
+		body: {
+			feet: 'federnd',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Knie leicht gebeugt, nie verriegelt.', 'Sicherung in Reichweite.'],
+		steps: [
+			'In die Beinpresse setzen, Fußballen unten auf die Platte, Fersen frei.',
+			'Knie fast gestreckt.',
+			'Platte mit den Fußballen wegdrücken.',
+			'Langsam zurück, tief dehnen.'
+		],
+		feel: 'Wade.',
+		mistakes: [
+			{
+				wrong: 'Knie durchgedrückt.',
+				fix: 'Leicht gebeugt lassen.'
+			}
+		],
+		stop: 'Schmerz im Knie oder in der Achillessehne.',
+		stress: [],
+		muscles: ['calves']
+	},
+	{
+		id: 'single-leg-calf-raise',
+		idea: 'Auf einem Bein an einer Treppenstufe hoch auf die Zehen und tief runter. Ohne Geräte überraschend schwer.',
+		name: 'Einbeiniges Wadenheben',
+		kind: 'reps',
+		load: false,
+		equipment: 'Stufe oder Treppe',
+		short: 'Wade ohne Geräte, jede Seite einzeln.',
+		body: {
+			feet: 'federnd',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Langsam, unten dehnen.', 'Nur zum Gleichgewicht festhalten.'],
+		steps: [
+			'Mit einem Fußballen auf die Kante einer Stufe stellen, festhalten.',
+			'Anderes Bein anwinkeln.',
+			'Ganz hoch auf die Zehen drücken.',
+			'Langsam tief absenken. Seite wechseln.'
+		],
+		feel: 'Wade.',
+		mistakes: [
+			{
+				wrong: 'Mit den Armen hochziehen.',
+				fix: 'Hand nur zum Balancieren.'
+			}
+		],
+		stop: 'Schmerz in der Achillessehne.',
+		stress: [],
+		muscles: ['calves']
+	},
+	{
+		id: 'pogo-jumps',
+		idea: 'Schnelle kleine Sprünge nur aus den Fußgelenken, Knie fast gestreckt, wie ein Flummi. Macht Waden und Sehnen spritzig.',
+		name: 'Pogo-Sprünge',
+		kind: 'time',
+		load: false,
+		equipment: 'Keine',
+		short: 'Reaktivkraft für Laufen und Springen.',
+		body: {
+			feet: 'federnd',
+			core: 'fest',
+			shoulders: 'locker',
+			hands: 'locker',
+			breath: 'frei'
+		},
+		focus: ['Kurzer Bodenkontakt.', 'Knie bleiben fast gestreckt.'],
+		steps: [
+			'Füße hüftbreit, Arme locker.',
+			'Knie fast gestreckt, nur aus den Sprunggelenken springen.',
+			'So kurz wie möglich am Boden bleiben.',
+			'Gleichmäßiger Rhythmus, bis die Zeit um ist.'
+		],
+		feel: 'Waden, Achillessehne.',
+		mistakes: [
+			{
+				wrong: 'Aus den Knien springen.',
+				fix: 'Nur die Fußgelenke arbeiten.'
+			}
+		],
+		stop: 'Schmerz in der Achillessehne oder im Schienbein.',
+		stress: ['impact'],
+		muscles: ['calves']
+	},
+	{
+		id: 'chin-tuck',
+		idea: 'Das Kinn gerade nach hinten schieben, als würdest du ein Doppelkinn machen. Gegen den Schreibtisch-Nacken.',
+		name: 'Kinn zurückschieben',
+		kind: 'reps',
+		load: false,
+		equipment: 'Keine',
+		short: 'Tiefe Nackenmuskeln für gute Haltung.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'locker',
+			hands: 'locker',
+			breath: 'frei'
+		},
+		focus: ['Blick bleibt geradeaus.', '2 s halten.'],
+		steps: [
+			'Aufrecht sitzen oder stehen.',
+			'Blick geradeaus.',
+			'Kinn gerade nach hinten schieben, nicht nach unten nicken.',
+			'2 s halten, lösen.'
+		],
+		feel: 'Tief im Nacken.',
+		mistakes: [
+			{
+				wrong: 'Kopf nickt nach unten.',
+				fix: 'Gerade nach hinten gleiten wie eine Schublade.'
+			}
+		],
+		stop: 'Schwindel oder Kribbeln in den Armen.',
+		stress: [],
+		muscles: ['neck']
+	},
+	{
+		id: 'neck-iso',
+		photo: true,
+		idea: 'Die Hand an Stirn, Hinterkopf oder Seite legen und mit dem Kopf leicht dagegen drücken, ohne Bewegung. Sanft stark machen.',
+		name: 'Nacken halten',
+		kind: 'time',
+		load: false,
+		equipment: 'Keine',
+		short: 'Isometrisches Nackentraining in vier Richtungen.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'locker',
+			hands: 'locker',
+			breath: 'frei'
+		},
+		focus: ['Nur halbe Kraft.', 'Ruhig weiteratmen.'],
+		steps: [
+			'Hand an die Stirn legen.',
+			'Kopf mit halber Kraft gegen die Hand drücken, nichts bewegt sich, 10 s.',
+			'Gleich am Hinterkopf, dann an jeder Seite.',
+			'Locker lassen.'
+		],
+		feel: 'Nacken rundherum.',
+		mistakes: [
+			{
+				wrong: 'Zu fest drücken.',
+				fix: 'Halbe Kraft reicht.'
+			}
+		],
+		stop: 'Schmerz oder Schwindel.',
+		stress: [],
+		muscles: ['neck']
+	},
+	{
+		id: 'plate-neck-flexion',
+		photo: true,
+		idea: 'Rücklings auf der Bank, Kopf über der Kante, eine leichte Scheibe auf der Stirn und das Kinn zur Brust führen. Kräftiger Vorder-Nacken.',
+		name: 'Nackenbeugen mit Scheibe',
+		kind: 'reps',
+		load: true,
+		increment: 1.25,
+		equipment: 'Bank, leichte Scheibe, Handtuch',
+		short: 'Nacken vorn, ein Schutz für Kopf und Wirbelsäule im Sport.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'locker',
+			hands: 'gerade',
+			breath: 'frei'
+		},
+		focus: ['Sehr leicht starten.', 'Langsam.'],
+		steps: [
+			'Rücklings auf eine Bank legen, Kopf frei über der Kante.',
+			'Handtuch auf die Stirn, leichte Scheibe darauf, mit den Händen sichern.',
+			'Kinn langsam zur Brust führen.',
+			'Langsam zurück bis waagerecht.'
+		],
+		feel: 'Nacken vorn.',
+		mistakes: [
+			{
+				wrong: 'Zu schwer, ruckartig.',
+				fix: 'Mit 1–2,5 kg starten.'
+			}
+		],
+		stop: 'Schmerz oder Schwindel.',
+		stress: [],
+		muscles: ['neck'],
+		home: 'neck-iso'
+	},
+	{
+		id: 'plate-neck-extension',
+		photo: true,
+		idea: 'Bäuchlings auf der Bank, Kopf über der Kante, leichte Scheibe am Hinterkopf und den Kopf heben. Stärkt die Nackenrückseite.',
+		name: 'Nackenstrecken mit Scheibe',
+		kind: 'reps',
+		load: true,
+		increment: 1.25,
+		equipment: 'Bank, leichte Scheibe, Handtuch',
+		short: 'Nacken hinten für Haltung und Stabilität.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'locker',
+			hands: 'gerade',
+			breath: 'frei'
+		},
+		focus: ['Nur bis zur Verlängerung der Wirbelsäule.', 'Langsam.'],
+		steps: [
+			'Bäuchlings auf eine Bank, Kopf frei über der Kante.',
+			'Handtuch und leichte Scheibe an den Hinterkopf, mit den Händen sichern.',
+			'Kopf heben bis in Verlängerung der Wirbelsäule.',
+			'Langsam ablassen.'
+		],
+		feel: 'Nacken hinten.',
+		mistakes: [
+			{
+				wrong: 'Kopf weit in den Nacken.',
+				fix: 'Nur bis zur geraden Linie.'
+			}
+		],
+		stop: 'Schmerz oder Schwindel.',
+		stress: [],
+		muscles: ['neck', 'traps'],
+		home: 'neck-iso'
+	},
+	{
+		id: 'neck-side-iso',
+		photo: true,
+		idea: 'Seitlich liegen oder stehen und den Kopf gegen die eigene Hand zur Seite drücken. Gleicht einseitige Belastung aus.',
+		name: 'Nacken seitlich halten',
+		kind: 'time',
+		load: false,
+		equipment: 'Keine',
+		short: 'Seitlicher Nacken, sanft und sicher.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'locker',
+			hands: 'locker',
+			breath: 'frei'
+		},
+		focus: ['Halbe Kraft.', 'Beide Seiten gleich lang.'],
+		steps: [
+			'Aufrecht sitzen, Hand an die rechte Kopfseite.',
+			'Kopf mit halber Kraft gegen die Hand drücken, nichts bewegt sich.',
+			'10 bis 20 s halten.',
+			'Seite wechseln.'
+		],
+		feel: 'Seitlicher Nacken.',
+		mistakes: [
+			{
+				wrong: 'Schulter zieht hoch.',
+				fix: 'Schultern unten lassen.'
+			}
+		],
+		stop: 'Schmerz oder Kribbeln.',
+		stress: [],
+		muscles: ['neck']
+	}
+];

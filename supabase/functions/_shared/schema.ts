@@ -77,6 +77,57 @@ export const STRESS = {
 } as const;
 export const Stress = z.enum(keysOf(STRESS));
 
+// Target muscles. Regions match the tappable areas of the body in the app;
+// some regions are split (chest top/middle/bottom, back wide/middle).
+export const MUSCLES = {
+	'chest-upper': 'Brust oben',
+	'chest-mid': 'Brust Mitte',
+	'chest-lower': 'Brust unten',
+	'delt-front': 'Schulter vorne',
+	'delt-side': 'Schulter seitlich',
+	'delt-rear': 'Schulter hinten',
+	lats: 'Breiter Rücken',
+	'mid-back': 'Mittlerer Rücken',
+	traps: 'Trapez',
+	'lower-back': 'Unterer Rücken',
+	biceps: 'Bizeps',
+	triceps: 'Trizeps',
+	forearms: 'Unterarme',
+	abs: 'Bauch',
+	obliques: 'Seitlicher Bauch',
+	glutes: 'Gesäß',
+	quads: 'Oberschenkel vorne',
+	hamstrings: 'Beinbeuger',
+	adductors: 'Oberschenkel innen',
+	abductors: 'Hüfte außen',
+	calves: 'Waden',
+	neck: 'Nacken'
+} as const;
+export type MuscleId = keyof typeof MUSCLES;
+export const Muscle = z.enum(keysOf(MUSCLES));
+
+/** Tappable body regions and the muscles behind them, in display order. */
+export const REGIONS: { id: string; label: string; parts: MuscleId[] }[] = [
+	{ id: 'chest', label: 'Brust', parts: ['chest-upper', 'chest-mid', 'chest-lower'] },
+	{ id: 'front-deltoids', label: 'Schulter', parts: ['delt-front', 'delt-side'] },
+	{ id: 'back-deltoids', label: 'Schulter hinten', parts: ['delt-rear'] },
+	{ id: 'upper-back', label: 'Oberer Rücken', parts: ['lats', 'mid-back'] },
+	{ id: 'trapezius', label: 'Trapez', parts: ['traps'] },
+	{ id: 'lower-back', label: 'Unterer Rücken', parts: ['lower-back'] },
+	{ id: 'biceps', label: 'Bizeps', parts: ['biceps'] },
+	{ id: 'triceps', label: 'Trizeps', parts: ['triceps'] },
+	{ id: 'forearm', label: 'Unterarme', parts: ['forearms'] },
+	{ id: 'abs', label: 'Bauch', parts: ['abs'] },
+	{ id: 'obliques', label: 'Seitlicher Bauch', parts: ['obliques'] },
+	{ id: 'gluteal', label: 'Gesäß', parts: ['glutes'] },
+	{ id: 'quadriceps', label: 'Oberschenkel vorne', parts: ['quads'] },
+	{ id: 'hamstring', label: 'Beinbeuger', parts: ['hamstrings'] },
+	{ id: 'adductor', label: 'Oberschenkel innen', parts: ['adductors'] },
+	{ id: 'abductors', label: 'Hüfte außen', parts: ['abductors'] },
+	{ id: 'calves', label: 'Waden', parts: ['calves'] },
+	{ id: 'neck', label: 'Nacken', parts: ['neck'] }
+];
+
 // ------------------------------------------------------------ exercise
 export const Exercise = z.object({
 	id: slug,
@@ -104,6 +155,7 @@ export const Exercise = z.object({
 		.default([]),
 	stop: text(200).default('').describe('Warning sign that ends the set'),
 	stress: z.array(Stress).max(4).default([]),
+	muscles: z.array(Muscle).max(4).default([]).describe('Main target muscles, most important first'),
 	easier: slug.optional().describe('Regression, e.g. knee push-up for push-up'),
 	harder: slug.optional().describe('Progression'),
 	home: slug.optional().describe('Alternative without gym equipment'),

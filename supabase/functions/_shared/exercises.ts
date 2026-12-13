@@ -3,10 +3,11 @@
 // gym view can show one line instead of a paragraph.
 import type { z } from 'zod';
 import type { Exercise } from './schema.ts';
+import { CATALOG } from './catalog.ts';
 
 type In = z.input<typeof Exercise>;
 
-export const EXERCISES: In[] = [
+export const BASE: In[] = [
 	// ================================================================ warm-up
 	{
 		id: 'row-easy',
@@ -182,6 +183,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'glute-bridge',
+		muscles: ['glutes'],
 		photo: true,
 		idea: 'Auf dem Rücken liegen und das Becken hochdrücken wie eine Brücke. Weckt das Gesäß.',
 		name: 'Beckenheben',
@@ -291,6 +293,7 @@ export const EXERCISES: In[] = [
 	// ================================================================ push
 	{
 		id: 'knee-pushup',
+		muscles: ['chest-mid', 'triceps'],
 		idea: 'Ein Liegestütz, aber auf den Knien: Körper wie ein Brett von Knie bis Kopf, Brust bis knapp über den Boden. Baut Brust und Arme auf.',
 		name: 'Liegestütz auf den Knien',
 		kind: 'reps',
@@ -323,6 +326,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'incline-pushup',
+		muscles: ['chest-lower', 'triceps'],
 		photo: true,
 		idea: 'Ein Liegestütz mit den Händen auf einer Bank. Je höher die Hände, desto leichter.',
 		name: 'Liegestütz erhöht',
@@ -346,6 +350,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'pushup',
+		muscles: ['chest-mid', 'triceps'],
 		photo: true,
 		idea: 'Der klassische Liegestütz auf Griffen: Brett von Ferse bis Kopf, Brust runter, hochdrücken.',
 		name: 'Liegestütz',
@@ -370,6 +375,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'db-bench',
+		muscles: ['chest-mid', 'triceps'],
 		photo: true,
 		idea: 'Auf der Bank liegen und zwei Hanteln von der Brust nach oben drücken. Die Kraftübung für die Brust.',
 		name: 'Kurzhantel-Bankdrücken',
@@ -403,6 +409,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'db-incline-press',
+		muscles: ['chest-upper', 'delt-front'],
 		photo: true,
 		idea: 'Wie Bankdrücken, aber die Bank ist schräg gestellt. Trifft die obere Brust.',
 		name: 'Schrägbankdrücken',
@@ -429,6 +436,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'landmine-press',
+		muscles: ['delt-front', 'chest-upper'],
 		idea: 'Ein Ende einer Langhantel steckt in der Ecke, du drückst das andere schräg nach oben wie einen Speer. Schulterkraft, schonend fürs Gelenk.',
 		name: 'Landmine-Drücken',
 		kind: 'reps',
@@ -454,6 +462,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'pike-pushup',
+		muscles: ['delt-front', 'triceps'],
 		idea: 'Hüfte hoch wie ein umgedrehtes V, dann den Kopf vor den Händen Richtung Boden senken. Schulterkraft ohne Geräte.',
 		name: 'Pike-Liegestütz',
 		kind: 'reps',
@@ -481,6 +490,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'cable-fly',
+		muscles: ['chest-mid'],
 		photo: true,
 		idea: 'Zwischen zwei Seilzügen stehen und die Arme vor der Brust zusammenführen, als würdest du einen Baum umarmen. Brust in der Dehnung.',
 		name: 'Kabel-Fliegende',
@@ -518,6 +528,7 @@ export const EXERCISES: In[] = [
 	// ================================================================ pull
 	{
 		id: 'assisted-pullup',
+		muscles: ['lats', 'biceps'],
 		idea: 'Ein Klimmzug, bei dem die Maschine unter deinen Knien mithilft. Kinn über die Griffe, Rücken stark machen.',
 		name: 'Klimmzug an der Maschine',
 		kind: 'reps',
@@ -550,6 +561,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'pullup-negative',
+		muscles: ['lats', 'biceps'],
 		idea: 'Oben an der Stange anfangen und dich ganz langsam herunterlassen. Brücke zum freien Klimmzug.',
 		name: 'Negativ-Klimmzug',
 		kind: 'reps',
@@ -572,6 +584,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'lat-pulldown',
+		muscles: ['lats'],
 		photo: true,
 		idea: 'Sitzend eine Stange von oben zur Brust ziehen, wie ein Klimmzug im Sitzen. Für einen breiten Rücken.',
 		name: 'Latzug',
@@ -604,6 +617,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'chest-supported-row',
+		muscles: ['mid-back', 'delt-rear'],
 		photo: true,
 		idea: 'Bäuchlings auf der Schrägbank liegen und zwei Hanteln zur Hüfte rudern. Rücken stark, unterer Rücken hat Pause.',
 		name: 'Brustgestütztes Rudern',
@@ -630,6 +644,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'cable-row',
+		muscles: ['mid-back', 'lats'],
 		photo: true,
 		idea: 'Aufrecht sitzen und einen Griff zum Bauch ziehen, wie beim Rudern. Für den mittleren Rücken und eine gerade Haltung.',
 		name: 'Rudern am Kabel',
@@ -660,6 +675,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'face-pull',
+		muscles: ['delt-rear', 'traps'],
 		photo: true,
 		idea: 'Ein Seil zum Gesicht ziehen und die Hände auseinander, als würdest du deine Muskeln zeigen. Für gesunde Schultern.',
 		name: 'Face Pull',
@@ -684,6 +700,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'towel-row',
+		muscles: ['mid-back'],
 		idea: 'Unter einem stabilen Tisch liegen und die Brust zur Tischkante ziehen. Rudern ohne Geräte.',
 		name: 'Rudern am Tisch',
 		kind: 'reps',
@@ -705,6 +722,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'band-pull-apart',
+		muscles: ['delt-rear'],
 		photo: true,
 		idea: 'Ein Band vor der Brust auseinanderziehen, bis es die Brust berührt. Hintere Schulter, überall machbar.',
 		name: 'Band auseinanderziehen',
@@ -726,6 +744,7 @@ export const EXERCISES: In[] = [
 	// ================================================================ arms
 	{
 		id: 'hammer-curl',
+		muscles: ['biceps', 'forearms'],
 		photo: true,
 		idea: 'Hanteln hochbeugen, die Daumen zeigen nach oben wie beim Hammer halten. Bizeps, schonend für Ellbogen.',
 		name: 'Hammer-Curl',
@@ -756,6 +775,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'band-curl',
+		muscles: ['biceps'],
 		idea: 'Auf ein Band stellen und die Enden zu den Schultern beugen. Bizeps zuhause.',
 		name: 'Curl mit Band',
 		kind: 'reps',
@@ -775,6 +795,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'rope-pushdown',
+		muscles: ['triceps'],
 		photo: true,
 		idea: 'Ein Seil am Kabelzug von der Brust nach unten drücken und unten auseinanderziehen. Für die Rückseite des Oberarms.',
 		name: 'Trizepsdrücken am Seil',
@@ -801,6 +822,7 @@ export const EXERCISES: In[] = [
 	// ================================================================ legs & hips
 	{
 		id: 'goblet-squat',
+		muscles: ['quads', 'glutes'],
 		photo: true,
 		idea: 'Eine Hantel wie einen Pokal vor der Brust halten und tief in die Hocke setzen. Beine und Rumpf.',
 		name: 'Goblet-Kniebeuge',
@@ -833,6 +855,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'box-squat',
+		muscles: ['quads', 'glutes'],
 		idea: 'Hinsetzen, als wäre hinter dir ein Stuhl: Po tippt die Box an, sofort wieder hoch.',
 		name: 'Kniebeuge auf die Box',
 		kind: 'reps',
@@ -855,6 +878,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'db-rdl',
+		muscles: ['hamstrings', 'glutes', 'lower-back'],
 		photo: true,
 		idea: 'Po nach hinten schieben, als wolltest du mit dem Hintern eine Tür zumachen, Hanteln gleiten an den Beinen runter. Beinrückseite und Gesäß.',
 		name: 'Rumänisches Kreuzheben',
@@ -886,6 +910,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'sl-rdl',
+		muscles: ['hamstrings', 'glutes'],
 		idea: 'Auf einem Bein stehen und nach vorn kippen wie eine Wippe, das freie Bein geht nach hinten. Balance und Gesäß.',
 		name: 'Einbeiniges Kreuzheben',
 		kind: 'reps',
@@ -904,6 +929,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'hip-thrust',
+		muscles: ['glutes'],
 		photo: true,
 		idea: 'Schultern auf der Bank, Gewicht auf der Hüfte, Becken hochdrücken wie eine Brücke. Das stärkste Gesäß-Training.',
 		name: 'Hip Thrust',
@@ -929,6 +955,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'reverse-lunge',
+		muscles: ['glutes', 'quads'],
 		photo: true,
 		idea: 'Einen großen Schritt nach hinten machen und tief sinken, bis das hintere Knie fast den Boden berührt. Beine und Balance.',
 		name: 'Ausfallschritt rückwärts',
@@ -958,6 +985,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'step-up',
+		muscles: ['quads', 'glutes'],
 		photo: true,
 		idea: 'Auf eine Box steigen wie auf eine hohe Treppenstufe, nur das obere Bein drückt. Beine für die Runden.',
 		name: 'Aufsteiger',
@@ -985,6 +1013,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'kb-deadlift',
+		muscles: ['glutes', 'hamstrings'],
 		idea: 'Eine Kettlebell zwischen den Füßen aufheben wie eine schwere Tasche, mit geradem Rücken. Lernt die Hüftbewegung.',
 		name: 'Kettlebell-Kreuzheben',
 		kind: 'reps',
@@ -1013,6 +1042,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'kb-swing',
+		muscles: ['glutes', 'hamstrings', 'lower-back'],
 		photo: true,
 		idea: 'Die Kettlebell zwischen den Beinen nach hinten schwingen und mit einem Hüftstoß nach vorn schießen. Puls und Gesäß.',
 		name: 'Kettlebell-Swing',
@@ -1042,6 +1072,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'squat-bw',
+		muscles: ['quads'],
 		photo: true,
 		idea: 'Tiefe Kniebeuge ohne Gewicht, Arme nach vorn. Für zuhause und die Runden.',
 		name: 'Kniebeuge ohne Gewicht',
@@ -1066,6 +1097,7 @@ export const EXERCISES: In[] = [
 	// ================================================================ core
 	{
 		id: 'dead-bug',
+		muscles: ['abs'],
 		photo: true,
 		idea: 'Auf dem Rücken wie ein Käfer, Arme und Beine in der Luft, dann diagonal Arm und Bein strecken. Bauchspannung ohne Hohlkreuz.',
 		name: 'Toter Käfer',
@@ -1091,6 +1123,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'pallof',
+		muscles: ['obliques', 'abs'],
 		photo: true,
 		idea: 'Seitlich zum Kabelzug den Griff vor der Brust wegdrücken, ohne dich mitdrehen zu lassen. Bauch, der Drehung widersteht.',
 		name: 'Pallof Press',
@@ -1116,6 +1149,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'side-plank',
+		muscles: ['obliques'],
 		photo: true,
 		idea: 'Seitlich auf dem Unterarm, die Hüfte hoch wie ein Brett. Seitlicher Bauch.',
 		name: 'Seitstütz',
@@ -1186,6 +1220,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'wrist-iso',
+		muscles: ['forearms'],
 		idea: 'Eine Hantel oder Flasche ruhig halten, ohne dass sich das Handgelenk bewegt. Beruhigt gereizte Sehnen.',
 		name: 'Handgelenk halten',
 		kind: 'time',
@@ -1212,6 +1247,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'wrist-eccentric',
+		muscles: ['forearms'],
 		photo: true,
 		idea: 'Mit der anderen Hand hochheben, allein ganz langsam absenken. Baut die Sehnen am Unterarm wieder auf.',
 		name: 'Handgelenk langsam absenken',
@@ -1286,6 +1322,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'squat-jump',
+		muscles: ['quads', 'calves'],
 		idea: 'Tief in die Kniebeuge, dann explosiv nach oben springen und weich landen. Puls hoch, Beine schnell.',
 		name: 'Kniebeuge mit Sprung',
 		kind: 'reps',
@@ -1520,6 +1557,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'jefferson-curl',
+		muscles: ['lower-back', 'hamstrings'],
 		idea: 'Mit leichter Hantel Wirbel für Wirbel nach unten einrollen und wieder hoch. Macht Rücken und Beinrückseite beweglich und belastbar.',
 		name: 'Jefferson Curl',
 		kind: 'reps',
@@ -1549,6 +1587,7 @@ export const EXERCISES: In[] = [
 	},
 	{
 		id: 'cossack-squat',
+		muscles: ['adductors'],
 		idea: 'Breiter Stand, tief auf ein Bein sinken, das andere bleibt gestreckt. Innenseite Oberschenkel und Hüfte.',
 		name: 'Kosaken-Kniebeuge',
 		kind: 'reps',
@@ -1610,3 +1649,6 @@ export const EXERCISES: In[] = [
 		mistakes: [{ wrong: 'Gedanklich weiter beim Lernstoff.', fix: 'Nur auf das lange Ausatmen achten.' }]
 	}
 ];
+
+/** Everything: the exercises of the plan plus the muscle catalog. */
+export const EXERCISES: In[] = [...BASE, ...CATALOG];

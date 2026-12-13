@@ -140,6 +140,7 @@ export function registerTools(server: McpServer, db: SupabaseClient) {
 						kind: e.kind,
 						load: e.load,
 						stress: e.stress,
+						muscles: e.muscles,
 						easier: e.easier,
 						harder: e.harder,
 						home: e.home

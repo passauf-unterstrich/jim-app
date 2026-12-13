@@ -1,9 +1,32 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { MUSCLES, REGIONS, type ExerciseT, type MuscleId } from '#shared/schema.ts';
+	import BodyPicker from '#lib/components/BodyPicker.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { training } from '#lib/training.svelte.ts';
 
+	let region = $state<string | null>(null);
+	let part = $state<string | null>(null);
 	let query = $state('');
+
+	const regionInfo = $derived(REGIONS.find((r) => r.id === region) ?? null);
+	const noGear = (e: ExerciseT) => !e.equipment || /^(keine|matte|wand)/i.test(e.equipment);
+
+	// Exercises for the chosen muscle: those that hit it first come first, machines before bodyweight.
+	const forPart = $derived.by(() => {
+		if (!part) return [];
+		const m = part as MuscleId;
+		return [...training.lib.values()]
+			.filter((e) => e.muscles.includes(m))
+			.sort(
+				(a, b) =>
+					a.muscles.indexOf(m) - b.muscles.indexOf(m) ||
+					Number(noGear(a)) - Number(noGear(b)) ||
+					a.name.localeCompare(b.name, 'de')
+			)
+			.slice(0, 10);
+	});
+
 	const list = $derived(
 		[...training.lib.values()]
 			.filter((e) => !query || `${e.name} ${e.idea}`.toLowerCase().includes(query.toLowerCase()))
@@ -17,6 +40,10 @@
 			].flatMap((b) => b.items.map((i) => i.exercise))
 		)
 	);
+	const short = (m: string) => {
+		const t = MUSCLES[m as MuscleId].replace(/^(Brust|Schulter) /, '');
+		return t.charAt(0).toUpperCase() + t.slice(1);
+	};
 </script>
 
 <svelte:head><title>Übungen · Jim</title></svelte:head>
@@ -27,6 +54,34 @@
 		<h1>Übungen</h1>
 	</header>
 
+	<BodyPicker bind:region bind:part />
+
+	<section class="panel" aria-live="polite">
+		{#if regionInfo}
+			<h2>{regionInfo.label}</h2>
+			{#if regionInfo.parts.length > 1}
+				<div class="segmented" role="group" aria-label="Bereich">
+					{#each regionInfo.parts as p (p)}
+						<button aria-pressed={part === p} onclick={() => (part = p)}>{short(p)}</button>
+					{/each}
+				</div>
+			{/if}
+			<div class="list">
+				{#each forPart as e (e.id)}
+					<a class="list-item" href="{resolve('/uebung')}?id={e.id}">
+						<div style="flex:1; min-width:0">
+							<div>{e.name}</div>
+							<div class="tiny muted">{e.idea}</div>
+						</div>
+						<span class="tiny faint tag">{noGear(e) ? 'ohne' : 'Gerät'}</span>
+					</a>
+				{/each}
+			</div>
+		{:else}
+			<p class="muted small">Tippe auf einen Muskel, dann siehst du die besten Übungen dafür.</p>
+		{/if}
+	</section>
+
 	<a class="list-item basics" href={resolve('/grundkurs')}>
 		<Icon name="info" />
 		<div style="flex:1">
@@ -36,23 +91,36 @@
 		<Icon name="chevron" size={16} />
 	</a>
 
-	<input class="input" type="search" placeholder="Suchen" bind:value={query} />
-
-	<div class="list">
-		{#each list as e (e.id)}
-			<a class="list-item" href="{resolve('/uebung')}?id={e.id}">
-				<div style="flex:1">
-					<div>{e.name}</div>
-					<div class="tiny muted">{e.idea}</div>
-				</div>
-				{#if inPlan.has(e.id)}<span class="tiny muted">im Plan</span>{/if}
-			</a>
-		{/each}
-	</div>
-	<p class="tiny faint">Fotos: free-exercise-db, gemeinfrei.</p>
+	<section class="stack">
+		<h3 class="section-title">Alle Übungen</h3>
+		<input class="input" type="search" placeholder="Suchen" bind:value={query} />
+		<div class="list">
+			{#each list as e (e.id)}
+				<a class="list-item" href="{resolve('/uebung')}?id={e.id}">
+					<div style="flex:1; min-width:0">
+						<div>{e.name}</div>
+						<div class="tiny muted">{e.idea}</div>
+					</div>
+					{#if inPlan.has(e.id)}<span class="tiny muted tag">im Plan</span>{/if}
+				</a>
+			{/each}
+		</div>
+	</section>
+	<p class="tiny faint">Fotos: free-exercise-db, gemeinfrei. Körperform: react-body-highlighter, MIT.</p>
 </div>
 
 <style>
+	.panel {
+		display: grid;
+		gap: 14px;
+		margin-top: -6px;
+	}
+	.panel h2 {
+		font-size: 26px;
+	}
+	.tag {
+		flex: none;
+	}
 	.basics {
 		border-top: 0.5px solid var(--line);
 		border-bottom: 0.5px solid var(--line);
