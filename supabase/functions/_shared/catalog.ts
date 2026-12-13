@@ -3771,5 +3771,990 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stress: [],
 		muscles: ['calves'],
 		tag: 'geheimtipp'
+	},
+	{
+		id: 'barbell-bench',
+		photo: true,
+		idea: 'Auf der Bank liegen und die Langhantel von der Brust nach oben drücken. Die bekannteste Kraftübung für die Brust.',
+		name: 'Bankdrücken mit Langhantel',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Langhantel, Flachbank mit Ablage',
+		short: 'Der Klassiker für Brust, Schulter und Trizeps.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'halten'
+		},
+		focus: ['Schulterblätter zusammen und unten.', 'Stange zur unteren Brust, Ellbogen 45°.'],
+		steps: [
+			'Unter die Stange legen, Augen unter der Stange, Füße fest am Boden.',
+			'Etwas breiter als schulterbreit greifen, Schulterblätter zusammen, kleine Brücke im oberen Rücken.',
+			'Stange ausheben und kontrolliert zur unteren Brust senken.',
+			'Kraftvoll hochdrücken, leicht Richtung Gesicht.'
+		],
+		feel: 'Brust, vordere Schulter, Trizeps.',
+		mistakes: [
+			{
+				wrong: 'Ellbogen 90° zur Seite.',
+				fix: 'Ellbogen etwa 45° zum Körper.'
+			},
+			{
+				wrong: 'Stange prallt von der Brust.',
+				fix: 'Kurz berühren, dann drücken.'
+			}
+		],
+		stop: 'Schmerz in Schulter, Ellbogen oder Handgelenk.',
+		stress: ['wrist_ext', 'elbow'],
+		muscles: ['chest-mid', 'triceps-lateral'],
+		easier: 'db-bench',
+		tag: 'klassiker'
+	},
+	{
+		id: 'incline-barbell-bench',
+		photo: true,
+		idea: 'Wie Bankdrücken, aber auf der schrägen Bank. Die obere Brust macht die meiste Arbeit.',
+		name: 'Schrägbankdrücken mit Langhantel',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Langhantel, Schrägbank mit Ablage',
+		short: 'Klassiker für die obere Brust.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'halten'
+		},
+		focus: ['Bank auf 30–45°.', 'Stange zur oberen Brust.'],
+		steps: [
+			'Schrägbank auf 30–45°, unter die Stange legen.',
+			'Etwas breiter als schulterbreit greifen, Schulterblätter zusammen.',
+			'Stange zur oberen Brust unter dem Schlüsselbein senken.',
+			'Hochdrücken bis die Arme fast gestreckt sind.'
+		],
+		feel: 'Obere Brust, vordere Schulter.',
+		mistakes: [
+			{
+				wrong: 'Gesäß hebt von der Bank.',
+				fix: 'Füße fest, Gesäß bleibt unten.'
+			}
+		],
+		stop: 'Schmerz in der Schulter.',
+		stress: ['wrist_ext'],
+		muscles: ['chest-upper', 'delt-front'],
+		easier: 'db-incline-press',
+		tag: 'klassiker'
+	},
+	{
+		id: 'close-grip-bench',
+		photo: true,
+		idea: 'Bankdrücken mit schulterbreitem Griff, die Ellbogen streifen den Körper. Der Trizeps übernimmt die Hauptarbeit.',
+		name: 'Enges Bankdrücken',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Langhantel, Flachbank',
+		short: 'Schwere Grundübung für den Trizeps.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'halten'
+		},
+		focus: ['Griff schulterbreit, nicht enger.', 'Ellbogen eng am Körper.'],
+		steps: [
+			'Rücklings unter die Stange, schulterbreit greifen.',
+			'Schulterblätter zusammen.',
+			'Stange zur unteren Brust senken, Ellbogen eng.',
+			'Kraftvoll hochdrücken.'
+		],
+		feel: 'Trizeps, Brust.',
+		mistakes: [
+			{
+				wrong: 'Griff zu eng, Handgelenk knickt.',
+				fix: 'Schulterbreit greifen, Handgelenk gerade.'
+			}
+		],
+		stop: 'Schmerz im Handgelenk oder Ellbogen.',
+		stress: ['wrist_ext', 'elbow'],
+		muscles: ['triceps-lateral', 'chest-mid'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'db-fly',
+		photo: true,
+		idea: 'Auf der Bank die Arme mit leicht gebeugten Ellbogen weit öffnen und wieder über der Brust zusammenführen. Die klassische Brustdehnung mit Gewicht.',
+		name: 'Kurzhantel-Fliegende',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Kurzhanteln, Flachbank',
+		short: 'Brust isoliert mit großer Dehnung.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Ellbogen leicht gebeugt und fest.', 'Nur so tief wie die Schulter frei ist.'],
+		steps: [
+			'Rücklings auf die Bank, Hanteln über der Brust, Handflächen zueinander.',
+			'Ellbogen leicht beugen.',
+			'Arme in einem Bogen seitlich absenken, bis die Brust gedehnt ist.',
+			'Im gleichen Bogen zurück über die Brust.'
+		],
+		feel: 'Brust.',
+		mistakes: [
+			{
+				wrong: 'Zu schwer, es wird ein Drücken.',
+				fix: 'Leichter, Ellbogenwinkel bleibt gleich.'
+			}
+		],
+		stop: 'Schmerz vorne in der Schulter.',
+		stress: [],
+		muscles: ['chest-mid'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'barbell-squat',
+		photo: true,
+		idea: 'Die Langhantel auf dem oberen Rücken und tief in die Hocke. Die Königsübung für Beine und Rumpf.',
+		name: 'Kniebeuge mit Langhantel',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Langhantel, Rack',
+		short: 'Der Klassiker für ganze Beine.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'halten'
+		},
+		focus: ['Bauch fest wie vor einem Schlag.', 'Knie über die Zehen nach außen.'],
+		steps: [
+			'Stange im Rack auf den oberen Trapez legen, Hände etwas breiter als schulterbreit.',
+			'Ausheben, zwei Schritte zurück, Füße schulterbreit, Zehen leicht nach außen.',
+			'Einatmen, Bauch fest, Hüfte nach hinten unten, so tief wie der Rücken gerade bleibt.',
+			'Über die ganze Fußsohle hochdrücken.'
+		],
+		feel: 'Oberschenkel, Gesäß, Rumpf.',
+		mistakes: [
+			{
+				wrong: 'Knie fallen nach innen.',
+				fix: 'Knie aktiv nach außen.'
+			},
+			{
+				wrong: 'Rücken rundet unten.',
+				fix: 'Nur so tief wie gerade.'
+			}
+		],
+		stop: 'Schmerz im Knie oder Rücken.',
+		stress: ['spine', 'elbow'],
+		muscles: ['quads', 'glutes'],
+		easier: 'goblet-squat',
+		tag: 'klassiker'
+	},
+	{
+		id: 'front-squat',
+		photo: true,
+		idea: 'Die Stange liegt vorne auf den Schultern, der Oberkörper bleibt aufrecht. Mehr Oberschenkel vorn, weniger Rücken.',
+		name: 'Frontkniebeuge',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Langhantel, Rack',
+		short: 'Kniebeuge mit Fokus auf die vorderen Oberschenkel.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'locker',
+			breath: 'halten'
+		},
+		focus: ['Ellbogen hoch.', 'Aufrecht bleiben.'],
+		steps: [
+			'Stange vorne auf die Schultern legen, Finger locker unter der Stange oder Arme gekreuzt.',
+			'Ellbogen hoch nach vorn.',
+			'Aufrecht tief in die Hocke sinken.',
+			'Hochdrücken, Ellbogen bleiben oben.'
+		],
+		feel: 'Oberschenkel vorn, Rumpf.',
+		mistakes: [
+			{
+				wrong: 'Ellbogen sinken, Stange rollt.',
+				fix: 'Ellbogen aktiv hoch.'
+			}
+		],
+		stop: 'Schmerz im Handgelenk: Arme gekreuzt halten.',
+		stress: ['wrist_ext'],
+		muscles: ['quads'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'deadlift',
+		photo: true,
+		idea: 'Die Langhantel vom Boden aufheben, bis du aufrecht stehst. Die Grundübung für die ganze Körperrückseite.',
+		name: 'Kreuzheben',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Langhantel',
+		short: 'Der Klassiker für Kraft von Kopf bis Fuß.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'halten'
+		},
+		focus: ['Rücken gerade, Stange am Körper.', 'Den Boden wegdrücken.'],
+		steps: [
+			'Füße hüftbreit, Stange über der Fußmitte.',
+			'Hüfte nach hinten, greifen knapp außerhalb der Beine, Rücken gerade.',
+			'Brust raus, Bauch fest, Stange vom Boden drücken, sie gleitet an den Beinen hoch.',
+			'Oben aufrecht stehen, Gesäß fest, kontrolliert absetzen.'
+		],
+		feel: 'Gesäß, hintere Oberschenkel, Rücken.',
+		mistakes: [
+			{
+				wrong: 'Rücken rundet.',
+				fix: 'Weniger Gewicht, Brust raus.'
+			},
+			{
+				wrong: 'Stange weit vor dem Körper.',
+				fix: 'Stange schleift an den Beinen.'
+			}
+		],
+		stop: 'Stechen im Rücken.',
+		stress: ['spine', 'grip'],
+		muscles: ['ham-hip', 'glutes', 'lower-back'],
+		easier: 'kb-deadlift',
+		tag: 'klassiker'
+	},
+	{
+		id: 'barbell-rdl',
+		photo: true,
+		idea: 'Aus dem Stand die Hüfte nach hinten schieben, die Stange gleitet bis unter die Knie. Schwere Dehnung der Oberschenkelrückseite.',
+		name: 'Rumänisches Kreuzheben mit Langhantel',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Langhantel',
+		short: 'Langhantel-Variante für Beinbeuger und Gesäß.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'halten'
+		},
+		focus: ['Knie fast still.', 'Stange am Bein.'],
+		steps: [
+			'Stange vor den Oberschenkeln halten, Füße hüftbreit.',
+			'Knie leicht beugen.',
+			'Hüfte nach hinten schieben, Stange gleitet an den Beinen runter.',
+			'Bei deutlichem Ziehen hinten zurück nach oben, Gesäß fest.'
+		],
+		feel: 'Hintere Oberschenkel, Gesäß.',
+		mistakes: [
+			{
+				wrong: 'Rücken rundet.',
+				fix: 'Nur so tief wie gerade.'
+			}
+		],
+		stop: 'Stechen im Rücken.',
+		stress: ['spine', 'grip'],
+		muscles: ['ham-hip', 'glutes'],
+		easier: 'db-rdl',
+		tag: 'klassiker'
+	},
+	{
+		id: 'good-morning',
+		photo: true,
+		idea: 'Stange auf dem Rücken und mit geradem Rücken nach vorn verbeugen, wie zum Guten-Morgen-Gruß. Hintere Kette und Rücken.',
+		name: 'Good Morning',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Langhantel',
+		short: 'Klassiker für Beinbeuger und Rückenstrecker.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'halten'
+		},
+		focus: ['Leichtes Gewicht.', 'Rücken bleibt gerade.'],
+		steps: [
+			'Leichte Stange auf den oberen Rücken.',
+			'Knie leicht gebeugt.',
+			'Hüfte nach hinten schieben und den Oberkörper nach vorn neigen.',
+			'Bis kurz vor waagerecht, dann aufrichten.'
+		],
+		feel: 'Hintere Oberschenkel, unterer Rücken.',
+		mistakes: [
+			{
+				wrong: 'Zu schwer.',
+				fix: 'Leicht starten, es ist eine Dehnungsübung.'
+			}
+		],
+		stop: 'Stechen im Rücken.',
+		stress: ['spine'],
+		muscles: ['ham-hip', 'lower-back'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'walking-lunge',
+		photo: true,
+		idea: 'Mit großen Ausfallschritten durch den Raum gehen. Beine, Gesäß und Gleichgewicht zugleich.',
+		name: 'Ausfallschritte gehend',
+		kind: 'reps',
+		load: true,
+		increment: 2,
+		equipment: 'Kurzhanteln optional',
+		short: 'Klassiker für Beine, gut auch ohne Gewicht.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Hinteres Knie fast am Boden.', 'Oberkörper aufrecht.'],
+		steps: [
+			'Aufrecht stehen, Hanteln seitlich oder ohne Gewicht.',
+			'Großer Schritt nach vorn, beide Knie beugen.',
+			'Hinteres Knie bis knapp über den Boden.',
+			'Mit dem hinteren Bein direkt in den nächsten Schritt.'
+		],
+		feel: 'Oberschenkel, Gesäß.',
+		mistakes: [
+			{
+				wrong: 'Kleine Schritte, Knie weit vor.',
+				fix: 'Größerer Schritt.'
+			}
+		],
+		stop: 'Schmerz im Knie.',
+		stress: ['grip'],
+		muscles: ['quads', 'glutes'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'barbell-row',
+		photo: true,
+		idea: 'Vorgebeugt die Langhantel zum Bauch ziehen. Der Klassiker für einen breiten, dicken Rücken.',
+		name: 'Langhantelrudern vorgebeugt',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Langhantel',
+		short: 'Schweres Rudern im Stand.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'halten'
+		},
+		focus: ['Rücken flach, etwa 45°.', 'Stange zum Bauchnabel.'],
+		steps: [
+			'Stange schulterbreit greifen, Hüfte nach hinten, Oberkörper etwa 45° vorgebeugt.',
+			'Rücken gerade, Knie leicht gebeugt.',
+			'Stange zum Bauchnabel ziehen, Schulterblätter zusammen.',
+			'Kontrolliert ablassen.'
+		],
+		feel: 'Mittlerer und breiter Rücken.',
+		mistakes: [
+			{
+				wrong: 'Mit dem Oberkörper schwingen.',
+				fix: 'Oberkörper bleibt still.'
+			}
+		],
+		stop: 'Schmerz im unteren Rücken.',
+		stress: ['spine', 'grip'],
+		muscles: ['mid-back', 'lats'],
+		easier: 'chest-supported-row',
+		tag: 'klassiker'
+	},
+	{
+		id: 'pullup',
+		photo: true,
+		idea: 'An der Stange hängen und das Kinn über die Stange ziehen. Der Maßstab für Oberkörperkraft.',
+		name: 'Klimmzug',
+		kind: 'reps',
+		load: false,
+		equipment: 'Klimmzugstange',
+		short: 'Freier Klimmzug, Ziel aus der Maschinen-Variante.',
+		body: {
+			feet: 'locker',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Erst Schultern runter, dann ziehen.', 'Unten ganz lang.'],
+		steps: [
+			'Stange etwas breiter als schulterbreit im Obergriff fassen.',
+			'Schultern nach unten ziehen.',
+			'Brust zur Stange ziehen, bis das Kinn darüber ist.',
+			'Kontrolliert ganz ablassen.'
+		],
+		feel: 'Breiter Rücken, Bizeps.',
+		mistakes: [
+			{
+				wrong: 'Mit den Beinen schwingen.',
+				fix: 'Ruhig hängen, Bauch fest.'
+			}
+		],
+		stop: 'Schmerz im Ellbogen oder Mittelfinger.',
+		stress: ['grip', 'elbow'],
+		muscles: ['lats', 'biceps'],
+		easier: 'assisted-pullup',
+		tag: 'klassiker'
+	},
+	{
+		id: 'chin-up',
+		photo: true,
+		idea: 'Klimmzug mit Handflächen zu dir. Der Bizeps hilft mehr, meist etwas leichter als der normale Klimmzug.',
+		name: 'Klimmzug im Untergriff',
+		kind: 'reps',
+		load: false,
+		equipment: 'Klimmzugstange',
+		short: 'Klimmzug-Variante mit viel Bizeps.',
+		body: {
+			feet: 'locker',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Ellbogen zur Hüfte.', 'Unten ganz lang.'],
+		steps: [
+			'Stange schulterbreit im Untergriff fassen.',
+			'Schultern nach unten ziehen.',
+			'Kinn über die Stange ziehen.',
+			'Langsam ablassen.'
+		],
+		feel: 'Breiter Rücken, Bizeps.',
+		mistakes: [
+			{
+				wrong: 'Halbe Wiederholungen.',
+				fix: 'Ganz runter, ganz hoch.'
+			}
+		],
+		stop: 'Ziehen innen am Ellbogen.',
+		stress: ['grip', 'elbow'],
+		muscles: ['lats', 'biceps'],
+		easier: 'assisted-pullup',
+		tag: 'klassiker'
+	},
+	{
+		id: 'overhead-press',
+		photo: true,
+		idea: 'Die Langhantel im Stehen von den Schultern über den Kopf drücken. Klassiker für starke Schultern und einen stabilen Rumpf.',
+		name: 'Schulterdrücken stehend',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Langhantel',
+		short: 'Freies Drücken über Kopf.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'hoch',
+			hands: 'gerade',
+			breath: 'halten'
+		},
+		focus: ['Gesäß und Bauch fest.', 'Kopf geht nach dem Drücken durch.'],
+		steps: [
+			'Stange vor dem Hals auf den Schultern, schulterbreit greifen.',
+			'Gesäß und Bauch fest.',
+			'Stange gerade nach oben drücken, Kopf leicht zurück, dann durch.',
+			'Kontrolliert zurück auf die Schultern.'
+		],
+		feel: 'Schultern, Trizeps, Rumpf.',
+		mistakes: [
+			{
+				wrong: 'Hohlkreuz.',
+				fix: 'Gesäß fester, Rippen runter.'
+			}
+		],
+		stop: 'Schmerz in Schulter oder Ellbogen.',
+		stress: ['overhead', 'wrist_ext'],
+		muscles: ['delt-front', 'triceps-lateral'],
+		easier: 'machine-shoulder-press',
+		tag: 'klassiker'
+	},
+	{
+		id: 'db-shoulder-press',
+		photo: true,
+		idea: 'Sitzend zwei Hanteln über den Kopf drücken. Jede Seite arbeitet für sich.',
+		name: 'Schulterdrücken mit Kurzhanteln',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Kurzhanteln, Bank mit Lehne',
+		short: 'Klassisches Schulterdrücken, schonender als mit der Stange.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'hoch',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Rücken an der Lehne.', 'Unten bis Ohrhöhe.'],
+		steps: [
+			'Aufrecht auf eine Bank mit Lehne, Hanteln auf Schulterhöhe.',
+			'Handflächen nach vorn oder leicht zueinander.',
+			'Hanteln über den Kopf drücken.',
+			'Langsam bis auf Ohrhöhe absenken.'
+		],
+		feel: 'Schultern, Trizeps.',
+		mistakes: [
+			{
+				wrong: 'Hohlkreuz.',
+				fix: 'Rücken an die Lehne.'
+			}
+		],
+		stop: 'Schmerz in der Schulter.',
+		stress: ['overhead'],
+		muscles: ['delt-front', 'delt-side'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'barbell-curl',
+		photo: true,
+		idea: 'Die Stange im Stehen zu den Schultern beugen. Der bekannteste Bizeps-Klassiker.',
+		name: 'Bizeps-Curl mit Langhantel',
+		kind: 'reps',
+		load: true,
+		increment: 1.25,
+		equipment: 'Langhantel oder SZ-Stange',
+		short: 'Klassiker für den Bizeps. Mit SZ-Stange schonender für den Ellbogen.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Ellbogen am Körper.', 'Kein Schwung.'],
+		steps: [
+			'Stange schulterbreit im Untergriff, am besten SZ-Stange.',
+			'Ellbogen an die Seiten.',
+			'Stange zu den Schultern beugen.',
+			'In 3 s ablassen.'
+		],
+		feel: 'Bizeps.',
+		mistakes: [
+			{
+				wrong: 'Mit dem Rücken schwingen.',
+				fix: 'Leichter, Oberkörper still.'
+			}
+		],
+		stop: 'Ziehen innen am Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['biceps'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'preacher-curl',
+		photo: true,
+		idea: 'Die Oberarme liegen auf dem schrägen Polster, du beugst nur die Unterarme. Kein Schummeln möglich.',
+		name: 'Scottcurl',
+		kind: 'reps',
+		load: true,
+		increment: 1.25,
+		equipment: 'Scottbank, SZ-Stange',
+		short: 'Isolierter Bizeps an der Scottbank.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Unten nicht ganz durchstrecken.', 'Langsam runter.'],
+		steps: [
+			'An die Scottbank setzen, Achseln am Polster.',
+			'SZ-Stange im Untergriff.',
+			'Zu den Schultern beugen.',
+			'In 3 s fast ganz ablassen.'
+		],
+		feel: 'Bizeps.',
+		mistakes: [
+			{
+				wrong: 'Unten ruckartig strecken.',
+				fix: 'Kurz vor gestreckt umkehren.'
+			}
+		],
+		stop: 'Ziehen innen am Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['biceps'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'concentration-curl',
+		photo: true,
+		idea: 'Sitzend, Ellbogen am inneren Oberschenkel, eine Hantel hochbeugen. Volle Konzentration auf einen Arm.',
+		name: 'Konzentrationscurl',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Kurzhantel, Bank',
+		short: 'Einseitiger Bizeps-Klassiker.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Oberarm bleibt am Bein.', 'Oben 1 s halten.'],
+		steps: [
+			'Auf eine Bank setzen, Beine breit.',
+			'Ellbogen an die Innenseite des Oberschenkels.',
+			'Hantel zur Schulter beugen, 1 s halten.',
+			'Langsam ablassen. Seite wechseln.'
+		],
+		feel: 'Bizeps.',
+		mistakes: [
+			{
+				wrong: 'Oberkörper hilft mit.',
+				fix: 'Nur der Unterarm bewegt sich.'
+			}
+		],
+		stop: 'Ziehen am Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['biceps'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'skull-crusher',
+		photo: true,
+		idea: 'Rücklings die SZ-Stange von oben bis knapp hinter die Stirn senken und strecken. Der Klassiker für den Trizeps.',
+		name: 'Stirndrücken',
+		kind: 'reps',
+		load: true,
+		increment: 1.25,
+		equipment: 'SZ-Stange, Flachbank',
+		short: 'Trizeps mit der SZ-Stange.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Oberarme bleiben still.', 'Leicht starten.'],
+		steps: [
+			'Rücklings auf die Bank, SZ-Stange eng über der Brust.',
+			'Oberarme leicht Richtung Kopf neigen.',
+			'Stange bis knapp hinter die Stirn senken, nur die Ellbogen beugen.',
+			'Zurück nach oben strecken.'
+		],
+		feel: 'Trizeps.',
+		mistakes: [
+			{
+				wrong: 'Ellbogen gehen auseinander.',
+				fix: 'Ellbogen zeigen nach oben.'
+			}
+		],
+		stop: 'Schmerz im Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['triceps-long', 'triceps-lateral'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'bench-dips',
+		photo: true,
+		idea: 'Hände hinter dir auf einer Bank, Beine vorn, und den Körper absenken. Trizeps ohne Geräte.',
+		name: 'Dips an der Bank',
+		kind: 'reps',
+		load: false,
+		equipment: 'Bank oder Stuhl',
+		short: 'Klassiker für zuhause. Schulter beachten.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Rücken nah an der Bank.', 'Nur bis Oberarm waagerecht.'],
+		steps: [
+			'Hände schulterbreit hinter dir auf eine Bank, Finger nach vorn.',
+			'Beine vor dir, Knie gebeugt (leichter) oder gestreckt.',
+			'Langsam absinken, bis die Oberarme waagerecht sind.',
+			'Hochdrücken.'
+		],
+		feel: 'Trizeps.',
+		mistakes: [
+			{
+				wrong: 'Zu tief, Schulter zieht.',
+				fix: 'Nur bis Oberarm waagerecht.'
+			}
+		],
+		stop: 'Schmerz vorne in der Schulter oder im Handgelenk.',
+		stress: ['wrist_ext', 'elbow'],
+		muscles: ['triceps-lateral'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'db-wrist-curl',
+		photo: true,
+		idea: 'Unterarm auf der Bank, nur das Handgelenk beugt die Hantel nach oben. Der klassische Unterarm-Aufbau.',
+		name: 'Handgelenk-Curls',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Kurzhantel, Bank',
+		short: 'Unterarmbeuger, wichtig für Griff und Ellbogen.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'locker',
+			hands: 'gerade',
+			breath: 'frei'
+		},
+		focus: ['Leichtes Gewicht.', 'Volle Bewegung.'],
+		steps: [
+			'Unterarm auf die Bank oder den Oberschenkel, Handfläche nach oben, Hand über der Kante.',
+			'Hantel locker in den Fingern.',
+			'Handgelenk nach oben beugen.',
+			'Langsam absenken.'
+		],
+		feel: 'Unterarm innen.',
+		mistakes: [
+			{
+				wrong: 'Unterarm hebt mit ab.',
+				fix: 'Unterarm bleibt liegen.'
+			}
+		],
+		stop: 'Schmerz im Handgelenk.',
+		stress: [],
+		muscles: ['wrist', 'grip'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'plank',
+		photo: true,
+		idea: 'Auf den Unterarmen stützen, Körper gerade wie ein Brett. Der Klassiker für einen stabilen Rumpf.',
+		name: 'Unterarmstütz',
+		kind: 'time',
+		load: false,
+		equipment: 'Matte',
+		short: 'Statische Bauchspannung, schont das Handgelenk.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'locker',
+			breath: 'frei'
+		},
+		focus: ['Gesäß fest, Rippen runter.', 'Lieber kürzer und perfekt.'],
+		steps: [
+			'Unterarme unter die Schultern, Hände locker.',
+			'Beine gestreckt nach hinten, Zehen aufgestellt.',
+			'Körper gerade von Kopf bis Ferse, Gesäß und Bauch fest.',
+			'Halten und ruhig atmen.'
+		],
+		feel: 'Ganzer Bauch.',
+		mistakes: [
+			{
+				wrong: 'Hüfte hängt durch.',
+				fix: 'Gesäß fester oder auf die Knie.'
+			}
+		],
+		stop: 'Schmerz im unteren Rücken.',
+		stress: [],
+		muscles: ['abs-upper', 'abs-lower'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'hanging-leg-raise',
+		photo: true,
+		idea: 'An der Stange hängen und die gestreckten Beine nach oben heben. Härter als Knieheben, der untere Bauch brennt.',
+		name: 'Hängendes Beinheben',
+		kind: 'reps',
+		load: false,
+		equipment: 'Klimmzugstange',
+		short: 'Klassiker für den unteren Bauch.',
+		body: {
+			feet: 'locker',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Becken einrollen.', 'Nicht schwingen.'],
+		steps: [
+			'An die Stange hängen, Schultern aktiv.',
+			'Beine gestreckt, Bauch fest.',
+			'Beine bis mindestens waagerecht heben, Becken rollt ein.',
+			'Langsam ablassen.'
+		],
+		feel: 'Unterer Bauch, Hüftbeuger.',
+		mistakes: [
+			{
+				wrong: 'Schwingen.',
+				fix: 'Langsam, unten kurz stoppen.'
+			}
+		],
+		stop: 'Schmerz im Mittelfinger: Schlaufen nutzen.',
+		stress: ['grip'],
+		muscles: ['abs-lower'],
+		easier: 'hanging-knee-raise',
+		tag: 'klassiker'
+	},
+	{
+		id: 'lying-leg-raise',
+		photo: true,
+		idea: 'Auf dem Rücken die gestreckten Beine heben und langsam senken. Unterer Bauch ohne Geräte.',
+		name: 'Beinheben liegend',
+		kind: 'reps',
+		load: false,
+		equipment: 'Matte oder Bank',
+		short: 'Klassiker für den unteren Bauch.',
+		body: {
+			feet: 'locker',
+			core: 'fest',
+			shoulders: 'locker',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Unterer Rücken bleibt am Boden.', 'Langsam runter.'],
+		steps: [
+			'Auf den Rücken legen, Hände unter den Po oder seitlich.',
+			'Beine gestreckt.',
+			'Beine bis senkrecht heben.',
+			'In 3 s absenken, bis knapp über den Boden.'
+		],
+		feel: 'Unterer Bauch.',
+		mistakes: [
+			{
+				wrong: 'Rücken hebt ab.',
+				fix: 'Knie leicht beugen oder kürzerer Weg.'
+			}
+		],
+		stop: 'Schmerz im unteren Rücken.',
+		stress: [],
+		muscles: ['abs-lower'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'russian-twist',
+		photo: true,
+		idea: 'Im Sitzen zurückgelehnt den Oberkörper von Seite zu Seite drehen. Klassiker für den seitlichen Bauch.',
+		name: 'Russian Twist',
+		kind: 'reps',
+		load: false,
+		equipment: 'Matte, Scheibe optional',
+		short: 'Drehung für die seitlichen Bauchmuskeln.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'frei'
+		},
+		focus: ['Die Brust dreht, nicht nur die Arme.', 'Rücken gerade.'],
+		steps: [
+			'Hinsetzen, Knie gebeugt, Oberkörper leicht zurücklehnen.',
+			'Hände vor der Brust, optional mit Scheibe.',
+			'Oberkörper nach rechts drehen, dann nach links.',
+			'Füße am Boden (leichter) oder angehoben (schwer).'
+		],
+		feel: 'Seitlicher Bauch.',
+		mistakes: [
+			{
+				wrong: 'Rund im Rücken.',
+				fix: 'Brust raus, weniger weit zurücklehnen.'
+			}
+		],
+		stop: 'Schmerz im unteren Rücken.',
+		stress: ['spine'],
+		muscles: ['obliques'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'mountain-climber',
+		photo: true,
+		idea: 'In der Liegestützposition abwechselnd die Knie zur Brust ziehen wie beim Klettern. Bauch und Puls.',
+		name: 'Bergsteiger',
+		kind: 'time',
+		load: false,
+		equipment: 'Keine',
+		short: 'Klassiker für Rumpf und Kondition.',
+		body: {
+			feet: 'federnd',
+			core: 'fest',
+			shoulders: 'weit',
+			hands: 'gerade',
+			breath: 'frei'
+		},
+		focus: ['Hüfte bleibt unten.', 'Hände unter den Schultern.'],
+		steps: [
+			'Liegestützposition, Hände unter den Schultern, am besten auf Fäusten.',
+			'Ein Knie zur Brust ziehen.',
+			'Schnell wechseln, als würdest du laufen.',
+			'Gleichmäßiger Rhythmus bis die Zeit um ist.'
+		],
+		feel: 'Bauch, Hüftbeuger, Puls.',
+		mistakes: [
+			{
+				wrong: 'Po hoch in der Luft.',
+				fix: 'Hüfte runter, Körper gerade.'
+			}
+		],
+		stop: 'Schmerz im Handgelenk: auf Fäusten.',
+		stress: ['wrist_ext'],
+		muscles: ['abs-lower', 'quads'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'box-jump',
+		photo: true,
+		idea: 'Aus dem Stand explosiv auf eine Box springen und weich landen. Schnellkraft wie beim Sprint.',
+		name: 'Box Jump',
+		kind: 'reps',
+		load: false,
+		equipment: 'Stabile Box',
+		short: 'Klassiker für Sprungkraft.',
+		body: {
+			feet: 'federnd',
+			core: 'fest',
+			shoulders: 'locker',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Weich und leise landen.', 'Runter steigen, nicht springen.'],
+		steps: [
+			'Vor eine stabile Box stellen, Füße hüftbreit.',
+			'Arme nach hinten, kurz in die Knie.',
+			'Explosiv abspringen, Arme schwingen nach vorn.',
+			'Weich auf der Box landen, aufrichten, herunter steigen.'
+		],
+		feel: 'Oberschenkel, Gesäß, Waden.',
+		mistakes: [
+			{
+				wrong: 'Box zu hoch.',
+				fix: 'Niedrig starten, die Landung zählt.'
+			}
+		],
+		stop: 'Schmerz im Knie oder Sprunggelenk.',
+		stress: ['impact'],
+		muscles: ['quads', 'glutes'],
+		tag: 'klassiker'
 	}
 ];
