@@ -21,31 +21,39 @@
 	const shown = $derived<View>(member ? view : 'body');
 </script>
 
-{#if shown === 'body'}
-	<BodyView />
-{:else if shown === 'workout'}
-	<WorkoutView />
-{:else}
-	<HistoryView />
-{/if}
+<div class="muskel">
+	{#if shown === 'body'}
+		<BodyView />
+	{:else if shown === 'workout'}
+		<WorkoutView />
+	{:else}
+		<HistoryView />
+	{/if}
 
-{#if muskel.configured}<Account />{/if}
+	{#if muskel.configured}<Account />{/if}
 
-{#if member}
-	<nav aria-label="Bereiche">
-		{#each TABS as t (t.id)}
-			<button aria-current={shown === t.id ? 'page' : undefined} onclick={() => (view = t.id)}>
-				<span class="icon">
-					<Icon name={t.icon} size={24} />
-					{#if t.id === 'workout' && muskel.current}<span class="badge"></span>{/if}
-				</span>
-				<span>{t.label}</span>
-			</button>
-		{/each}
-	</nav>
-{/if}
+	{#if member}
+		<nav aria-label="Bereiche">
+			{#each TABS as t (t.id)}
+				<button aria-current={shown === t.id ? 'page' : undefined} onclick={() => (view = t.id)}>
+					<span class="icon">
+						<Icon name={t.icon} size={24} />
+						{#if t.id === 'workout' && muskel.current}<span class="badge"></span>{/if}
+					</span>
+					<span>{t.label}</span>
+				</button>
+			{/each}
+		</nav>
+	{/if}
+</div>
 
 <style>
+	/* One quiet accent, only for progress, done sets and supersets. */
+	.muskel {
+		--accent: #64d2ff;
+		--accent-soft: rgba(100, 210, 255, 0.14);
+		display: contents;
+	}
 	nav {
 		position: fixed;
 		inset: auto 0 0;

@@ -13,6 +13,7 @@
 
 <style>
 	.thumb {
+		display: block;
 		flex: none;
 		width: 64px;
 		height: 48px;

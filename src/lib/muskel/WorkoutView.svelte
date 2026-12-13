@@ -88,6 +88,18 @@
 	let info = $state<ExerciseT | null>(null);
 	let infoOpen = $state(false);
 	let confirmEnd = $state(false);
+
+	const kg = (v?: number) => (v == null ? '–' : String(v).replace('.', ','));
+	const isDone = (item: Item) => item.sets.every((s) => s.done);
+	/** Position of an item inside its superset: none, first, middle or last. */
+	function groupPos(i: number): '' | 'first' | 'mid' | 'last' {
+		const items = w?.items ?? [];
+		const g = items[i]?.group;
+		if (!g) return '';
+		const prev = items[i - 1]?.group === g;
+		const next = items[i + 1]?.group === g;
+		return prev && next ? 'mid' : prev ? 'last' : next ? 'first' : '';
+	}
 </script>
 
 <div class="page">
@@ -148,35 +160,37 @@
 		</section>
 
 		<button class="btn primary big block" disabled={splitId === 'free' && !free.length} onclick={roll}>
-			Workout würfeln
+			<Icon name="dice" /> Workout würfeln
 		</button>
-		<button class="btn block" onclick={() => muskel.create('Workout', [])}>Leer starten</button>
+		<button class="quiet" onclick={() => muskel.create('Workout', [])}>Leer starten</button>
 	{:else}
-		<header class="page-head">
-			<p class="eyebrow num">{doneCount} von {allSets} Sätzen</p>
+		<header class="head-w">
 			<h1>{w.title}</h1>
+			<div class="progress" aria-label="{doneCount} von {allSets} Sätzen">
+				<span style="width:{allSets ? (doneCount / allSets) * 100 : 0}%"></span>
+			</div>
+			<p class="tiny faint num">{doneCount} / {allSets} Sätze</p>
 		</header>
 
-		<div class="items">
+		<ol class="items">
 			{#each w.items as item, i (item.key)}
 				{@const e = ex(item.exercise)}
-				{@const grouped = !!item.group}
-				{@const linkedNext = !!item.group && w.items[i + 1]?.group === item.group}
-				<article class="item" class:grouped class:open={open === item.key}>
+				{@const pos = groupPos(i)}
+				{@const linkedNext = pos === 'first' || pos === 'mid'}
+				<li class="item {pos ? `ss-${pos}` : ''}" class:done={isDone(item)}>
+					{#if pos === 'first'}<span class="ss-label">Supersatz</span>{/if}
 					<button
-						class="head"
+						class="row-head"
 						onclick={() => (open = open === item.key ? null : item.key)}
 						aria-expanded={open === item.key}
 					>
-						<Thumb id={e.id} photo={e.photo} />
+						<span class="pic"><Thumb id={e.id} photo={e.photo} /></span>
 						<span class="txt">
 							<span class="name">{e.name}</span>
-							<span class="tiny muted num">{summary(item)}</span>
+							<span class="meta num">{summary(item)}</span>
 							{#if lastText(item)}
-								<span class="tiny faint num">
-									{lastText(item)}{#if muskel.stepUp(e)}<span class="up">
-											+{String(stepOf(e)).replace('.', ',')} kg
-										</span>{/if}
+								<span class="last num">
+									{lastText(item)}{#if muskel.stepUp(e)}<span class="up">+{kg(stepOf(e))} kg</span>{/if}
 								</span>
 							{/if}
 						</span>
@@ -186,7 +200,7 @@
 					</button>
 
 					{#if open === item.key}
-						<div class="sets">
+						<div class="editor">
 							{#if e.kind === 'time'}
 								{@const next = item.sets.findIndex((x) => !x.done)}
 								{@const target = item.sets[next === -1 ? item.sets.length - 1 : next]}
@@ -199,8 +213,8 @@
 								/>
 							{/if}
 							{#each item.sets as s, k (k)}
-								<div class="set">
-									<span class="faint num idx">{k + 1}</span>
+								<div class="set" class:on={s.done}>
+									<span class="idx num">{k + 1}</span>
 									{#if s.seconds != null && s.reps == null}
 										<Stepper
 											label="Sekunden"
@@ -210,7 +224,12 @@
 											onchange={() => muskel.touch()}
 										/>
 									{:else}
-										<Stepper label="Wiederholungen" bind:value={s.reps} onchange={() => muskel.touch()} />
+										<Stepper
+											label="Wiederholungen"
+											bind:value={s.reps}
+											unit="×"
+											onchange={() => muskel.touch()}
+										/>
 									{/if}
 									{#if e.load}
 										<Stepper
@@ -228,63 +247,70 @@
 										aria-pressed={s.done}
 										onclick={() => ((s.done = !s.done), muskel.touch())}
 									>
-										{#if s.done}<Icon name="check" size={18} />{/if}
+										<Icon name="check" size={18} />
 									</button>
 								</div>
 							{/each}
-							<div class="row tools">
-								<button class="btn small" onclick={() => muskel.setCount(i, item.sets.length - 1)}>
-									<Icon name="minus" size={16} /> Satz
+							<div class="tools">
+								<div class="sets-count">
+									<button aria-label="Satz weniger" onclick={() => muskel.setCount(i, item.sets.length - 1)}>
+										<Icon name="minus" size={16} />
+									</button>
+									<span class="tiny num">{item.sets.length} Sätze</span>
+									<button aria-label="Satz mehr" onclick={() => muskel.setCount(i, item.sets.length + 1)}>
+										<Icon name="plus" size={16} />
+									</button>
+								</div>
+								<span class="spacer"></span>
+								<button aria-label="Neu würfeln" onclick={() => rerollAt(i)}>
+									<Icon name="dice" size={18} />
 								</button>
-								<button class="btn small" onclick={() => muskel.setCount(i, item.sets.length + 1)}>
-									<Icon name="plus" size={16} /> Satz
+								<button aria-label="Anleitung" onclick={() => ((info = e), (infoOpen = true))}>
+									<Icon name="info" size={18} />
 								</button>
-								<button class="btn small" onclick={() => rerollAt(i)}>Würfeln</button>
-								<button class="btn small" onclick={() => ((info = e), (infoOpen = true))}>
-									<Icon name="info" size={16} />
+								<button aria-label="Nach oben" disabled={i === 0} onclick={() => muskel.move(i, -1)}>
+									<Icon name="up" size={18} />
 								</button>
 								<button
-									class="btn small"
-									onclick={() => muskel.move(i, -1)}
-									aria-label="Nach oben"
-									disabled={i === 0}
-								>
-									↑
-								</button>
-								<button
-									class="btn small"
-									onclick={() => muskel.move(i, 1)}
 									aria-label="Nach unten"
 									disabled={i === w.items.length - 1}
+									onclick={() => muskel.move(i, 1)}
 								>
-									↓
+									<Icon name="down" size={18} />
 								</button>
-								<button class="btn small" onclick={() => muskel.remove(i)}>
-									<Icon name="close" size={16} />
+								<button aria-label="Entfernen" onclick={() => muskel.remove(i)}>
+									<Icon name="trash" size={18} />
 								</button>
 							</div>
 						</div>
 					{/if}
-				</article>
 
-				{#if i < w.items.length - 1}
-					<button class="link" class:on={linkedNext} onclick={() => muskel.toggleSuperset(i)}>
-						<span class="line"></span>
-						<span class="tiny">{linkedNext ? 'Supersatz' : 'verbinden'}</span>
-						<span class="line"></span>
-					</button>
-				{/if}
+					{#if i < w.items.length - 1}
+						<button
+							class="joint"
+							class:on={linkedNext}
+							aria-label={linkedNext ? 'Supersatz lösen' : 'Mit der nächsten Übung zum Supersatz verbinden'}
+							onclick={() => muskel.toggleSuperset(i)}
+						>
+							<Icon name="link" size={14} />
+						</button>
+					{/if}
+				</li>
 			{/each}
-		</div>
+		</ol>
 
-		<button class="btn block" onclick={() => (adding = true)}><Icon name="plus" /> Übung hinzufügen</button>
+		<button class="quiet" onclick={() => (adding = true)}><Icon name="plus" size={18} /> Übung</button>
 		{#if confirmEnd}
 			<div class="stack">
 				<button class="btn primary big block" onclick={() => ((confirmEnd = false), muskel.finish())}>
-					Speichern und beenden
+					Speichern
 				</button>
-				<button class="btn block" onclick={() => ((confirmEnd = false), muskel.discard())}>Verwerfen</button>
-				<button class="btn block" onclick={() => (confirmEnd = false)}>Weiter trainieren</button>
+				<div class="row end-row">
+					<button class="quiet" onclick={() => (confirmEnd = false)}>Weiter trainieren</button>
+					<button class="quiet danger" onclick={() => ((confirmEnd = false), muskel.discard())}>
+						Verwerfen
+					</button>
+				</div>
 			</div>
 		{:else}
 			<button class="btn primary big block" onclick={() => (confirmEnd = true)}>Workout beenden</button>
@@ -294,7 +320,7 @@
 
 <Sheet bind:open={adding} title="Übung hinzufügen">
 	<div class="stack">
-		<input class="input" type="search" placeholder="Suchen" bind:value={query} />
+		<input id="muskel-add-search" class="input" type="search" placeholder="Suchen" bind:value={query} />
 		<div class="list">
 			{#each found as e (e.id)}
 				<button class="list-item" onclick={() => (muskel.add(e), (adding = false), (query = ''))}>
@@ -328,104 +354,247 @@
 		color: var(--bg);
 		border-color: var(--text);
 	}
+	.quiet {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		min-height: 44px;
+		color: var(--muted);
+		font-size: 15px;
+	}
+	.quiet.danger {
+		color: var(--red);
+	}
+	.end-row {
+		justify-content: space-between;
+	}
+
+	/* ---------------- workout header */
+	.head-w {
+		display: grid;
+		gap: 10px;
+		padding-top: 12px;
+	}
+	.progress {
+		height: 3px;
+		border-radius: 2px;
+		background: var(--line);
+		overflow: hidden;
+	}
+	.progress span {
+		display: block;
+		height: 100%;
+		background: var(--accent);
+		transition: width 0.4s ease;
+	}
+
+	/* ---------------- list */
 	.items {
+		list-style: none;
+		margin: 0;
+		padding: 0;
 		display: grid;
 	}
 	.item {
-		border: 0.5px solid var(--line);
-		border-radius: 14px;
-		overflow: hidden;
+		position: relative;
+		padding: 0 0 0 0;
 	}
-	.item.grouped {
-		border-color: var(--muted);
+	/* Supersets: a thin accent rail on the left that joins the rows. */
+	.item.ss-first,
+	.item.ss-mid,
+	.item.ss-last {
+		padding-left: 14px;
 	}
-	.head {
+	.item.ss-first::before,
+	.item.ss-mid::before,
+	.item.ss-last::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		width: 2px;
+		border-radius: 1px;
+		background: var(--accent);
+		top: 0;
+		bottom: 0;
+	}
+	.item.ss-first::before {
+		top: 30px;
+	}
+	.item.ss-last::before {
+		bottom: calc(100% - 52px);
+	}
+	.ss-label {
+		display: block;
+		padding-top: 10px;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--accent);
+	}
+	.row-head {
 		display: flex;
 		align-items: center;
-		gap: 12px;
+		gap: 14px;
 		width: 100%;
-		padding: 10px;
+		padding: 12px 0;
 		text-align: left;
+	}
+	.pic {
+		flex: none;
+	}
+	.pic :global(.thumb) {
+		width: 76px;
+		height: 57px;
+		border-radius: 12px;
+	}
+	.item.done .pic {
+		opacity: 0.5;
 	}
 	.txt {
 		flex: 1;
 		min-width: 0;
 		display: grid;
-		gap: 2px;
+		gap: 3px;
 	}
 	.name {
+		font-size: 17px;
 		font-weight: 500;
+		line-height: 1.25;
+	}
+	.meta {
+		font-size: 15px;
+		color: var(--muted);
+	}
+	.last {
+		font-size: 12px;
+		color: var(--faint);
 	}
 	.up {
 		margin-left: 6px;
-		color: var(--text);
+		padding: 1px 6px;
+		border-radius: 999px;
+		background: var(--accent-soft);
+		color: var(--accent);
 		font-weight: 600;
 	}
 	.ticks {
 		display: flex;
-		gap: 3px;
+		gap: 4px;
 		flex: none;
 	}
 	.dot {
-		width: 7px;
-		height: 7px;
+		width: 6px;
+		height: 6px;
 		border-radius: 50%;
 		background: var(--fill-strong);
+		transition: background 0.2s ease;
 	}
 	.dot.on {
-		background: var(--text);
+		background: var(--accent);
 	}
-	.sets {
+
+	/* The joint between two rows: a hairline with a small link in the middle. */
+	.joint {
+		position: relative;
 		display: grid;
-		gap: 6px;
-		padding: 4px 10px 12px;
-		border-top: 0.5px solid var(--line);
+		place-items: center;
+		width: 100%;
+		height: 22px;
+		color: var(--faint);
+	}
+	.joint::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 50%;
+		height: 0.5px;
+		background: var(--line);
+	}
+	.joint :global(svg) {
+		position: relative;
+		background: var(--bg);
+		padding: 0 8px;
+		box-sizing: content-box;
+	}
+	.joint.on {
+		color: var(--accent);
+	}
+	.joint.on::before {
+		opacity: 0;
+	}
+
+	/* ---------------- editor */
+	.editor {
+		display: grid;
+		gap: 2px;
+		padding: 0 0 12px;
 	}
 	.set {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 0;
 		min-width: 0;
+		padding: 2px 0;
 	}
 	.idx {
-		width: 1.2em;
+		width: 1.4em;
+		font-size: 13px;
+		color: var(--faint);
+	}
+	.set.on :global(.v) {
+		color: var(--muted);
 	}
 	.check {
-		width: 36px;
-		height: 36px;
+		width: 34px;
+		height: 34px;
 		flex: none;
 		border-radius: 50%;
-		border: 1.5px solid var(--faint);
+		border: 1px solid var(--line);
 		display: grid;
 		place-items: center;
+		color: transparent;
+		transition:
+			background 0.2s ease,
+			color 0.2s ease;
 	}
 	.check.on {
-		background: var(--text);
-		border-color: var(--text);
+		background: var(--accent);
+		border-color: var(--accent);
 		color: var(--bg);
 	}
 	.tools {
-		flex-wrap: wrap;
-		gap: 6px;
-		padding-top: 6px;
-	}
-	.link {
 		display: flex;
 		align-items: center;
-		gap: 8px;
-		padding: 6px 0;
-		color: var(--faint);
+		gap: 2px;
+		padding-top: 8px;
+		color: var(--muted);
 	}
-	.link .line {
+	.tools button {
+		width: 38px;
+		height: 38px;
+		display: grid;
+		place-items: center;
+		border-radius: 10px;
+	}
+	.tools button:active {
+		background: var(--fill);
+	}
+	.tools button:disabled {
+		opacity: 0.3;
+	}
+	.sets-count {
+		display: flex;
+		align-items: center;
+		gap: 2px;
+	}
+	.sets-count span {
+		min-width: 4.5em;
+		text-align: center;
+	}
+	.spacer {
 		flex: 1;
-		height: 0.5px;
-		background: var(--line);
-	}
-	.link.on {
-		color: var(--text);
-	}
-	.link.on .line {
-		background: var(--muted);
 	}
 </style>
