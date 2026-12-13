@@ -91,41 +91,114 @@ export const MUSCLES = {
 	traps: 'Trapez',
 	'lower-back': 'Unterer Rücken',
 	biceps: 'Bizeps',
-	triceps: 'Trizeps',
-	forearms: 'Unterarme',
-	abs: 'Bauch',
+	brachialis: 'Armbeuger unter dem Bizeps',
+	'triceps-long': 'Trizeps, langer Kopf',
+	'triceps-lateral': 'Trizeps außen',
+	grip: 'Griffkraft',
+	wrist: 'Handgelenk',
+	'abs-upper': 'Bauch oben',
+	'abs-lower': 'Bauch unten',
 	obliques: 'Seitlicher Bauch',
 	glutes: 'Gesäß',
 	quads: 'Oberschenkel vorne',
-	hamstrings: 'Beinbeuger',
+	'ham-hip': 'Beinbeuger über die Hüfte',
+	'ham-knee': 'Beinbeuger über das Knie',
 	adductors: 'Oberschenkel innen',
 	abductors: 'Hüfte außen',
-	calves: 'Waden',
+	calves: 'Wade, mit gestrecktem Bein trainiert',
+	soleus: 'Tiefe Wade, mit gebeugtem Knie trainiert',
 	neck: 'Nacken'
 } as const;
 export type MuscleId = keyof typeof MUSCLES;
 export const Muscle = z.enum(keysOf(MUSCLES));
 
-/** Tappable body regions and the muscles behind them, in display order. */
-export const REGIONS: { id: string; label: string; parts: MuscleId[] }[] = [
-	{ id: 'chest', label: 'Brust', parts: ['chest-upper', 'chest-mid', 'chest-lower'] },
-	{ id: 'front-deltoids', label: 'Schulter', parts: ['delt-front', 'delt-side'] },
-	{ id: 'back-deltoids', label: 'Schulter hinten', parts: ['delt-rear'] },
-	{ id: 'upper-back', label: 'Oberer Rücken', parts: ['lats', 'mid-back'] },
-	{ id: 'trapezius', label: 'Trapez', parts: ['traps'] },
-	{ id: 'lower-back', label: 'Unterer Rücken', parts: ['lower-back'] },
-	{ id: 'biceps', label: 'Bizeps', parts: ['biceps'] },
-	{ id: 'triceps', label: 'Trizeps', parts: ['triceps'] },
-	{ id: 'forearm', label: 'Unterarme', parts: ['forearms'] },
-	{ id: 'abs', label: 'Bauch', parts: ['abs'] },
-	{ id: 'obliques', label: 'Seitlicher Bauch', parts: ['obliques'] },
-	{ id: 'gluteal', label: 'Gesäß', parts: ['glutes'] },
-	{ id: 'quadriceps', label: 'Oberschenkel vorne', parts: ['quads'] },
-	{ id: 'hamstring', label: 'Beinbeuger', parts: ['hamstrings'] },
-	{ id: 'adductor', label: 'Oberschenkel innen', parts: ['adductors'] },
-	{ id: 'abductors', label: 'Hüfte außen', parts: ['abductors'] },
-	{ id: 'calves', label: 'Waden', parts: ['calves'] },
-	{ id: 'neck', label: 'Nacken', parts: ['neck'] }
+/**
+ * Tappable body regions. Where training can really shift the emphasis inside a
+ * muscle, the region has parts; the app shows "Alle" first, then the parts.
+ */
+export const REGIONS: { id: string; label: string; parts: { id: MuscleId; label: string }[] }[] = [
+	{
+		id: 'chest',
+		label: 'Brust',
+		parts: [
+			{ id: 'chest-upper', label: 'Oben' },
+			{ id: 'chest-mid', label: 'Mitte' },
+			{ id: 'chest-lower', label: 'Unten' }
+		]
+	},
+	{
+		id: 'front-deltoids',
+		label: 'Schulter',
+		parts: [
+			{ id: 'delt-front', label: 'Vorne' },
+			{ id: 'delt-side', label: 'Seitlich' }
+		]
+	},
+	{ id: 'back-deltoids', label: 'Schulter hinten', parts: [{ id: 'delt-rear', label: 'Hinten' }] },
+	{
+		id: 'upper-back',
+		label: 'Oberer Rücken',
+		parts: [
+			{ id: 'lats', label: 'Breit' },
+			{ id: 'mid-back', label: 'Mitte' }
+		]
+	},
+	{ id: 'trapezius', label: 'Trapez', parts: [{ id: 'traps', label: 'Trapez' }] },
+	{ id: 'lower-back', label: 'Unterer Rücken', parts: [{ id: 'lower-back', label: 'Unten' }] },
+	{
+		id: 'biceps',
+		label: 'Bizeps',
+		parts: [
+			{ id: 'biceps', label: 'Bizeps' },
+			{ id: 'brachialis', label: 'Darunter' }
+		]
+	},
+	{
+		id: 'triceps',
+		label: 'Trizeps',
+		parts: [
+			{ id: 'triceps-long', label: 'Lang' },
+			{ id: 'triceps-lateral', label: 'Außen' }
+		]
+	},
+	{
+		id: 'forearm',
+		label: 'Unterarme',
+		parts: [
+			{ id: 'grip', label: 'Griff' },
+			{ id: 'wrist', label: 'Handgelenk' }
+		]
+	},
+	{
+		id: 'abs',
+		label: 'Bauch',
+		parts: [
+			{ id: 'abs-upper', label: 'Oben' },
+			{ id: 'abs-lower', label: 'Unten' }
+		]
+	},
+	{ id: 'obliques', label: 'Seitlicher Bauch', parts: [{ id: 'obliques', label: 'Seitlich' }] },
+	{ id: 'gluteal', label: 'Gesäß', parts: [{ id: 'glutes', label: 'Gesäß' }] },
+	{ id: 'quadriceps', label: 'Oberschenkel vorne', parts: [{ id: 'quads', label: 'Vorne' }] },
+	{
+		id: 'hamstring',
+		label: 'Beinbeuger',
+		parts: [
+			{ id: 'ham-hip', label: 'Hüfte' },
+			{ id: 'ham-knee', label: 'Knie' }
+		]
+	},
+	{ id: 'adductor', label: 'Oberschenkel innen', parts: [{ id: 'adductors', label: 'Innen' }] },
+	{ id: 'abductors', label: 'Hüfte außen', parts: [{ id: 'abductors', label: 'Außen' }] },
+	{
+		id: 'calves',
+		label: 'Waden',
+		parts: [
+			{ id: 'calves', label: 'Gestreckt' },
+			{ id: 'soleus', label: 'Gebeugt' }
+		]
+	},
+	{ id: 'neck', label: 'Nacken', parts: [{ id: 'neck', label: 'Nacken' }] }
 ];
 
 // ------------------------------------------------------------ exercise

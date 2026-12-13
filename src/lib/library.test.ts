@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { EXERCISES } from '#shared/exercises.ts';
-import { MUSCLES, type MuscleId } from '#shared/schema.ts';
+import { MUSCLES, REGIONS, type MuscleId } from '#shared/schema.ts';
 import { library, referencedIds, startPlan } from './library.ts';
 
 describe('content', () => {
@@ -27,11 +27,15 @@ describe('content', () => {
 		expect(thin).toEqual([]);
 	});
 
-	it('offers at least five exercises for every muscle', () => {
-		const few = (Object.keys(MUSCLES) as MuscleId[])
-			.map((m) => [m, [...library.values()].filter((e) => e.muscles.includes(m)).length] as const)
-			.filter(([, n]) => n < 5);
-		expect(few).toEqual([]);
+	it('offers enough exercises for every muscle and part', () => {
+		const count = (m: MuscleId) => [...library.values()].filter((e) => e.muscles.includes(m)).length;
+		const thinRegions = REGIONS.filter(
+			(r) =>
+				new Set([...library.values()].filter((e) => r.parts.some((p) => e.muscles.includes(p.id)))).size < 5
+		).map((r) => r.id);
+		expect(thinRegions).toEqual([]);
+		const thinParts = (Object.keys(MUSCLES) as MuscleId[]).filter((m) => count(m) < 3);
+		expect(thinParts).toEqual([]);
 	});
 
 	it('has photos for every photo flag and no unused photos', () => {

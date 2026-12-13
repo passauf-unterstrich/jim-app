@@ -158,7 +158,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Ziehen am Ellbogen.',
 		stress: [],
-		muscles: ['chest-mid', 'triceps'],
+		muscles: ['chest-mid', 'triceps-lateral'],
 		home: 'pushup'
 	},
 	{
@@ -272,7 +272,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz vorne in der Schulter oder im Ellbogen.',
 		stress: ['elbow'],
-		muscles: ['chest-lower', 'triceps'],
+		muscles: ['chest-lower', 'triceps-lateral'],
 		easier: 'assisted-dip'
 	},
 	{
@@ -308,7 +308,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz in Schulter oder Ellbogen.',
 		stress: ['elbow'],
-		muscles: ['chest-lower', 'triceps'],
+		muscles: ['chest-lower', 'triceps-lateral'],
 		harder: 'chest-dips'
 	},
 	{
@@ -379,7 +379,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schwindel oder Druck im Kopf: aufsetzen.',
 		stress: ['elbow'],
-		muscles: ['chest-lower', 'triceps'],
+		muscles: ['chest-lower', 'triceps-lateral'],
 		home: 'incline-pushup'
 	},
 	{
@@ -415,7 +415,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Stechen in der Schulter.',
 		stress: ['overhead'],
-		muscles: ['delt-front', 'triceps'],
+		muscles: ['delt-front', 'triceps-lateral'],
 		home: 'pike-pushup'
 	},
 	{
@@ -976,7 +976,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im Mittelfinger oder Ellbogen: leichter oder Zughilfen.',
 		stress: ['grip'],
-		muscles: ['forearms', 'traps']
+		muscles: ['grip', 'traps']
 	},
 	{
 		id: 'wall-slides',
@@ -1219,7 +1219,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz hinten im Ellbogen.',
 		stress: ['elbow', 'overhead'],
-		muscles: ['triceps'],
+		muscles: ['triceps-long'],
 		home: 'close-grip-pushup'
 	},
 	{
@@ -1254,7 +1254,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz in Handgelenk oder Ellbogen.',
 		stress: ['wrist_ext', 'elbow'],
-		muscles: ['triceps', 'chest-mid'],
+		muscles: ['triceps-lateral', 'chest-mid'],
 		easier: 'knee-pushup'
 	},
 	{
@@ -1289,7 +1289,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im Ellbogen.',
 		stress: ['elbow'],
-		muscles: ['triceps']
+		muscles: ['triceps-lateral']
 	},
 	{
 		id: 'dead-hang',
@@ -1322,7 +1322,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im Mittelfinger oder Handgelenk.',
 		stress: ['grip'],
-		muscles: ['forearms', 'lats']
+		muscles: ['grip', 'lats']
 	},
 	{
 		id: 'reverse-curl',
@@ -1357,7 +1357,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz außen am Ellbogen.',
 		stress: ['elbow'],
-		muscles: ['forearms', 'biceps']
+		muscles: ['wrist', 'brachialis']
 	},
 	{
 		id: 'cable-crunch',
@@ -1392,7 +1392,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im unteren Rücken.',
 		stress: [],
-		muscles: ['abs'],
+		muscles: ['abs-upper'],
 		home: 'dead-bug'
 	},
 	{
@@ -1427,7 +1427,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im Mittelfinger: Dip-Station oder Schlaufen.',
 		stress: ['grip'],
-		muscles: ['abs'],
+		muscles: ['abs-lower'],
 		home: 'dead-bug'
 	},
 	{
@@ -1462,7 +1462,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im unteren Rücken.',
 		stress: ['wrist_ext'],
-		muscles: ['abs'],
+		muscles: ['abs-upper', 'abs-lower'],
 		easier: 'dead-bug'
 	},
 	{
@@ -1496,7 +1496,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im unteren Rücken.',
 		stress: [],
-		muscles: ['abs']
+		muscles: ['abs-lower']
 	},
 	{
 		id: 'cable-woodchop',
@@ -1565,7 +1565,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im Mittelfinger.',
 		stress: ['grip'],
-		muscles: ['obliques', 'forearms']
+		muscles: ['obliques', 'grip']
 	},
 	{
 		id: 'landmine-rotation',
@@ -1775,7 +1775,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Krampf oder Schmerz im Knie.',
 		stress: [],
-		muscles: ['hamstrings'],
+		muscles: ['ham-knee'],
 		home: 'nordic-curl'
 	},
 	{
@@ -1811,7 +1811,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Krampf im Oberschenkel.',
 		stress: [],
-		muscles: ['hamstrings']
+		muscles: ['ham-knee']
 	},
 	{
 		id: 'nordic-curl',
@@ -1845,7 +1845,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Stechen in der Oberschenkelrückseite.',
 		stress: [],
-		muscles: ['hamstrings']
+		muscles: ['ham-knee']
 	},
 	{
 		id: 'adductor-machine',
@@ -2223,7 +2223,7 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz in der Achillessehne.',
 		stress: [],
-		muscles: ['calves']
+		muscles: ['soleus']
 	},
 	{
 		id: 'leg-press-calf-raise',
@@ -2498,5 +2498,244 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Schmerz oder Kribbeln.',
 		stress: [],
 		muscles: ['neck']
+	},
+	{
+		id: 'crunch-pause',
+		photo: true,
+		idea: 'Auf dem Rücken die Schultern einrollen und oben 2 s fest halten. Ohne Schwung wird der klassische Crunch richtig hart.',
+		name: 'Crunch mit Pause',
+		kind: 'reps',
+		load: false,
+		equipment: 'Matte',
+		short: 'Oberer Bauch ohne Geräte, mit Halten statt Tempo.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'locker',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Rippen Richtung Becken ziehen.', 'Oben 2 s halten, Kinn locker.'],
+		steps: [
+			'Auf den Rücken legen, Füße aufgestellt, Fingerspitzen an die Schläfen.',
+			'Unteren Rücken leicht in den Boden drücken.',
+			'Kopf und Schultern einrollen, bis die Schulterblätter knapp vom Boden sind, 2 s halten.',
+			'Langsam ablegen.'
+		],
+		feel: 'Oberer Bauch.',
+		mistakes: [
+			{
+				wrong: 'Am Kopf ziehen.',
+				fix: 'Hände nur an den Schläfen, der Bauch rollt ein.'
+			}
+		],
+		stop: 'Schmerz im Nacken oder unteren Rücken.',
+		stress: [],
+		muscles: ['abs-upper']
+	},
+	{
+		id: 'reverse-crunch',
+		photo: true,
+		idea: 'Auf dem Rücken das Becken einrollen und die Knie Richtung Brust heben, als würdest du den Po vom Boden schälen. Trifft den unteren Bauch.',
+		name: 'Reverse Crunch',
+		kind: 'reps',
+		load: false,
+		equipment: 'Matte oder Bank',
+		short: 'Unterer Bauch über das Einrollen des Beckens.',
+		body: {
+			feet: 'locker',
+			core: 'fest',
+			shoulders: 'locker',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Das Becken rollt, nicht nur die Beine.', 'Langsam ablassen.'],
+		steps: [
+			'Auf den Rücken legen, Hände neben dem Körper oder hinter dem Kopf an einer Bank festhalten.',
+			'Knie 90° über der Hüfte.',
+			'Becken einrollen und vom Boden heben, Knie Richtung Brust.',
+			'In 3 s abrollen, bis das Becken wieder liegt.'
+		],
+		feel: 'Unterer Bauch.',
+		mistakes: [
+			{
+				wrong: 'Mit Schwung die Beine werfen.',
+				fix: 'Langsam, die Bewegung ist klein.'
+			}
+		],
+		stop: 'Schmerz im unteren Rücken.',
+		stress: [],
+		muscles: ['abs-lower']
+	},
+	{
+		id: 'db-overhead-extension',
+		photo: true,
+		idea: 'Eine Hantel mit beiden Händen hinter dem Kopf absenken und nach oben strecken. Dehnt den langen Trizepskopf, den größten Teil des Arms.',
+		name: 'Trizeps über Kopf mit Kurzhantel',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Eine Kurzhantel, Bank mit Lehne',
+		short: 'Langer Trizepskopf aus der Dehnung.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'hoch',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Ellbogen zeigen nach vorn.', 'Hinten tief, aber schmerzfrei.'],
+		steps: [
+			'Aufrecht auf eine Bank mit Lehne setzen, Hantel mit beiden Händen am oberen Kopf greifen.',
+			'Hantel über den Kopf strecken.',
+			'Langsam hinter den Kopf absenken, Ellbogen bleiben eng.',
+			'Nach oben strecken.'
+		],
+		feel: 'Trizeps hinten oben.',
+		mistakes: [
+			{
+				wrong: 'Hohlkreuz.',
+				fix: 'Rippen unten, Rücken an der Lehne.'
+			}
+		],
+		stop: 'Schmerz hinten im Ellbogen oder in der Schulter.',
+		stress: ['elbow', 'overhead'],
+		muscles: ['triceps-long']
+	},
+	{
+		id: 'lying-db-extension',
+		photo: true,
+		idea: 'Auf der Bank liegen und die Hanteln neben den Kopf absenken, nur die Unterarme bewegen sich. Klassiker für dicke Trizeps.',
+		name: 'Liegendes Trizepsstrecken',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Kurzhanteln, Flachbank',
+		short: 'Trizeps mit Kurzhanteln, neutraler Griff schont den Ellbogen.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Oberarme bleiben still.', 'Handflächen zueinander.'],
+		steps: [
+			'Auf die Flachbank legen, Hanteln über der Brust, Handflächen zueinander.',
+			'Oberarme leicht schräg Richtung Kopf neigen.',
+			'Hanteln neben die Ohren absenken, nur die Ellbogen beugen.',
+			'Zurück nach oben strecken.'
+		],
+		feel: 'Trizeps.',
+		mistakes: [
+			{
+				wrong: 'Ellbogen wandern nach außen.',
+				fix: 'Ellbogen zeigen Richtung Decke.'
+			}
+		],
+		stop: 'Schmerz im Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['triceps-long', 'triceps-lateral']
+	},
+	{
+		id: 'rope-hammer-curl',
+		photo: true,
+		idea: 'Ein Seil am Kabel mit Daumen nach oben hochbeugen. Trifft den Muskel unter dem Bizeps, der den Arm dicker macht, und schont den Ellbogen.',
+		name: 'Hammer-Curl am Seil',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Kabelzug unten, Seil',
+		short: 'Armbeuger mit neutralem Griff am Kabel.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Ellbogen am Körper.', 'Oben 1 s halten.'],
+		steps: [
+			'Kabel unten, Seil greifen, Daumen zeigen nach oben.',
+			'Aufrecht stehen, Ellbogen an den Seiten.',
+			'Seil zu den Schultern beugen, 1 s halten.',
+			'In 3 s ablassen.'
+		],
+		feel: 'Armbeuger, Unterarm außen.',
+		mistakes: [
+			{
+				wrong: 'Oberkörper schwingt.',
+				fix: 'Leichter, Oberkörper still.'
+			}
+		],
+		stop: 'Ziehen am Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['brachialis']
+	},
+	{
+		id: 'bent-knee-calf-raise',
+		idea: 'Auf einer Stufe stehen, Knie deutlich gebeugt, und die Fersen heben. Mit gebeugtem Knie arbeitet die tiefe Wade.',
+		name: 'Wadenheben mit gebeugtem Knie',
+		kind: 'reps',
+		load: false,
+		equipment: 'Stufe',
+		short: 'Schollenmuskel ohne Geräte.',
+		body: {
+			feet: 'federnd',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Knie bleibt die ganze Zeit gebeugt.', 'Unten dehnen.'],
+		steps: [
+			'Mit den Fußballen auf eine Stufe stellen, festhalten.',
+			'Knie etwa 30° beugen und so lassen.',
+			'Fersen so hoch wie möglich drücken, 1 s halten.',
+			'Langsam tief absenken.'
+		],
+		feel: 'Untere, tiefe Wade.',
+		mistakes: [
+			{
+				wrong: 'Knie streckt sich mit.',
+				fix: 'Knie bleibt gebeugt, sonst arbeitet die obere Wade.'
+			}
+		],
+		stop: 'Schmerz in der Achillessehne.',
+		stress: [],
+		muscles: ['soleus']
+	},
+	{
+		id: 'wall-sit-calf-raise',
+		idea: 'Im Wandsitz sitzen und die Fersen abwechselnd oder zusammen heben. Brennt in Waden und Oberschenkeln zugleich.',
+		name: 'Wandsitz mit Fersenheben',
+		kind: 'reps',
+		load: false,
+		equipment: 'Wand',
+		short: 'Tiefe Wade und Oberschenkel ohne Geräte.',
+		body: {
+			feet: 'federnd',
+			core: 'aktiv',
+			shoulders: 'locker',
+			hands: 'locker',
+			breath: 'frei'
+		},
+		focus: ['Rücken an der Wand, Knie 90°.', 'Fersen ganz hoch.'],
+		steps: [
+			'Rücken an die Wand, runterrutschen bis die Knie etwa 90° gebeugt sind.',
+			'Füße hüftbreit, Knie über den Fersen.',
+			'Beide Fersen heben und senken, ohne die Höhe zu verlieren.',
+			'Bis die Wiederholungen geschafft sind, dann aufstehen.'
+		],
+		feel: 'Wade, Oberschenkel vorn.',
+		mistakes: [
+			{
+				wrong: 'Po rutscht nach oben.',
+				fix: 'Position halten, lieber weniger Wiederholungen.'
+			}
+		],
+		stop: 'Schmerz im Knie.',
+		stress: [],
+		muscles: ['soleus', 'quads']
 	}
 ];

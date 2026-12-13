@@ -293,7 +293,7 @@ export const BASE: In[] = [
 	// ================================================================ push
 	{
 		id: 'knee-pushup',
-		muscles: ['chest-mid', 'triceps'],
+		muscles: ['chest-mid', 'triceps-lateral'],
 		idea: 'Ein Liegestütz, aber auf den Knien: Körper wie ein Brett von Knie bis Kopf, Brust bis knapp über den Boden. Baut Brust und Arme auf.',
 		name: 'Liegestütz auf den Knien',
 		kind: 'reps',
@@ -326,7 +326,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'incline-pushup',
-		muscles: ['chest-lower', 'triceps'],
+		muscles: ['chest-lower', 'triceps-lateral'],
 		photo: true,
 		idea: 'Ein Liegestütz mit den Händen auf einer Bank. Je höher die Hände, desto leichter.',
 		name: 'Liegestütz erhöht',
@@ -350,7 +350,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'pushup',
-		muscles: ['chest-mid', 'triceps'],
+		muscles: ['chest-mid', 'triceps-lateral'],
 		photo: true,
 		idea: 'Der klassische Liegestütz auf Griffen: Brett von Ferse bis Kopf, Brust runter, hochdrücken.',
 		name: 'Liegestütz',
@@ -375,7 +375,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'db-bench',
-		muscles: ['chest-mid', 'triceps'],
+		muscles: ['chest-mid', 'triceps-lateral'],
 		photo: true,
 		idea: 'Auf der Bank liegen und zwei Hanteln von der Brust nach oben drücken. Die Kraftübung für die Brust.',
 		name: 'Kurzhantel-Bankdrücken',
@@ -462,7 +462,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'pike-pushup',
-		muscles: ['delt-front', 'triceps'],
+		muscles: ['delt-front', 'triceps-lateral'],
 		idea: 'Hüfte hoch wie ein umgedrehtes V, dann den Kopf vor den Händen Richtung Boden senken. Schulterkraft ohne Geräte.',
 		name: 'Pike-Liegestütz',
 		kind: 'reps',
@@ -744,7 +744,7 @@ export const BASE: In[] = [
 	// ================================================================ arms
 	{
 		id: 'hammer-curl',
-		muscles: ['biceps', 'forearms'],
+		muscles: ['brachialis', 'grip'],
 		photo: true,
 		idea: 'Hanteln hochbeugen, die Daumen zeigen nach oben wie beim Hammer halten. Bizeps, schonend für Ellbogen.',
 		name: 'Hammer-Curl',
@@ -795,7 +795,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'rope-pushdown',
-		muscles: ['triceps'],
+		muscles: ['triceps-lateral'],
 		photo: true,
 		idea: 'Ein Seil am Kabelzug von der Brust nach unten drücken und unten auseinanderziehen. Für die Rückseite des Oberarms.',
 		name: 'Trizepsdrücken am Seil',
@@ -878,7 +878,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'db-rdl',
-		muscles: ['hamstrings', 'glutes', 'lower-back'],
+		muscles: ['ham-hip', 'glutes', 'lower-back'],
 		photo: true,
 		idea: 'Po nach hinten schieben, als wolltest du mit dem Hintern eine Tür zumachen, Hanteln gleiten an den Beinen runter. Beinrückseite und Gesäß.',
 		name: 'Rumänisches Kreuzheben',
@@ -910,7 +910,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'sl-rdl',
-		muscles: ['hamstrings', 'glutes'],
+		muscles: ['ham-hip', 'glutes'],
 		idea: 'Auf einem Bein stehen und nach vorn kippen wie eine Wippe, das freie Bein geht nach hinten. Balance und Gesäß.',
 		name: 'Einbeiniges Kreuzheben',
 		kind: 'reps',
@@ -1013,7 +1013,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'kb-deadlift',
-		muscles: ['glutes', 'hamstrings'],
+		muscles: ['glutes', 'ham-hip'],
 		idea: 'Eine Kettlebell zwischen den Füßen aufheben wie eine schwere Tasche, mit geradem Rücken. Lernt die Hüftbewegung.',
 		name: 'Kettlebell-Kreuzheben',
 		kind: 'reps',
@@ -1042,7 +1042,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'kb-swing',
-		muscles: ['glutes', 'hamstrings', 'lower-back'],
+		muscles: ['glutes', 'ham-hip', 'lower-back'],
 		photo: true,
 		idea: 'Die Kettlebell zwischen den Beinen nach hinten schwingen und mit einem Hüftstoß nach vorn schießen. Puls und Gesäß.',
 		name: 'Kettlebell-Swing',
@@ -1097,7 +1097,7 @@ export const BASE: In[] = [
 	// ================================================================ core
 	{
 		id: 'dead-bug',
-		muscles: ['abs'],
+		muscles: ['abs-lower'],
 		photo: true,
 		idea: 'Auf dem Rücken wie ein Käfer, Arme und Beine in der Luft, dann diagonal Arm und Bein strecken. Bauchspannung ohne Hohlkreuz.',
 		name: 'Toter Käfer',
@@ -1123,7 +1123,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'pallof',
-		muscles: ['obliques', 'abs'],
+		muscles: ['obliques', 'abs-lower'],
 		photo: true,
 		idea: 'Seitlich zum Kabelzug den Griff vor der Brust wegdrücken, ohne dich mitdrehen zu lassen. Bauch, der Drehung widersteht.',
 		name: 'Pallof Press',
@@ -1220,7 +1220,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'wrist-iso',
-		muscles: ['forearms'],
+		muscles: ['wrist'],
 		idea: 'Eine Hantel oder Flasche ruhig halten, ohne dass sich das Handgelenk bewegt. Beruhigt gereizte Sehnen.',
 		name: 'Handgelenk halten',
 		kind: 'time',
@@ -1247,7 +1247,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'wrist-eccentric',
-		muscles: ['forearms'],
+		muscles: ['wrist'],
 		photo: true,
 		idea: 'Mit der anderen Hand hochheben, allein ganz langsam absenken. Baut die Sehnen am Unterarm wieder auf.',
 		name: 'Handgelenk langsam absenken',
@@ -1557,7 +1557,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'jefferson-curl',
-		muscles: ['lower-back', 'hamstrings'],
+		muscles: ['lower-back', 'ham-hip'],
 		idea: 'Mit leichter Hantel Wirbel für Wirbel nach unten einrollen und wieder hoch. Macht Rücken und Beinrückseite beweglich und belastbar.',
 		name: 'Jefferson Curl',
 		kind: 'reps',

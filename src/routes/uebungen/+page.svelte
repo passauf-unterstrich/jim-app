@@ -12,19 +12,20 @@
 	const regionInfo = $derived(REGIONS.find((r) => r.id === region) ?? null);
 	const noGear = (e: ExerciseT) => !e.equipment || /^(keine|matte|wand)/i.test(e.equipment);
 
-	// Exercises for the chosen muscle: those that hit it first come first, machines before bodyweight.
+	// Exercises for the chosen muscle or part ("Alle" = the whole region). Those that
+	// hit it first come first, machines before bodyweight.
 	const forPart = $derived.by(() => {
-		if (!part) return [];
-		const m = part as MuscleId;
+		if (!regionInfo) return [];
+		const targets = part ? [part as MuscleId] : regionInfo.parts.map((p) => p.id);
+		const rank = (e: ExerciseT) =>
+			Math.min(...targets.map((t) => (e.muscles.includes(t) ? e.muscles.indexOf(t) : 9)));
 		return [...training.lib.values()]
-			.filter((e) => e.muscles.includes(m))
+			.filter((e) => rank(e) < 9)
 			.sort(
 				(a, b) =>
-					a.muscles.indexOf(m) - b.muscles.indexOf(m) ||
-					Number(noGear(a)) - Number(noGear(b)) ||
-					a.name.localeCompare(b.name, 'de')
+					rank(a) - rank(b) || Number(noGear(a)) - Number(noGear(b)) || a.name.localeCompare(b.name, 'de')
 			)
-			.slice(0, 10);
+			.slice(0, part ? 10 : 15);
 	});
 
 	const list = $derived(
@@ -40,10 +41,6 @@
 			].flatMap((b) => b.items.map((i) => i.exercise))
 		)
 	);
-	const short = (m: string) => {
-		const t = MUSCLES[m as MuscleId].replace(/^(Brust|Schulter) /, '');
-		return t.charAt(0).toUpperCase() + t.slice(1);
-	};
 </script>
 
 <svelte:head><title>Übungen · Jim</title></svelte:head>
@@ -61,10 +58,12 @@
 			<h2>{regionInfo.label}</h2>
 			{#if regionInfo.parts.length > 1}
 				<div class="segmented" role="group" aria-label="Bereich">
-					{#each regionInfo.parts as p (p)}
-						<button aria-pressed={part === p} onclick={() => (part = p)}>{short(p)}</button>
+					<button aria-pressed={part === null} onclick={() => (part = null)}>Alle</button>
+					{#each regionInfo.parts as p (p.id)}
+						<button aria-pressed={part === p.id} onclick={() => (part = p.id)}>{p.label}</button>
 					{/each}
 				</div>
+				{#if part}<p class="tiny muted">{MUSCLES[part as MuscleId]}</p>{/if}
 			{/if}
 			<div class="list">
 				{#each forPart as e (e.id)}

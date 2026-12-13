@@ -36,7 +36,7 @@
 			return;
 		}
 		region = k;
-		part = REGIONS.find((r) => r.id === k)?.parts[0] ?? null;
+		part = null; // "Alle" first; the parts come one tap later
 	}
 
 	// Drag to turn, tap to select. A small move threshold keeps taps reliable.
@@ -83,7 +83,7 @@
 		const k = key(m);
 		if (INERT.has(k)) return 'inert';
 		if (!region) return '';
-		if (k === region) return region === 'chest' ? 'base' : 'on';
+		if (k === region) return band ? 'base' : 'on';
 		return 'dim';
 	};
 </script>
