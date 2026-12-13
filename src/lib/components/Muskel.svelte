@@ -18,6 +18,7 @@
 	const noGear = (e: ExerciseT) => !e.equipment || /^(keine|matte|wand)/i.test(e.equipment);
 
 	// Geheimtipps first (that is the inspiration), then by how directly they hit the muscle.
+	const order = (e: ExerciseT) => (e.tag === 'geheimtipp' ? 0 : e.tag === 'klassiker' ? 1 : 2);
 	const list = $derived.by(() => {
 		if (!info) return [];
 		const targets = part ? [part as MuscleId] : info.parts.map((p) => p.id);
@@ -27,7 +28,7 @@
 			.filter((e) => rank(e) < 9)
 			.sort(
 				(a, b) =>
-					Number(b.tag === 'geheimtipp') - Number(a.tag === 'geheimtipp') ||
+					order(a) - order(b) ||
 					rank(a) - rank(b) ||
 					Number(b.photo) - Number(a.photo) ||
 					a.name.localeCompare(b.name, 'de')

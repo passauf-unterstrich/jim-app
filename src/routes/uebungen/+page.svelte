@@ -11,6 +11,8 @@
 	let query = $state('');
 
 	const regionInfo = $derived(REGIONS.find((r) => r.id === region) ?? null);
+	// Classics first, then the creative picks, then everything else.
+	const order = (e: ExerciseT) => (e.tag === 'klassiker' ? 0 : e.tag === 'geheimtipp' ? 1 : 2);
 	const noGear = (e: ExerciseT) => !e.equipment || /^(keine|matte|wand)/i.test(e.equipment);
 
 	// Exercises for the chosen muscle or part ("Alle" = the whole region). Those that
@@ -24,9 +26,12 @@
 			.filter((e) => rank(e) < 9)
 			.sort(
 				(a, b) =>
-					rank(a) - rank(b) || Number(noGear(a)) - Number(noGear(b)) || a.name.localeCompare(b.name, 'de')
+					rank(a) - rank(b) ||
+					order(a) - order(b) ||
+					Number(noGear(a)) - Number(noGear(b)) ||
+					a.name.localeCompare(b.name, 'de')
 			)
-			.slice(0, part ? 10 : 15);
+			.slice(0, part ? 12 : 20);
 	});
 
 	const list = $derived(
