@@ -30,12 +30,16 @@ do $$ begin
   end;
 end $$;
 
+insert into muskel.workouts (id, title, started_at, data)
+  values ('30000000-0000-0000-0000-000000000001', 'Push', now(), '{"items":[]}');
+
 -- user B sees nothing of A and cannot write into A's session
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b', false);
 do $$ begin
   if (select count(*) from jim.sessions) <> 0 then raise exception 'B sees A sessions'; end if;
   if (select count(*) from jim.set_logs) <> 0 then raise exception 'B sees A sets'; end if;
   if (select count(*) from jim.plan_versions) <> 0 then raise exception 'B sees A plan'; end if;
+  if (select count(*) from muskel.workouts) <> 0 then raise exception 'B sees A muskel workouts'; end if;
   begin
     insert into jim.set_logs (id, session_id, exercise)
       values (gen_random_uuid(), '10000000-0000-0000-0000-000000000001', 'x');

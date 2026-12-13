@@ -13,8 +13,8 @@ ${AS[@]+"${AS[@]}"} "$BIN/initdb" -D "$DIR/data" -U postgres --auth=trust --loca
 ${AS[@]+"${AS[@]}"} "$BIN/pg_ctl" -D "$DIR/data" -o "-k $DIR -c listen_addresses=''" -l "$DIR/log" start >/dev/null
 PSQL=(psql -h "$DIR" -U postgres -d postgres -v ON_ERROR_STOP=1 -q)
 "${PSQL[@]}" -f tests/supabase-stub.sql
-"${PSQL[@]}" -f supabase/jim.sql
+"${PSQL[@]}" -f supabase/jim.sql -f supabase/muskel.sql
 # Applied on every deploy, so it must run twice without errors.
-"${PSQL[@]}" -f supabase/jim.sql
+"${PSQL[@]}" -f supabase/jim.sql -f supabase/muskel.sql
 "${PSQL[@]}" -f tests/db.test.sql
 echo "database tests passed"

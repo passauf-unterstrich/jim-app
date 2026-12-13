@@ -29,10 +29,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Apply the jim schema
+      - name: Apply the jim and muskel schemas
         if: env.SUPABASE_ACCESS_TOKEN != ''
         run: |
-          jq -Rs '{query: .}' supabase/jim.sql > "$RUNNER_TEMP/query.json"
+          cat supabase/jim.sql supabase/muskel.sql | jq -Rs '{query: .}' > "$RUNNER_TEMP/query.json"
           curl -sS --fail-with-body -X POST "$API/database/query" \
             -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
             --data @"$RUNNER_TEMP/query.json" > /dev/null
@@ -45,16 +45,18 @@ jobs:
             echo "::warning::Kein Zugriff auf die Data-API-Einstellungen. Bitte 'jim' einmalig im Dashboard unter Exposed schemas eintragen."
             exit 0
           fi
-          if echo ",${current// /}," | grep -q ",jim,"; then
-            echo "jim already exposed: $current"
-          else
-            if curl -sS --fail -X PATCH "$API/postgrest" \
+          wanted="$current"
+          for schema in jim muskel; do
+            echo ",${wanted// /}," | grep -q ",$schema," || wanted="$wanted, $schema"
+          done
+          if [ "$wanted" = "$current" ]; then
+            echo "already exposed: $current"
+          elif curl -sS --fail -X PATCH "$API/postgrest" \
               -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
-              --data "$(jq -n --arg s "$current, jim" '{db_schema: $s}')" > /dev/null; then
-              echo "exposed: $current, jim"
-            else
-              echo "::warning::Darf die Data-API-Einstellungen nicht ändern. Bitte 'jim' einmalig im Dashboard unter Exposed schemas eintragen (aktuell: $current)."
-            fi
+              --data "$(jq -n --arg s "$wanted" '{db_schema: $s}')" > /dev/null; then
+            echo "exposed: $wanted"
+          else
+            echo "::warning::Darf die Data-API-Einstellungen nicht ändern. Bitte einmalig im Dashboard unter Exposed schemas eintragen: $wanted"
           fi
       - name: Deploy chat connector
         if: env.SUPABASE_ACCESS_TOKEN != ''

@@ -1,137 +1,80 @@
 <script lang="ts">
-	// Muskel: turn the body, tap a muscle, browse exercises as pictures.
-	// Deliberately almost no text.
-	import { REGIONS, type ExerciseT, type MuscleId } from '#shared/schema.ts';
-	import { library } from '#lib/library.ts';
-	import { resolve } from '$app/paths';
-	import BodyPicker from './BodyPicker.svelte';
-	import ExerciseCard from './ExerciseCard.svelte';
-	import Sheet from './Sheet.svelte';
+	// Muskel: three places, one tap apart. Body to discover, workout to train,
+	// history to see progress.
+	import Icon, { type IconName } from './Icon.svelte';
+	import BodyView from '#lib/muskel/BodyView.svelte';
+	import HistoryView from '#lib/muskel/HistoryView.svelte';
+	import WorkoutView from '#lib/muskel/WorkoutView.svelte';
+	import { muskel } from '#lib/muskel/store.svelte.ts';
 
-	let region = $state<string | null>(null);
-	let part = $state<string | null>(null);
-	let open = $state<ExerciseT | null>(null);
-	let sheet = $state(false);
-
-	const base = resolve('/').replace(/\/$/, '');
-	const info = $derived(REGIONS.find((r) => r.id === region) ?? null);
-	const noGear = (e: ExerciseT) => !e.equipment || /^(keine|matte|wand)/i.test(e.equipment);
-
-	// Geheimtipps first (that is the inspiration), then by how directly they hit the muscle.
-	const order = (e: ExerciseT) => (e.tag === 'geheimtipp' ? 0 : e.tag === 'klassiker' ? 1 : 2);
-	const list = $derived.by(() => {
-		if (!info) return [];
-		const targets = part ? [part as MuscleId] : info.parts.map((p) => p.id);
-		const rank = (e: ExerciseT) =>
-			Math.min(...targets.map((t) => (e.muscles.includes(t) ? e.muscles.indexOf(t) : 9)));
-		return [...library.values()]
-			.filter((e) => rank(e) < 9)
-			.sort(
-				(a, b) =>
-					order(a) - order(b) ||
-					rank(a) - rank(b) ||
-					Number(b.photo) - Number(a.photo) ||
-					a.name.localeCompare(b.name, 'de')
-			);
-	});
-
-	function show(e: ExerciseT) {
-		open = e;
-		sheet = true;
-	}
+	type View = 'body' | 'workout' | 'history';
+	const TABS: { id: View; label: string; icon: IconName }[] = [
+		{ id: 'body', label: 'Übungen', icon: 'dumbbell' },
+		{ id: 'workout', label: 'Workout', icon: 'today' },
+		{ id: 'history', label: 'Verlauf', icon: 'chart' }
+	];
+	let view = $state<View>('body');
+	muskel.start();
 </script>
 
-<div class="page muskel">
-	<BodyPicker bind:region bind:part />
+{#if view === 'body'}
+	<BodyView />
+{:else if view === 'workout'}
+	<WorkoutView />
+{:else}
+	<HistoryView />
+{/if}
 
-	{#if info}
-		<section class="stack">
-			<h1>{info.label}</h1>
-			{#if info.parts.length > 1}
-				<div class="segmented" role="group" aria-label="Bereich">
-					<button aria-pressed={part === null} onclick={() => (part = null)}>Alle</button>
-					{#each info.parts as p (p.id)}
-						<button aria-pressed={part === p.id} onclick={() => (part = p.id)}>{p.label}</button>
-					{/each}
-				</div>
-			{/if}
-			<div class="grid">
-				{#each list as e (e.id)}
-					<button class="tile" onclick={() => show(e)}>
-						<span class="img">
-							{#if e.photo}
-								<img src="{base}/photos/{e.id}/1.jpg" alt="" loading="lazy" decoding="async" />
-							{/if}
-							{#if e.tag === 'geheimtipp'}<span class="badge">Geheimtipp</span>{/if}
-							<span class="gear">{noGear(e) ? 'ohne Gerät' : ''}</span>
-						</span>
-						<span class="name">{e.name}</span>
-					</button>
-				{/each}
-			</div>
-		</section>
-	{/if}
-</div>
-
-<Sheet bind:open={sheet} title={open?.name ?? ''}>
-	{#if open}<ExerciseCard ex={open} />{/if}
-</Sheet>
+<nav aria-label="Bereiche">
+	{#each TABS as t (t.id)}
+		<button aria-current={view === t.id ? 'page' : undefined} onclick={() => (view = t.id)}>
+			<span class="icon">
+				<Icon name={t.icon} size={24} />
+				{#if t.id === 'workout' && muskel.current}<span class="badge"></span>{/if}
+			</span>
+			<span>{t.label}</span>
+		</button>
+	{/each}
+</nav>
 
 <style>
-	.muskel {
-		padding-bottom: calc(40px + var(--safe-bottom));
+	nav {
+		position: fixed;
+		inset: auto 0 0;
+		display: flex;
+		justify-content: center;
+		padding: 8px 8px calc(6px + var(--safe-bottom));
+		background: rgba(0, 0, 0, 0.82);
+		backdrop-filter: saturate(180%) blur(20px);
+		-webkit-backdrop-filter: saturate(180%) blur(20px);
+		border-top: 0.5px solid var(--line);
+		z-index: 10;
 	}
-	h1 {
-		font-size: 30px;
-	}
-	.grid {
+	nav button {
+		flex: 1;
+		max-width: 120px;
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 14px 10px;
+		justify-items: center;
+		gap: 3px;
+		padding: 2px 0;
+		font-size: 11px;
+		font-weight: 500;
+		color: var(--faint);
 	}
-	.tile {
-		display: grid;
-		gap: 6px;
-		text-align: left;
+	nav button[aria-current='page'] {
+		color: var(--text);
 	}
-	.img {
+	.icon {
 		position: relative;
-		display: block;
-		aspect-ratio: 4 / 3;
-		border-radius: 12px;
-		overflow: hidden;
-		background: var(--fill);
-	}
-	.img img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		filter: grayscale(1) contrast(1.05) brightness(0.85);
+		display: grid;
 	}
 	.badge {
 		position: absolute;
-		left: 6px;
-		top: 6px;
-		font-size: 10px;
-		font-weight: 700;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-		color: var(--bg);
+		top: -2px;
+		right: -6px;
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
 		background: var(--text);
-		border-radius: 4px;
-		padding: 2px 5px;
-	}
-	.gear {
-		position: absolute;
-		right: 8px;
-		bottom: 6px;
-		font-size: 11px;
-		color: var(--text);
-		text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
-	}
-	.name {
-		font-size: 15px;
-		font-weight: 500;
-		line-height: 1.25;
 	}
 </style>
