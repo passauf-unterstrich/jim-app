@@ -2,7 +2,6 @@
 	// Muskel · Verlauf: every finished workout, newest first.
 	import { library } from '#lib/library.ts';
 	import Thumb from '#lib/components/Thumb.svelte';
-	import Account from './Account.svelte';
 	import { muskel } from './store.svelte.ts';
 
 	let open = $state<string | null>(null);
@@ -64,7 +63,6 @@
 			{/each}
 		</div>
 	{/if}
-	{#if muskel.configured}<Account />{/if}
 </div>
 
 <style>

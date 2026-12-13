@@ -2,6 +2,7 @@
 	// Muskel: three places, one tap apart. Body to discover, workout to train,
 	// history to see progress.
 	import Icon, { type IconName } from './Icon.svelte';
+	import Account from '#lib/muskel/Account.svelte';
 	import BodyView from '#lib/muskel/BodyView.svelte';
 	import HistoryView from '#lib/muskel/HistoryView.svelte';
 	import WorkoutView from '#lib/muskel/WorkoutView.svelte';
@@ -15,27 +16,34 @@
 	];
 	let view = $state<View>('body');
 	muskel.start();
+	// Without an account there are only the exercises; workouts and history need one.
+	const member = $derived(!muskel.configured || !!muskel.session);
+	const shown = $derived<View>(member ? view : 'body');
 </script>
 
-{#if view === 'body'}
+{#if shown === 'body'}
 	<BodyView />
-{:else if view === 'workout'}
+{:else if shown === 'workout'}
 	<WorkoutView />
 {:else}
 	<HistoryView />
 {/if}
 
-<nav aria-label="Bereiche">
-	{#each TABS as t (t.id)}
-		<button aria-current={view === t.id ? 'page' : undefined} onclick={() => (view = t.id)}>
-			<span class="icon">
-				<Icon name={t.icon} size={24} />
-				{#if t.id === 'workout' && muskel.current}<span class="badge"></span>{/if}
-			</span>
-			<span>{t.label}</span>
-		</button>
-	{/each}
-</nav>
+{#if muskel.configured}<Account />{/if}
+
+{#if member}
+	<nav aria-label="Bereiche">
+		{#each TABS as t (t.id)}
+			<button aria-current={shown === t.id ? 'page' : undefined} onclick={() => (view = t.id)}>
+				<span class="icon">
+					<Icon name={t.icon} size={24} />
+					{#if t.id === 'workout' && muskel.current}<span class="badge"></span>{/if}
+				</span>
+				<span>{t.label}</span>
+			</button>
+		{/each}
+	</nav>
+{/if}
 
 <style>
 	nav {

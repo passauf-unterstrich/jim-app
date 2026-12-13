@@ -8,6 +8,7 @@
 	import Sheet from '#lib/components/Sheet.svelte';
 	import Thumb from '#lib/components/Thumb.svelte';
 	import { DURATIONS, exercisesFor, generate, reroll, SPLITS } from './generator.ts';
+	import SetTimer from './SetTimer.svelte';
 	import Stepper from './Stepper.svelte';
 	import { muskel, type Item } from './store.svelte.ts';
 
@@ -186,6 +187,17 @@
 
 					{#if open === item.key}
 						<div class="sets">
+							{#if e.kind === 'time'}
+								{@const next = item.sets.findIndex((x) => !x.done)}
+								{@const target = item.sets[next === -1 ? item.sets.length - 1 : next]}
+								<SetTimer
+									seconds={target.seconds ?? 40}
+									onfinish={() => {
+										if (next !== -1) item.sets[next].done = true;
+										muskel.touch();
+									}}
+								/>
+							{/if}
 							{#each item.sets as s, k (k)}
 								<div class="set">
 									<span class="faint num idx">{k + 1}</span>

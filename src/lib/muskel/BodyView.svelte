@@ -76,7 +76,7 @@
 </div>
 
 <Sheet bind:open={sheet} title={open?.name ?? ''}>
-	{#if open}
+	{#if open && (muskel.session || !muskel.configured)}
 		{@const inWorkout = !!muskel.current?.items.some((i) => i.exercise === open?.id)}
 		<div class="stack">
 			<button
@@ -89,6 +89,8 @@
 			</button>
 			<ExerciseCard ex={open} />
 		</div>
+	{:else if open}
+		<ExerciseCard ex={open} />
 	{/if}
 </Sheet>
 

@@ -69,6 +69,25 @@ class Muskel {
 		if (error) this.error = 'Anmeldung fehlgeschlagen. Prüfe E-Mail und Passwort.';
 	}
 
+	/** Open sign-up. Returns true when the account still needs its e-mail confirmed. */
+	async signUp(email: string, password: string): Promise<boolean> {
+		this.error = '';
+		const { data, error } = await db.auth.signUp({
+			email,
+			password,
+			options: { emailRedirectTo: location.origin + location.pathname }
+		});
+		if (error) {
+			this.error = error.message.includes('registered')
+				? 'Diese E-Mail hat schon ein Konto. Melde dich an.'
+				: error.message.includes('Password')
+					? 'Das Passwort ist zu kurz, mindestens 8 Zeichen.'
+					: 'Konto konnte nicht angelegt werden. Versuch es gleich nochmal.';
+			return false;
+		}
+		return !data.session;
+	}
+
 	async signOut() {
 		await db.auth.signOut();
 		this.session = null;
