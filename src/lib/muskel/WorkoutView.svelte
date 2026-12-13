@@ -8,6 +8,7 @@
 	import Sheet from '#lib/components/Sheet.svelte';
 	import Thumb from '#lib/components/Thumb.svelte';
 	import { DURATIONS, exercisesFor, generate, reroll, SPLITS } from './generator.ts';
+	import Guided from './Guided.svelte';
 	import SetTimer from './SetTimer.svelte';
 	import Stepper from './Stepper.svelte';
 	import { muskel, type Item } from './store.svelte.ts';
@@ -88,6 +89,7 @@
 	let info = $state<ExerciseT | null>(null);
 	let infoOpen = $state(false);
 	let confirmEnd = $state(false);
+	let guided = $state(false);
 
 	const kg = (v?: number) => (v == null ? '–' : String(v).replace('.', ','));
 	const isDone = (item: Item) => item.sets.every((s) => s.done);
@@ -102,221 +104,235 @@
 	}
 </script>
 
-<div class="page">
-	{#if !w}
-		<header class="page-head">
-			<h1>Workout</h1>
-		</header>
+{#if w && guided}
+	<Guided onclose={() => (guided = false)} />
+{:else}
+	<div class="page">
+		{#if !w}
+			<header class="page-head">
+				<h1>Workout</h1>
+			</header>
 
-		<section class="stack">
-			<h3 class="section-title">Split</h3>
-			<div class="chips">
-				{#each SPLITS as s (s.id)}
-					<button class="chip-btn" aria-pressed={splitId === s.id} onclick={() => pickSplit(s.id)}>
-						{s.label}
-					</button>
-				{/each}
-				<button class="chip-btn" aria-pressed={splitId === 'free'} onclick={() => (splitId = 'free')}>
-					Frei
-				</button>
-			</div>
-		</section>
-
-		{#if splitId === 'free'}
 			<section class="stack">
-				<h3 class="section-title">Muskeln</h3>
+				<h3 class="section-title">Split</h3>
 				<div class="chips">
-					{#each REGIONS as r (r.id)}
-						<button
-							class="chip-btn"
-							aria-pressed={free.includes(r.id)}
-							onclick={() => (free = free.includes(r.id) ? free.filter((x) => x !== r.id) : [...free, r.id])}
-						>
-							{r.label}
+					{#each SPLITS as s (s.id)}
+						<button class="chip-btn" aria-pressed={splitId === s.id} onclick={() => pickSplit(s.id)}>
+							{s.label}
 						</button>
+					{/each}
+					<button class="chip-btn" aria-pressed={splitId === 'free'} onclick={() => (splitId = 'free')}>
+						Frei
+					</button>
+				</div>
+			</section>
+
+			{#if splitId === 'free'}
+				<section class="stack">
+					<h3 class="section-title">Muskeln</h3>
+					<div class="chips">
+						{#each REGIONS as r (r.id)}
+							<button
+								class="chip-btn"
+								aria-pressed={free.includes(r.id)}
+								onclick={() =>
+									(free = free.includes(r.id) ? free.filter((x) => x !== r.id) : [...free, r.id])}
+							>
+								{r.label}
+							</button>
+						{/each}
+					</div>
+				</section>
+			{:else if split && split.days.length > 1}
+				<section class="stack">
+					<h3 class="section-title">Heute</h3>
+					<div class="chips">
+						{#each split.days as d (d.id)}
+							<button class="chip-btn" aria-pressed={day?.id === d.id} onclick={() => (dayId = d.id)}>
+								{d.label}
+							</button>
+						{/each}
+					</div>
+				</section>
+			{/if}
+
+			<section class="stack">
+				<h3 class="section-title">Dauer</h3>
+				<div class="segmented" role="group" aria-label="Dauer">
+					{#each DURATIONS as m (m)}
+						<button aria-pressed={minutes === m} onclick={() => (minutes = m)}>{m} min</button>
 					{/each}
 				</div>
 			</section>
-		{:else if split && split.days.length > 1}
-			<section class="stack">
-				<h3 class="section-title">Heute</h3>
-				<div class="chips">
-					{#each split.days as d (d.id)}
-						<button class="chip-btn" aria-pressed={day?.id === d.id} onclick={() => (dayId = d.id)}>
-							{d.label}
-						</button>
-					{/each}
-				</div>
-			</section>
-		{/if}
 
-		<section class="stack">
-			<h3 class="section-title">Dauer</h3>
-			<div class="segmented" role="group" aria-label="Dauer">
-				{#each DURATIONS as m (m)}
-					<button aria-pressed={minutes === m} onclick={() => (minutes = m)}>{m} min</button>
-				{/each}
-			</div>
-		</section>
-
-		<button class="btn primary big block" disabled={splitId === 'free' && !free.length} onclick={roll}>
-			<Icon name="dice" /> Workout würfeln
-		</button>
-		<button class="quiet" onclick={() => muskel.create('Workout', [])}>Leer starten</button>
-	{:else}
-		<header class="head-w">
-			<h1>{w.title}</h1>
-			<div class="progress" aria-label="{doneCount} von {allSets} Sätzen">
-				<span style="width:{allSets ? (doneCount / allSets) * 100 : 0}%"></span>
-			</div>
-			<p class="tiny faint num">{doneCount} / {allSets} Sätze</p>
-		</header>
-
-		<ol class="items">
-			{#each w.items as item, i (item.key)}
-				{@const e = ex(item.exercise)}
-				{@const pos = groupPos(i)}
-				{@const linkedNext = pos === 'first' || pos === 'mid'}
-				<li class="item {pos ? `ss-${pos}` : ''}" class:done={isDone(item)}>
-					{#if pos === 'first'}<span class="ss-label">Supersatz</span>{/if}
-					<button
-						class="row-head"
-						onclick={() => (open = open === item.key ? null : item.key)}
-						aria-expanded={open === item.key}
-					>
-						<span class="pic"><Thumb id={e.id} photo={e.photo} /></span>
-						<span class="txt">
-							<span class="name">{e.name}</span>
-							<span class="meta num">{summary(item)}</span>
-							{#if lastText(item)}
-								<span class="last num">
-									{lastText(item)}{#if muskel.stepUp(e)}<span class="up">+{kg(stepOf(e))} kg</span>{/if}
-								</span>
-							{/if}
-						</span>
-						<span class="ticks" aria-hidden="true">
-							{#each item.sets as s, k (k)}<span class="dot" class:on={s.done}></span>{/each}
-						</span>
-					</button>
-
-					{#if open === item.key}
-						<div class="editor">
-							{#if e.kind === 'time'}
-								{@const next = item.sets.findIndex((x) => !x.done)}
-								{@const target = item.sets[next === -1 ? item.sets.length - 1 : next]}
-								<SetTimer
-									seconds={target.seconds ?? 40}
-									onfinish={() => {
-										if (next !== -1) item.sets[next].done = true;
-										muskel.touch();
-									}}
-								/>
-							{/if}
-							{#each item.sets as s, k (k)}
-								<div class="set" class:on={s.done}>
-									<span class="idx num">{k + 1}</span>
-									{#if s.seconds != null && s.reps == null}
-										<Stepper
-											label="Sekunden"
-											bind:value={s.seconds}
-											step={5}
-											unit="s"
-											onchange={() => muskel.touch()}
-										/>
-									{:else}
-										<Stepper
-											label="Wiederholungen"
-											bind:value={s.reps}
-											unit="×"
-											onchange={() => muskel.touch()}
-										/>
-									{/if}
-									{#if e.load}
-										<Stepper
-											label="Gewicht"
-											bind:value={s.weight}
-											step={stepOf(e)}
-											unit="kg"
-											onchange={() => muskel.touch()}
-										/>
-									{/if}
-									<button
-										class="check"
-										class:on={s.done}
-										aria-label="Satz {k + 1} erledigt"
-										aria-pressed={s.done}
-										onclick={() => ((s.done = !s.done), muskel.touch())}
-									>
-										<Icon name="check" size={18} />
-									</button>
-								</div>
-							{/each}
-							<div class="tools">
-								<div class="sets-count">
-									<button aria-label="Satz weniger" onclick={() => muskel.setCount(i, item.sets.length - 1)}>
-										<Icon name="minus" size={16} />
-									</button>
-									<span class="tiny num">{item.sets.length} Sätze</span>
-									<button aria-label="Satz mehr" onclick={() => muskel.setCount(i, item.sets.length + 1)}>
-										<Icon name="plus" size={16} />
-									</button>
-								</div>
-								<span class="spacer"></span>
-								<button aria-label="Neu würfeln" onclick={() => rerollAt(i)}>
-									<Icon name="dice" size={18} />
-								</button>
-								<button aria-label="Anleitung" onclick={() => ((info = e), (infoOpen = true))}>
-									<Icon name="info" size={18} />
-								</button>
-								<button aria-label="Nach oben" disabled={i === 0} onclick={() => muskel.move(i, -1)}>
-									<Icon name="up" size={18} />
-								</button>
-								<button
-									aria-label="Nach unten"
-									disabled={i === w.items.length - 1}
-									onclick={() => muskel.move(i, 1)}
-								>
-									<Icon name="down" size={18} />
-								</button>
-								<button aria-label="Entfernen" onclick={() => muskel.remove(i)}>
-									<Icon name="trash" size={18} />
-								</button>
-							</div>
-						</div>
-					{/if}
-
-					{#if i < w.items.length - 1}
-						<button
-							class="joint"
-							class:on={linkedNext}
-							aria-label={linkedNext ? 'Supersatz lösen' : 'Mit der nächsten Übung zum Supersatz verbinden'}
-							onclick={() => muskel.toggleSuperset(i)}
-						>
-							<Icon name="link" size={14} />
-						</button>
-					{/if}
-				</li>
-			{/each}
-		</ol>
-
-		<button class="quiet" onclick={() => (adding = true)}><Icon name="plus" size={18} /> Übung</button>
-		{#if confirmEnd}
-			<div class="stack">
-				<button class="btn primary big block" onclick={() => ((confirmEnd = false), muskel.finish())}>
-					Speichern
-				</button>
-				<div class="row end-row">
-					<button class="quiet" onclick={() => (confirmEnd = false)}>Weiter trainieren</button>
-					<button class="quiet danger" onclick={() => ((confirmEnd = false), muskel.discard())}>
-						Verwerfen
-					</button>
-				</div>
-			</div>
+			<button class="btn primary big block" disabled={splitId === 'free' && !free.length} onclick={roll}>
+				<Icon name="dice" /> Workout würfeln
+			</button>
+			<button class="quiet" onclick={() => muskel.create('Workout', [])}>Leer starten</button>
 		{:else}
-			<button class="btn primary big block" onclick={() => (confirmEnd = true)}>Workout beenden</button>
+			<header class="head-w">
+				<h1>{w.title}</h1>
+				<div class="progress" aria-label="{doneCount} von {allSets} Sätzen">
+					<span style="width:{allSets ? (doneCount / allSets) * 100 : 0}%"></span>
+				</div>
+				<p class="tiny faint num">{doneCount} / {allSets} Sätze</p>
+			</header>
+			{#if w.items.length}
+				<button class="btn primary block start" onclick={() => (guided = true)}>
+					<Icon name="play" size={18} />
+					{doneCount ? 'Weiter' : 'Start'}
+				</button>
+			{/if}
+
+			<ol class="items">
+				{#each w.items as item, i (item.key)}
+					{@const e = ex(item.exercise)}
+					{@const pos = groupPos(i)}
+					{@const linkedNext = pos === 'first' || pos === 'mid'}
+					<li class="item {pos ? `ss-${pos}` : ''}" class:done={isDone(item)}>
+						{#if pos === 'first'}<span class="ss-label">Supersatz</span>{/if}
+						<button
+							class="row-head"
+							onclick={() => (open = open === item.key ? null : item.key)}
+							aria-expanded={open === item.key}
+						>
+							<span class="pic"><Thumb id={e.id} photo={e.photo} /></span>
+							<span class="txt">
+								<span class="name">{e.name}</span>
+								<span class="meta num">{summary(item)}</span>
+								{#if lastText(item)}
+									<span class="last num">
+										{lastText(item)}{#if muskel.stepUp(e)}<span class="up">+{kg(stepOf(e))} kg</span>{/if}
+									</span>
+								{/if}
+							</span>
+							<span class="ticks" aria-hidden="true">
+								{#each item.sets as s, k (k)}<span class="dot" class:on={s.done}></span>{/each}
+							</span>
+						</button>
+
+						{#if open === item.key}
+							<div class="editor">
+								{#if e.kind === 'time'}
+									{@const next = item.sets.findIndex((x) => !x.done)}
+									{@const target = item.sets[next === -1 ? item.sets.length - 1 : next]}
+									<SetTimer
+										seconds={target.seconds ?? 40}
+										onfinish={() => {
+											if (next !== -1) item.sets[next].done = true;
+											muskel.touch();
+										}}
+									/>
+								{/if}
+								{#each item.sets as s, k (k)}
+									<div class="set" class:on={s.done}>
+										<span class="idx num">{k + 1}</span>
+										{#if s.seconds != null && s.reps == null}
+											<Stepper
+												label="Sekunden"
+												bind:value={s.seconds}
+												step={5}
+												unit="s"
+												onchange={() => muskel.touch()}
+											/>
+										{:else}
+											<Stepper
+												label="Wiederholungen"
+												bind:value={s.reps}
+												unit="×"
+												onchange={() => muskel.touch()}
+											/>
+										{/if}
+										{#if e.load}
+											<Stepper
+												label="Gewicht"
+												bind:value={s.weight}
+												step={stepOf(e)}
+												unit="kg"
+												onchange={() => muskel.touch()}
+											/>
+										{/if}
+										<button
+											class="check"
+											class:on={s.done}
+											aria-label="Satz {k + 1} erledigt"
+											aria-pressed={s.done}
+											onclick={() => ((s.done = !s.done), muskel.touch())}
+										>
+											<Icon name="check" size={18} />
+										</button>
+									</div>
+								{/each}
+								<div class="tools">
+									<div class="sets-count">
+										<button
+											aria-label="Satz weniger"
+											onclick={() => muskel.setCount(i, item.sets.length - 1)}
+										>
+											<Icon name="minus" size={16} />
+										</button>
+										<span class="tiny num">{item.sets.length} Sätze</span>
+										<button aria-label="Satz mehr" onclick={() => muskel.setCount(i, item.sets.length + 1)}>
+											<Icon name="plus" size={16} />
+										</button>
+									</div>
+									<span class="spacer"></span>
+									<button aria-label="Neu würfeln" onclick={() => rerollAt(i)}>
+										<Icon name="dice" size={18} />
+									</button>
+									<button aria-label="Anleitung" onclick={() => ((info = e), (infoOpen = true))}>
+										<Icon name="info" size={18} />
+									</button>
+									<button aria-label="Nach oben" disabled={i === 0} onclick={() => muskel.move(i, -1)}>
+										<Icon name="up" size={18} />
+									</button>
+									<button
+										aria-label="Nach unten"
+										disabled={i === w.items.length - 1}
+										onclick={() => muskel.move(i, 1)}
+									>
+										<Icon name="down" size={18} />
+									</button>
+									<button aria-label="Entfernen" onclick={() => muskel.remove(i)}>
+										<Icon name="trash" size={18} />
+									</button>
+								</div>
+							</div>
+						{/if}
+
+						{#if i < w.items.length - 1}
+							<button
+								class="joint"
+								class:on={linkedNext}
+								aria-label={linkedNext ? 'Supersatz lösen' : 'Mit der nächsten Übung zum Supersatz verbinden'}
+								onclick={() => muskel.toggleSuperset(i)}
+							>
+								<Icon name="link" size={14} />
+							</button>
+						{/if}
+					</li>
+				{/each}
+			</ol>
+
+			<button class="quiet" onclick={() => (adding = true)}><Icon name="plus" size={18} /> Übung</button>
+			{#if confirmEnd}
+				<div class="stack">
+					<button class="btn primary big block" onclick={() => ((confirmEnd = false), muskel.finish())}>
+						Speichern
+					</button>
+					<div class="row end-row">
+						<button class="quiet" onclick={() => (confirmEnd = false)}>Weiter trainieren</button>
+						<button class="quiet danger" onclick={() => ((confirmEnd = false), muskel.discard())}>
+							Verwerfen
+						</button>
+					</div>
+				</div>
+			{:else}
+				<button class="btn block" onclick={() => (confirmEnd = true)}>Workout beenden</button>
+			{/if}
 		{/if}
-	{/if}
-</div>
+	</div>
+{/if}
 
 <Sheet bind:open={adding} title="Übung hinzufügen">
 	<div class="stack">
@@ -373,8 +389,16 @@
 	/* ---------------- workout header */
 	.head-w {
 		display: grid;
-		gap: 10px;
+		gap: 8px;
 		padding-top: 12px;
+	}
+	.head-w h1 {
+		font-size: 28px;
+	}
+	.start {
+		background: var(--accent-soft);
+		border-color: transparent;
+		color: var(--accent);
 	}
 	.progress {
 		height: 3px;
@@ -419,10 +443,10 @@
 		bottom: 0;
 	}
 	.item.ss-first::before {
-		top: 30px;
+		top: 28px;
 	}
 	.item.ss-last::before {
-		bottom: calc(100% - 52px);
+		bottom: calc(100% - 44px);
 	}
 	.ss-label {
 		display: block;
@@ -436,18 +460,18 @@
 	.row-head {
 		display: flex;
 		align-items: center;
-		gap: 14px;
+		gap: 12px;
 		width: 100%;
-		padding: 12px 0;
+		padding: 9px 0;
 		text-align: left;
 	}
 	.pic {
 		flex: none;
 	}
 	.pic :global(.thumb) {
-		width: 76px;
-		height: 57px;
-		border-radius: 12px;
+		width: 60px;
+		height: 45px;
+		border-radius: 10px;
 	}
 	.item.done .pic {
 		opacity: 0.5;
@@ -459,16 +483,16 @@
 		gap: 3px;
 	}
 	.name {
-		font-size: 17px;
+		font-size: 15px;
 		font-weight: 500;
 		line-height: 1.25;
 	}
 	.meta {
-		font-size: 15px;
+		font-size: 13px;
 		color: var(--muted);
 	}
 	.last {
-		font-size: 12px;
+		font-size: 11px;
 		color: var(--faint);
 	}
 	.up {
