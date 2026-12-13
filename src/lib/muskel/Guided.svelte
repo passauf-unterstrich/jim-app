@@ -2,6 +2,7 @@
 	// Step by step through the workout: one set at a time. Supersets alternate
 	// (A1, B1, A2, B2 …). Check the set or let the clock run, and the next one comes.
 	import { library } from '#lib/library.ts';
+	import { dec, localize, t } from '#lib/i18n.svelte.ts';
 	import Icon from '#lib/components/Icon.svelte';
 	import Photos from '#lib/components/Photos.svelte';
 	import { ding, unlockSound } from '#lib/sound.ts';
@@ -45,20 +46,20 @@
 	const step = $derived(steps[at]);
 	const item = $derived(step && w ? w.items[step.item] : undefined);
 	const set = $derived(item && step ? item.sets[step.set] : undefined);
-	const ex = $derived(item ? library.get(item.exercise) : undefined);
+	const ex = $derived(item ? localize(library.get(item.exercise)) : undefined);
 	const partner = $derived.by(() => {
 		if (!item?.group || !w) return undefined;
 		const other = w.items.find((x) => x.group === item.group && x.key !== item.key);
-		return other ? library.get(other.exercise) : undefined;
+		return other ? localize(library.get(other.exercise)) : undefined;
 	});
 	const next = $derived(steps[at + 1]);
 	const nextText = $derived.by(() => {
-		if (!next || !w) return 'Geschafft';
+		if (!next || !w) return t('Geschafft', 'Done');
 		const it = w.items[next.item];
 		const s = it.sets[next.set];
-		const e = library.get(it.exercise);
+		const e = localize(library.get(it.exercise));
 		const amount = s.seconds && s.reps == null ? `${s.seconds} s` : `${s.reps ?? '–'} ×`;
-		return `${e?.name} · ${amount}${s.weight ? ` ${String(s.weight).replace('.', ',')} kg` : ''}`;
+		return `${e?.name} · ${amount}${s.weight ? ` ${dec(s.weight)} kg` : ''}`;
 	});
 	const doneCount = $derived(steps.filter((s) => w?.items[s.item].sets[s.set].done).length);
 	const stepOf = $derived(ex?.increment ?? 2.5);
@@ -78,7 +79,7 @@
 {#if w && step && item && set && ex}
 	<div class="guided">
 		<header class="top">
-			<button class="icon-btn" onclick={onclose} aria-label="Zur Übersicht">
+			<button class="icon-btn" onclick={onclose} aria-label={t('Zur Übersicht', 'Back to overview')}>
 				<Icon name="close" size={20} />
 			</button>
 			<div class="progress"><span style="width:{(doneCount / steps.length) * 100}%"></span></div>
@@ -89,8 +90,11 @@
 
 		<div class="title">
 			<p class="tiny label num">
-				Satz {step.set + 1} von {item.sets.length}{#if partner}<span class="ss">
-						{` · Supersatz mit ${partner.name}`}
+				{t('Satz', 'Set')}
+				{step.set + 1}
+				{t('von', 'of')}
+				{item.sets.length}{#if partner}<span class="ss">
+						{` · ${t('Supersatz mit', 'Superset with')} ${partner.name}`}
 					</span>{/if}
 			</p>
 			<h2>{ex.name}</h2>
@@ -100,7 +104,7 @@
 			<SetTimer seconds={set.seconds ?? 40} onfinish={complete} />
 			<div class="row center">
 				<Stepper
-					label="Sekunden"
+					label={t('Sekunden', 'Seconds')}
 					bind:value={set.seconds}
 					step={5}
 					unit="s"
@@ -110,14 +114,18 @@
 		{:else}
 			<div class="inputs">
 				<div class="field-s">
-					<span class="tiny faint">Wiederholungen</span>
-					<Stepper label="Wiederholungen" bind:value={set.reps} onchange={() => muskel.touch()} />
+					<span class="tiny faint">{t('Wiederholungen', 'Reps')}</span>
+					<Stepper
+						label={t('Wiederholungen', 'Reps')}
+						bind:value={set.reps}
+						onchange={() => muskel.touch()}
+					/>
 				</div>
 				{#if ex.load}
 					<div class="field-s">
-						<span class="tiny faint">Gewicht</span>
+						<span class="tiny faint">{t('Gewicht', 'Weight')}</span>
 						<Stepper
-							label="Gewicht"
+							label={t('Gewicht', 'Weight')}
 							bind:value={set.weight}
 							step={stepOf}
 							unit="kg"
@@ -126,16 +134,21 @@
 					</div>
 				{/if}
 			</div>
-			<button class="done" onclick={complete}><Icon name="check" size={22} /> Satz erledigt</button>
+			<button class="done" onclick={complete}>
+				<Icon name="check" size={22} />
+				{t('Satz erledigt', 'Set done')}
+			</button>
 		{/if}
 
 		<div class="nav">
 			<button class="quiet" disabled={at === 0} onclick={() => at--}>
-				<Icon name="back" size={16} /> Zurück
+				<Icon name="back" size={16} />
+				{t('Zurück', 'Back')}
 			</button>
-			<span class="tiny faint next">Danach: {nextText}</span>
+			<span class="tiny faint next">{t('Danach', 'Next')}: {nextText}</span>
 			<button class="quiet" disabled={at >= steps.length - 1} onclick={() => at++}>
-				Weiter <Icon name="chevron" size={16} />
+				{t('Weiter', 'Next')}
+				<Icon name="chevron" size={16} />
 			</button>
 		</div>
 	</div>

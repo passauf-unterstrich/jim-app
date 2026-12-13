@@ -3,6 +3,7 @@
 	// Deliberately almost no text.
 	import { REGIONS, type ExerciseT, type MuscleId } from '#shared/schema.ts';
 	import { library } from '#lib/library.ts';
+	import { i18n, localize, partLabel, regionLabel, t } from '#lib/i18n.svelte.ts';
 	import { resolve } from '$app/paths';
 	import BodyPicker from '#lib/components/BodyPicker.svelte';
 	import ExerciseCard from '#lib/components/ExerciseCard.svelte';
@@ -17,7 +18,7 @@
 
 	const base = resolve('/').replace(/\/$/, '');
 	const info = $derived(REGIONS.find((r) => r.id === region) ?? null);
-	const noGear = (e: ExerciseT) => !e.equipment || /^(keine|matte|wand)/i.test(e.equipment);
+	const noGear = (e: ExerciseT) => !e.equipment || /^(keine|matte|wand|none|mat|wall)/i.test(e.equipment);
 
 	// Geheimtipps first (that is the inspiration), then by how directly they hit the muscle.
 	const order = (e: ExerciseT) => (e.tag === 'geheimtipp' ? 0 : e.tag === 'klassiker' ? 1 : 2);
@@ -27,13 +28,14 @@
 		const rank = (e: ExerciseT) =>
 			Math.min(...targets.map((t) => (e.muscles.includes(t) ? e.muscles.indexOf(t) : 9)));
 		return [...library.values()]
+			.map((e) => localize(e))
 			.filter((e) => rank(e) < 9)
 			.sort(
 				(a, b) =>
 					order(a) - order(b) ||
 					rank(a) - rank(b) ||
 					Number(b.photo) - Number(a.photo) ||
-					a.name.localeCompare(b.name, 'de')
+					a.name.localeCompare(b.name, i18n.lang)
 			);
 	});
 
@@ -48,12 +50,14 @@
 
 	{#if info}
 		<section class="stack">
-			<h1>{info.label}</h1>
+			<h1>{regionLabel(info)}</h1>
 			{#if info.parts.length > 1}
-				<div class="segmented" role="group" aria-label="Bereich">
-					<button aria-pressed={part === null} onclick={() => (part = null)}>Alle</button>
+				<div class="segmented" role="group" aria-label={t('Bereich', 'Area')}>
+					<button aria-pressed={part === null} onclick={() => (part = null)}>{t('Alle', 'All')}</button>
 					{#each info.parts as p (p.id)}
-						<button aria-pressed={part === p.id} onclick={() => (part = p.id)}>{p.label}</button>
+						<button aria-pressed={part === p.id} onclick={() => (part = p.id)}>
+							{partLabel(info.id, p)}
+						</button>
 					{/each}
 				</div>
 			{/if}
@@ -64,8 +68,8 @@
 							{#if e.photo}
 								<img src="{base}/photos/{e.id}/1.jpg" alt="" loading="lazy" decoding="async" />
 							{/if}
-							{#if e.tag === 'geheimtipp'}<span class="badge">Geheimtipp</span>{/if}
-							<span class="gear">{noGear(e) ? 'ohne Gerät' : ''}</span>
+							{#if e.tag === 'geheimtipp'}<span class="badge">{t('Geheimtipp', 'Insider tip')}</span>{/if}
+							<span class="gear">{noGear(e) ? t('ohne Gerät', 'no equipment') : ''}</span>
 						</span>
 						<span class="name">{e.name}</span>
 					</button>
@@ -85,7 +89,7 @@
 				onclick={() => open && (muskel.add(open), (sheet = false))}
 			>
 				<Icon name={inWorkout ? 'check' : 'plus'} />
-				{inWorkout ? 'Im Workout' : 'Zum Workout'}
+				{inWorkout ? t('Im Workout', 'In workout') : t('Zum Workout', 'Add to workout')}
 			</button>
 			<ExerciseCard ex={open} />
 		</div>

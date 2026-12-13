@@ -4,7 +4,8 @@
 	// One tap deeper: everything, precisely, in a fixed order that never changes,
 	// so after a few times you know exactly where to look.
 	import type { ExerciseT } from '#shared/schema.ts';
-	import { BODY, BODY_LABEL, BODY_POINTS } from '#shared/schema.ts';
+	import { BODY_POINTS } from '#shared/schema.ts';
+	import { bodyLabel, bodyMeaning, bodyWord, t } from '#lib/i18n.svelte.ts';
 	import BodyLine from './BodyLine.svelte';
 	import Photos from './Photos.svelte';
 
@@ -18,31 +19,30 @@
 	let more = $derived(expanded);
 	const focus = $derived(ex.focus[focusIndex % ex.focus.length]);
 	const points = $derived(BODY_POINTS.filter((p) => ex.body[p]));
-	const meaning = (p: (typeof BODY_POINTS)[number]) =>
-		(BODY[p] as Record<string, string>)[ex.body[p] as string];
+	const meaning = (p: (typeof BODY_POINTS)[number]) => bodyMeaning(p, ex.body[p] as string);
 </script>
 
 <article class="card">
 	{#if photo && ex.photo}<Photos id={ex.id} />{/if}
 	<p class="idea">{ex.idea}</p>
 	<BodyLine body={ex.body} />
-	<p class="focus"><span class="muted">Achte auf:</span> {focus}</p>
+	<p class="focus"><span class="muted">{t('Achte auf:', 'Watch:')}</span> {focus}</p>
 
 	<button class="more small" onclick={() => (more = !more)} aria-expanded={more}>
-		{more ? 'Schließen' : 'Genau erklärt'}
+		{more ? t('Schließen', 'Close') : t('Genau erklärt', 'In detail')}
 	</button>
 
 	{#if more}
 		<div class="details">
 			{#if ex.equipment}
 				<section>
-					<h4>Ausrüstung</h4>
+					<h4>{t('Ausrüstung', 'Equipment')}</h4>
 					<p class="small">{ex.equipment}</p>
 				</section>
 			{/if}
 
 			<section>
-				<h4>So geht's</h4>
+				<h4>{t("So geht's", 'How to')}</h4>
 				<ol class="steps">
 					{#each ex.steps as s, i (i)}<li>{s}</li>{/each}
 				</ol>
@@ -50,10 +50,10 @@
 
 			{#if points.length}
 				<section>
-					<h4>Körper</h4>
+					<h4>{t('Körper', 'Body')}</h4>
 					<dl class="body">
 						{#each points as p (p)}
-							<dt>{BODY_LABEL[p]} <b>{ex.body[p]}</b></dt>
+							<dt>{bodyLabel(p)} <b>{bodyWord(p, ex.body[p] as string)}</b></dt>
 							<dd>{meaning(p)}</dd>
 						{/each}
 					</dl>
@@ -61,7 +61,7 @@
 			{/if}
 
 			<section>
-				<h4>Wichtig</h4>
+				<h4>{t('Wichtig', 'Key points')}</h4>
 				<ul class="cues">
 					{#each ex.focus as f, i (i)}<li>{f}</li>{/each}
 				</ul>
@@ -69,14 +69,14 @@
 
 			{#if ex.feel}
 				<section>
-					<h4>Spüren</h4>
+					<h4>{t('Spüren', 'Feel it')}</h4>
 					<p class="small">{ex.feel}</p>
 				</section>
 			{/if}
 
 			{#if ex.mistakes.length}
 				<section>
-					<h4>Typische Fehler</h4>
+					<h4>{t('Typische Fehler', 'Common mistakes')}</h4>
 					<div class="mistakes">
 						{#each ex.mistakes as m, i (i)}
 							<div>
@@ -90,7 +90,7 @@
 
 			{#if ex.stop}
 				<section>
-					<h4 class="stop">Stopp, wenn</h4>
+					<h4 class="stop">{t('Stopp, wenn', 'Stop if')}</h4>
 					<p class="small">{ex.stop}</p>
 				</section>
 			{/if}

@@ -3,6 +3,7 @@
 	// At zero: a tone, and the set is marked done.
 	import { untrack } from 'svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import { t } from '#lib/i18n.svelte.ts';
 	import { done as doneTone, go, tick, unlockSound } from '#lib/sound.ts';
 
 	let { seconds, onfinish }: { seconds: number; onfinish: () => void } = $props();
@@ -82,12 +83,16 @@
 <div class="timer">
 	<div class="bar"><span style="width:{Math.min(100, Math.max(0, progress * 100))}%"></span></div>
 	<div class="row">
-		<button class="icon-btn" onclick={reset} aria-label="Zurück auf Anfang">
+		<button class="icon-btn" onclick={reset} aria-label={t('Zurück auf Anfang', 'Reset')}>
 			<Icon name="undo" size={20} />
 		</button>
-		<button class="skip" onclick={() => skip(-5)} aria-label="5 Sekunden zurück">−5</button>
+		<button class="skip" onclick={() => skip(-5)} aria-label={t('5 Sekunden zurück', 'Back 5 seconds')}>
+			−5
+		</button>
 		<span class="time num" class:running>{clock(left)}</span>
-		<button class="skip" onclick={() => skip(5)} aria-label="5 Sekunden vor">+5</button>
+		<button class="skip" onclick={() => skip(5)} aria-label={t('5 Sekunden vor', 'Forward 5 seconds')}>
+			+5
+		</button>
 		<button class="play" onclick={toggle} aria-label={running ? 'Pause' : 'Start'}>
 			<Icon name={running ? 'pause' : 'play'} size={22} />
 		</button>

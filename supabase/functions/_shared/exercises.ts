@@ -415,7 +415,7 @@ export const BASE: In[] = [
 		muscles: ['chest-upper', 'delt-front'],
 		photo: true,
 		idea: 'Wie Bankdrücken, aber die Bank ist schräg gestellt. Trifft die obere Brust.',
-		name: 'Schrägbankdrücken',
+		name: 'Schrägbankdrücken mit Kurzhanteln',
 		kind: 'reps',
 		load: true,
 		increment: 2,

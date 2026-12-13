@@ -7,12 +7,13 @@
 	import HistoryView from '#lib/muskel/HistoryView.svelte';
 	import WorkoutView from '#lib/muskel/WorkoutView.svelte';
 	import { muskel } from '#lib/muskel/store.svelte.ts';
+	import { t } from '#lib/i18n.svelte.ts';
 
 	type View = 'body' | 'workout' | 'history';
-	const TABS: { id: View; label: string; icon: IconName }[] = [
-		{ id: 'body', label: 'Übungen', icon: 'dumbbell' },
-		{ id: 'workout', label: 'Workout', icon: 'today' },
-		{ id: 'history', label: 'Verlauf', icon: 'chart' }
+	const TABS: { id: View; label: [string, string]; icon: IconName }[] = [
+		{ id: 'body', label: ['Übungen', 'Exercises'], icon: 'dumbbell' },
+		{ id: 'workout', label: ['Workout', 'Workout'], icon: 'today' },
+		{ id: 'history', label: ['Verlauf', 'History'], icon: 'chart' }
 	];
 	let view = $state<View>('body');
 	muskel.start();
@@ -33,14 +34,14 @@
 	{#if muskel.configured}<Account />{/if}
 
 	{#if member}
-		<nav aria-label="Bereiche">
-			{#each TABS as t (t.id)}
-				<button aria-current={shown === t.id ? 'page' : undefined} onclick={() => (view = t.id)}>
+		<nav aria-label={t('Bereiche', 'Sections')}>
+			{#each TABS as tab (tab.id)}
+				<button aria-current={shown === tab.id ? 'page' : undefined} onclick={() => (view = tab.id)}>
 					<span class="icon">
-						<Icon name={t.icon} size={24} />
-						{#if t.id === 'workout' && muskel.current}<span class="badge"></span>{/if}
+						<Icon name={tab.icon} size={24} />
+						{#if tab.id === 'workout' && muskel.current}<span class="badge"></span>{/if}
 					</span>
-					<span>{t.label}</span>
+					<span>{t(...tab.label)}</span>
 				</button>
 			{/each}
 		</nav>

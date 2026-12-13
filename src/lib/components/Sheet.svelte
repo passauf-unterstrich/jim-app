@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n.svelte.ts';
 	import type { Snippet } from 'svelte';
 	import Icon from './Icon.svelte';
 
@@ -28,7 +29,7 @@
 		<div class="sheet">
 			<header class="spread">
 				<h2>{title}</h2>
-				<button class="icon-btn" onclick={() => (open = false)} aria-label="Schließen">
+				<button class="icon-btn" onclick={() => (open = false)} aria-label={t('Schließen', 'Close')}>
 					<Icon name="close" />
 				</button>
 			</header>

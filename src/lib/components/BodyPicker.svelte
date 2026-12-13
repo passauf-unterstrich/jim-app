@@ -8,6 +8,7 @@
 	// Pure SVG and CSS 3D: nothing to download, works offline, stays smooth.
 	import { BODY, CHEST_BANDS, INERT, ALIAS } from '#lib/body.ts';
 	import { REGIONS } from '#shared/schema.ts';
+	import { t } from '#lib/i18n.svelte.ts';
 
 	let {
 		region = $bindable(memory.region),
@@ -92,7 +93,7 @@
 	<div
 		class="scene"
 		role="group"
-		aria-label="Körper: wischen zum Drehen, tippen zum Auswählen"
+		aria-label={t('Körper: wischen zum Drehen, tippen zum Auswählen', 'Body: swipe to turn, tap to choose')}
 		onpointerdown={onDown}
 		onpointermove={onMove}
 		onpointerup={onUp}
@@ -104,7 +105,7 @@
 					<svg
 						viewBox="0 -10 1000 {s === 'front' ? 2000 : 2220}"
 						role="img"
-						aria-label={s === 'front' ? 'Vorderseite' : 'Rückseite'}
+						aria-label={s === 'front' ? t('Vorderseite', 'Front') : t('Rückseite', 'Back')}
 					>
 						{#each BODY[s] as [m, polys] (m)}
 							{#each polys as p, i (i)}
@@ -126,11 +127,11 @@
 			{/each}
 		</div>
 	</div>
-	<div class="segmented sides" role="group" aria-label="Seite">
-		<button aria-pressed={side === 'front'} onclick={() => turnTo('front')}>Vorne</button>
-		<button aria-pressed={side === 'back'} onclick={() => turnTo('back')}>Hinten</button>
+	<div class="segmented sides" role="group" aria-label={t('Seite', 'Side')}>
+		<button aria-pressed={side === 'front'} onclick={() => turnTo('front')}>{t('Vorne', 'Front')}</button>
+		<button aria-pressed={side === 'back'} onclick={() => turnTo('back')}>{t('Hinten', 'Back')}</button>
 	</div>
-	<p class="tiny faint">Wischen zum Drehen, tippen zum Auswählen</p>
+	<p class="tiny faint">{t('Wischen zum Drehen, tippen zum Auswählen', 'Swipe to turn, tap to choose')}</p>
 </div>
 
 <style>

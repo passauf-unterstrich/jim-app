@@ -5,6 +5,7 @@ import { createClient, type Session } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_KEY, PUBLIC_SUPABASE_URL } from '$app/env/public';
 import type { ExerciseT } from '#shared/schema.ts';
 import { library } from '#lib/library.ts';
+import { t } from '#lib/i18n.svelte.ts';
 import { defaultReps } from './generator.ts';
 
 export type SetEntry = { reps?: number; seconds?: number; weight?: number; done: boolean };
@@ -66,7 +67,11 @@ class Muskel {
 	async signIn(email: string, password: string) {
 		this.error = '';
 		const { error } = await db.auth.signInWithPassword({ email, password });
-		if (error) this.error = 'Anmeldung fehlgeschlagen. Prüfe E-Mail und Passwort.';
+		if (error)
+			this.error = t(
+				'Anmeldung fehlgeschlagen. Prüfe E-Mail und Passwort.',
+				'Sign-in failed. Check e-mail and password.'
+			);
 	}
 
 	/** Open sign-up. Returns true when the account still needs its e-mail confirmed. */
@@ -277,17 +282,29 @@ export const exerciseOf = (id: string) => library.get(id);
 function signUpError(code: string | undefined, message: string): string {
 	switch (code) {
 		case 'signup_disabled':
-			return 'Neue Konten sind gerade noch geschlossen. Versuch es später nochmal.';
+			return t(
+				'Neue Konten sind gerade noch geschlossen. Versuch es später nochmal.',
+				'New accounts are closed right now. Try again later.'
+			);
 		case 'user_already_exists':
 		case 'email_exists':
-			return 'Diese E-Mail hat schon ein Konto. Melde dich an.';
+			return t(
+				'Diese E-Mail hat schon ein Konto. Melde dich an.',
+				'This e-mail already has an account. Sign in.'
+			);
 		case 'weak_password':
-			return 'Das Passwort ist zu schwach, mindestens 8 Zeichen.';
+			return t(
+				'Das Passwort ist zu schwach, mindestens 8 Zeichen.',
+				'Password too weak, at least 8 characters.'
+			);
 		case 'email_address_invalid':
-			return 'Diese E-Mail-Adresse wird nicht angenommen.';
+			return t('Diese E-Mail-Adresse wird nicht angenommen.', 'This e-mail address is not accepted.');
 		case 'over_email_send_rate_limit':
 		case 'over_request_rate_limit':
-			return 'Gerade zu viele Anmeldungen. Versuch es in einer Stunde nochmal.';
+			return t(
+				'Gerade zu viele Anmeldungen. Versuch es in einer Stunde nochmal.',
+				'Too many sign-ups right now. Try again in an hour.'
+			);
 	}
-	return `Konto konnte nicht angelegt werden: ${message}`;
+	return `${t('Konto konnte nicht angelegt werden', 'Could not create the account')}: ${message}`;
 }

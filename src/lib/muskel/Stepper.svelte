@@ -27,11 +27,11 @@
 </script>
 
 <div class="stepper" role="group" aria-label={label}>
-	<button class="icon-btn" aria-label="{label} weniger" onclick={() => change(-step)}>
+	<button class="icon-btn" aria-label="{label} −" onclick={() => change(-step)}>
 		<Icon name="minus" size={18} />
 	</button>
 	<span class="v num">{fmt(value)}<small>{unit}</small></span>
-	<button class="icon-btn" aria-label="{label} mehr" onclick={() => change(step)}>
+	<button class="icon-btn" aria-label="{label} +" onclick={() => change(step)}>
 		<Icon name="plus" size={18} />
 	</button>
 </div>

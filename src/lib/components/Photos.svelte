@@ -2,6 +2,7 @@
 	// Start and end position as two real photos that fade into each other.
 	// Black and white so they sit calmly in the dark interface.
 	import { resolve } from '$app/paths';
+	import { t } from '#lib/i18n.svelte.ts';
 
 	const base = resolve('/').replace(/\/$/, '');
 
@@ -16,10 +17,20 @@
 	});
 </script>
 
-<button class="photos" onclick={() => (paused = !paused)} aria-label={paused ? 'Abspielen' : 'Anhalten'}>
-	<img src="{base}/photos/{id}/0.jpg" alt="Startposition" loading="lazy" />
-	<img src="{base}/photos/{id}/1.jpg" alt="Endposition" loading="lazy" class="top" class:show={end} />
-	<span class="label tiny">{end ? 'Ende' : 'Start'}</span>
+<button
+	class="photos"
+	onclick={() => (paused = !paused)}
+	aria-label={paused ? t('Abspielen', 'Play') : t('Anhalten', 'Pause')}
+>
+	<img src="{base}/photos/{id}/0.jpg" alt={t('Startposition', 'Start position')} loading="lazy" />
+	<img
+		src="{base}/photos/{id}/1.jpg"
+		alt={t('Endposition', 'End position')}
+		loading="lazy"
+		class="top"
+		class:show={end}
+	/>
+	<span class="label tiny">{end ? t('Ende', 'End') : 'Start'}</span>
 </button>
 
 <style>
