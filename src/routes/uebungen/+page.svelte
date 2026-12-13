@@ -3,6 +3,7 @@
 	import { MUSCLES, REGIONS, type ExerciseT, type MuscleId } from '#shared/schema.ts';
 	import BodyPicker from '#lib/components/BodyPicker.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import Thumb from '#lib/components/Thumb.svelte';
 	import { training } from '#lib/training.svelte.ts';
 
 	let region = $state<string | null>(null);
@@ -68,9 +69,12 @@
 			<div class="list">
 				{#each forPart as e (e.id)}
 					<a class="list-item" href="{resolve('/uebung')}?id={e.id}">
+						<Thumb id={e.id} photo={e.photo} />
 						<div style="flex:1; min-width:0">
-							<div>{e.name}</div>
-							<div class="tiny muted">{e.idea}</div>
+							<div class="name">
+								{e.name}{#if e.tag === 'geheimtipp'}<span class="badge">Geheimtipp</span>{/if}
+							</div>
+							<div class="tiny muted clamp">{e.idea}</div>
 						</div>
 						<span class="tiny faint tag">{noGear(e) ? 'ohne' : 'Gerät'}</span>
 					</a>
@@ -96,9 +100,12 @@
 		<div class="list">
 			{#each list as e (e.id)}
 				<a class="list-item" href="{resolve('/uebung')}?id={e.id}">
+					<Thumb id={e.id} photo={e.photo} />
 					<div style="flex:1; min-width:0">
-						<div>{e.name}</div>
-						<div class="tiny muted">{e.idea}</div>
+						<div class="name">
+							{e.name}{#if e.tag === 'geheimtipp'}<span class="badge">Geheimtipp</span>{/if}
+						</div>
+						<div class="tiny muted clamp">{e.idea}</div>
 					</div>
 					{#if inPlan.has(e.id)}<span class="tiny muted tag">im Plan</span>{/if}
 				</a>
@@ -119,6 +126,29 @@
 	}
 	.tag {
 		flex: none;
+	}
+	.name {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 4px 8px;
+	}
+	.badge {
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--bg);
+		background: var(--text);
+		border-radius: 4px;
+		padding: 1px 5px;
+	}
+	.clamp {
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
 	}
 	.basics {
 		border-top: 0.5px solid var(--line);

@@ -350,6 +350,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'pushup',
+		tag: 'klassiker',
 		muscles: ['chest-mid', 'triceps-lateral'],
 		photo: true,
 		idea: 'Der klassische Liegestütz auf Griffen: Brett von Ferse bis Kopf, Brust runter, hochdrücken.',
@@ -375,6 +376,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'db-bench',
+		tag: 'klassiker',
 		muscles: ['chest-mid', 'triceps-lateral'],
 		photo: true,
 		idea: 'Auf der Bank liegen und zwei Hanteln von der Brust nach oben drücken. Die Kraftübung für die Brust.',
@@ -409,6 +411,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'db-incline-press',
+		tag: 'klassiker',
 		muscles: ['chest-upper', 'delt-front'],
 		photo: true,
 		idea: 'Wie Bankdrücken, aber die Bank ist schräg gestellt. Trifft die obere Brust.',
@@ -436,6 +439,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'landmine-press',
+		tag: 'geheimtipp',
 		muscles: ['delt-front', 'chest-upper'],
 		idea: 'Ein Ende einer Langhantel steckt in der Ecke, du drückst das andere schräg nach oben wie einen Speer. Schulterkraft, schonend fürs Gelenk.',
 		name: 'Landmine-Drücken',
@@ -528,6 +532,7 @@ export const BASE: In[] = [
 	// ================================================================ pull
 	{
 		id: 'assisted-pullup',
+		tag: 'klassiker',
 		muscles: ['lats', 'biceps'],
 		idea: 'Ein Klimmzug, bei dem die Maschine unter deinen Knien mithilft. Kinn über die Griffe, Rücken stark machen.',
 		name: 'Klimmzug an der Maschine',
@@ -584,6 +589,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'lat-pulldown',
+		tag: 'klassiker',
 		muscles: ['lats'],
 		photo: true,
 		idea: 'Sitzend eine Stange von oben zur Brust ziehen, wie ein Klimmzug im Sitzen. Für einen breiten Rücken.',
@@ -617,6 +623,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'chest-supported-row',
+		tag: 'klassiker',
 		muscles: ['mid-back', 'delt-rear'],
 		photo: true,
 		idea: 'Bäuchlings auf der Schrägbank liegen und zwei Hanteln zur Hüfte rudern. Rücken stark, unterer Rücken hat Pause.',
@@ -644,6 +651,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'cable-row',
+		tag: 'klassiker',
 		muscles: ['mid-back', 'lats'],
 		photo: true,
 		idea: 'Aufrecht sitzen und einen Griff zum Bauch ziehen, wie beim Rudern. Für den mittleren Rücken und eine gerade Haltung.',
@@ -675,6 +683,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'face-pull',
+		tag: 'klassiker',
 		muscles: ['delt-rear', 'traps'],
 		photo: true,
 		idea: 'Ein Seil zum Gesicht ziehen und die Hände auseinander, als würdest du deine Muskeln zeigen. Für gesunde Schultern.',
@@ -744,6 +753,7 @@ export const BASE: In[] = [
 	// ================================================================ arms
 	{
 		id: 'hammer-curl',
+		tag: 'klassiker',
 		muscles: ['brachialis', 'grip'],
 		photo: true,
 		idea: 'Hanteln hochbeugen, die Daumen zeigen nach oben wie beim Hammer halten. Bizeps, schonend für Ellbogen.',
@@ -795,6 +805,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'rope-pushdown',
+		tag: 'klassiker',
 		muscles: ['triceps-lateral'],
 		photo: true,
 		idea: 'Ein Seil am Kabelzug von der Brust nach unten drücken und unten auseinanderziehen. Für die Rückseite des Oberarms.',
@@ -822,6 +833,7 @@ export const BASE: In[] = [
 	// ================================================================ legs & hips
 	{
 		id: 'goblet-squat',
+		tag: 'klassiker',
 		muscles: ['quads', 'glutes'],
 		photo: true,
 		idea: 'Eine Hantel wie einen Pokal vor der Brust halten und tief in die Hocke setzen. Beine und Rumpf.',
@@ -878,6 +890,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'db-rdl',
+		tag: 'klassiker',
 		muscles: ['ham-hip', 'glutes', 'lower-back'],
 		photo: true,
 		idea: 'Po nach hinten schieben, als wolltest du mit dem Hintern eine Tür zumachen, Hanteln gleiten an den Beinen runter. Beinrückseite und Gesäß.',
@@ -929,6 +942,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'hip-thrust',
+		tag: 'klassiker',
 		muscles: ['glutes'],
 		photo: true,
 		idea: 'Schultern auf der Bank, Gewicht auf der Hüfte, Becken hochdrücken wie eine Brücke. Das stärkste Gesäß-Training.',
@@ -955,6 +969,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'reverse-lunge',
+		tag: 'klassiker',
 		muscles: ['glutes', 'quads'],
 		photo: true,
 		idea: 'Einen großen Schritt nach hinten machen und tief sinken, bis das hintere Knie fast den Boden berührt. Beine und Balance.',
@@ -1013,6 +1028,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'kb-deadlift',
+		tag: 'geheimtipp',
 		muscles: ['glutes', 'ham-hip'],
 		idea: 'Eine Kettlebell zwischen den Füßen aufheben wie eine schwere Tasche, mit geradem Rücken. Lernt die Hüftbewegung.',
 		name: 'Kettlebell-Kreuzheben',
@@ -1042,6 +1058,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'kb-swing',
+		tag: 'klassiker',
 		muscles: ['glutes', 'ham-hip', 'lower-back'],
 		photo: true,
 		idea: 'Die Kettlebell zwischen den Beinen nach hinten schwingen und mit einem Hüftstoß nach vorn schießen. Puls und Gesäß.',
@@ -1123,6 +1140,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'pallof',
+		tag: 'geheimtipp',
 		muscles: ['obliques', 'abs-lower'],
 		photo: true,
 		idea: 'Seitlich zum Kabelzug den Griff vor der Brust wegdrücken, ohne dich mitdrehen zu lassen. Bauch, der Drehung widersteht.',
@@ -1322,6 +1340,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'squat-jump',
+		tag: 'geheimtipp',
 		muscles: ['quads', 'calves'],
 		idea: 'Tief in die Kniebeuge, dann explosiv nach oben springen und weich landen. Puls hoch, Beine schnell.',
 		name: 'Kniebeuge mit Sprung',
@@ -1557,6 +1576,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'jefferson-curl',
+		tag: 'geheimtipp',
 		muscles: ['lower-back', 'ham-hip'],
 		idea: 'Mit leichter Hantel Wirbel für Wirbel nach unten einrollen und wieder hoch. Macht Rücken und Beinrückseite beweglich und belastbar.',
 		name: 'Jefferson Curl',
@@ -1587,6 +1607,7 @@ export const BASE: In[] = [
 	},
 	{
 		id: 'cossack-squat',
+		tag: 'geheimtipp',
 		muscles: ['adductors'],
 		idea: 'Breiter Stand, tief auf ein Bein sinken, das andere bleibt gestreckt. Innenseite Oberschenkel und Hüfte.',
 		name: 'Kosaken-Kniebeuge',

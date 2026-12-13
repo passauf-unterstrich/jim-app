@@ -228,6 +228,10 @@ export const Exercise = z.object({
 		.default([]),
 	stop: text(200).default('').describe('Warning sign that ends the set'),
 	stress: z.array(Stress).max(4).default([]),
+	tag: z
+		.enum(['klassiker', 'geheimtipp'])
+		.optional()
+		.describe('klassiker = proven standard; geheimtipp = creative, highly effective, less known'),
 	muscles: z.array(Muscle).max(4).default([]).describe('Main target muscles, most important first'),
 	easier: slug.optional().describe('Regression, e.g. knee push-up for push-up'),
 	harder: slug.optional().describe('Progression'),

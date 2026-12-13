@@ -42,7 +42,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Schmerz vorne in der Schulter.',
 		stress: [],
 		muscles: ['chest-upper'],
-		home: 'feet-elevated-pushup'
+		home: 'feet-elevated-pushup',
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'feet-elevated-pushup',
@@ -159,7 +160,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Ziehen am Ellbogen.',
 		stress: [],
 		muscles: ['chest-mid', 'triceps-lateral'],
-		home: 'pushup'
+		home: 'pushup',
+		tag: 'klassiker'
 	},
 	{
 		id: 'pec-deck',
@@ -198,7 +200,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz vorne in der Schulter.',
 		stress: [],
-		muscles: ['chest-mid']
+		muscles: ['chest-mid'],
+		tag: 'klassiker'
 	},
 	{
 		id: 'svend-press',
@@ -233,7 +236,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im Handgelenk.',
 		stress: [],
-		muscles: ['chest-mid']
+		muscles: ['chest-mid'],
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'chest-dips',
@@ -273,7 +277,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Schmerz vorne in der Schulter oder im Ellbogen.',
 		stress: ['elbow'],
 		muscles: ['chest-lower', 'triceps-lateral'],
-		easier: 'assisted-dip'
+		easier: 'assisted-dip',
+		tag: 'klassiker'
 	},
 	{
 		id: 'assisted-dip',
@@ -344,7 +349,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Schmerz vorne in der Schulter.',
 		stress: [],
 		muscles: ['chest-lower'],
-		home: 'incline-pushup'
+		home: 'incline-pushup',
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'decline-db-press',
@@ -416,7 +422,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Stechen in der Schulter.',
 		stress: ['overhead'],
 		muscles: ['delt-front', 'triceps-lateral'],
-		home: 'pike-pushup'
+		home: 'pike-pushup',
+		tag: 'klassiker'
 	},
 	{
 		id: 'cable-front-raise',
@@ -486,7 +493,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz in der Schulter oder im Handgelenk.',
 		stress: ['overhead'],
-		muscles: ['delt-front', 'delt-side']
+		muscles: ['delt-front', 'delt-side'],
+		tag: 'klassiker'
 	},
 	{
 		id: 'cable-lateral-raise',
@@ -556,7 +564,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Stechen in der Schulter.',
 		stress: [],
-		muscles: ['delt-side']
+		muscles: ['delt-side'],
+		tag: 'klassiker'
 	},
 	{
 		id: 'machine-lateral-raise',
@@ -660,7 +669,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Stechen in der Schulter über Kopf.',
 		stress: ['overhead'],
-		muscles: ['delt-side', 'delt-front']
+		muscles: ['delt-side', 'delt-front'],
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'reverse-pec-deck',
@@ -731,7 +741,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Schmerz in der Schulter.',
 		stress: [],
 		muscles: ['delt-rear'],
-		home: 'band-pull-apart'
+		home: 'band-pull-apart',
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'prone-y-raise',
@@ -766,7 +777,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Schmerz in der Schulter.',
 		stress: [],
 		muscles: ['delt-rear', 'traps'],
-		home: 'superman'
+		home: 'superman',
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'straight-arm-pulldown',
@@ -801,7 +813,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im Ellbogen oder in der Schulter.',
 		stress: [],
-		muscles: ['lats']
+		muscles: ['lats'],
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'single-arm-cable-row',
@@ -870,7 +883,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Schmerz im Ellbogen oder Mittelfinger.',
 		stress: ['grip'],
 		muscles: ['mid-back', 'lats'],
-		home: 'towel-row'
+		home: 'towel-row',
+		tag: 'klassiker'
 	},
 	{
 		id: 'single-arm-db-row',
@@ -906,7 +920,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Schmerz im Ellbogen.',
 		stress: ['grip'],
 		muscles: ['mid-back', 'lats'],
-		home: 'towel-row'
+		home: 'towel-row',
+		tag: 'klassiker'
 	},
 	{
 		id: 'db-shrug',
@@ -941,7 +956,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im Nacken.',
 		stress: ['grip'],
-		muscles: ['traps']
+		muscles: ['traps'],
+		tag: 'klassiker'
 	},
 	{
 		id: 'farmers-walk',
@@ -976,7 +992,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im Mittelfinger oder Ellbogen: leichter oder Zughilfen.',
 		stress: ['grip'],
-		muscles: ['grip', 'traps']
+		muscles: ['grip', 'traps'],
+		tag: 'klassiker'
 	},
 	{
 		id: 'wall-slides',
@@ -1045,7 +1062,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Stechen im Rücken.',
 		stress: ['spine'],
 		muscles: ['lower-back', 'glutes'],
-		home: 'superman'
+		home: 'superman',
+		tag: 'klassiker'
 	},
 	{
 		id: 'superman',
@@ -1114,7 +1132,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Ziehen innen am Ellbogen.',
 		stress: ['elbow'],
 		muscles: ['biceps'],
-		home: 'band-curl'
+		home: 'band-curl',
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'incline-db-curl',
@@ -1149,7 +1168,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Ziehen innen am Ellbogen.',
 		stress: ['elbow'],
-		muscles: ['biceps']
+		muscles: ['biceps'],
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'preacher-curl-machine',
@@ -1220,7 +1240,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Schmerz hinten im Ellbogen.',
 		stress: ['elbow', 'overhead'],
 		muscles: ['triceps-long'],
-		home: 'close-grip-pushup'
+		home: 'close-grip-pushup',
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'close-grip-pushup',
@@ -1322,7 +1343,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im Mittelfinger oder Handgelenk.',
 		stress: ['grip'],
-		muscles: ['grip', 'lats']
+		muscles: ['grip', 'lats'],
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'reverse-curl',
@@ -1393,7 +1415,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Schmerz im unteren Rücken.',
 		stress: [],
 		muscles: ['abs-upper'],
-		home: 'dead-bug'
+		home: 'dead-bug',
+		tag: 'klassiker'
 	},
 	{
 		id: 'hanging-knee-raise',
@@ -1428,7 +1451,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Schmerz im Mittelfinger: Dip-Station oder Schlaufen.',
 		stress: ['grip'],
 		muscles: ['abs-lower'],
-		home: 'dead-bug'
+		home: 'dead-bug',
+		tag: 'klassiker'
 	},
 	{
 		id: 'ab-wheel',
@@ -1531,7 +1555,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im unteren Rücken.',
 		stress: [],
-		muscles: ['obliques']
+		muscles: ['obliques'],
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'suitcase-carry',
@@ -1565,7 +1590,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im Mittelfinger.',
 		stress: ['grip'],
-		muscles: ['obliques', 'grip']
+		muscles: ['obliques', 'grip'],
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'landmine-rotation',
@@ -1599,7 +1625,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im unteren Rücken.',
 		stress: ['spine'],
-		muscles: ['obliques', 'delt-front']
+		muscles: ['obliques', 'delt-front'],
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'bulgarian-split-squat',
@@ -1634,7 +1661,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Schmerz im Knie.',
 		stress: ['grip'],
 		muscles: ['quads', 'glutes'],
-		home: 'reverse-lunge'
+		home: 'reverse-lunge',
+		tag: 'klassiker'
 	},
 	{
 		id: 'hack-squat',
@@ -1670,7 +1698,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Schmerz im Knie.',
 		stress: [],
 		muscles: ['quads'],
-		home: 'squat-bw'
+		home: 'squat-bw',
+		tag: 'klassiker'
 	},
 	{
 		id: 'leg-extension',
@@ -1705,7 +1734,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im Knie.',
 		stress: [],
-		muscles: ['quads']
+		muscles: ['quads'],
+		tag: 'klassiker'
 	},
 	{
 		id: 'leg-press',
@@ -1740,7 +1770,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im Knie oder unteren Rücken.',
 		stress: [],
-		muscles: ['quads', 'glutes']
+		muscles: ['quads', 'glutes'],
+		tag: 'klassiker'
 	},
 	{
 		id: 'seated-leg-curl',
@@ -1776,7 +1807,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Krampf oder Schmerz im Knie.',
 		stress: [],
 		muscles: ['ham-knee'],
-		home: 'nordic-curl'
+		home: 'nordic-curl',
+		tag: 'klassiker'
 	},
 	{
 		id: 'lying-leg-curl',
@@ -1811,7 +1843,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Krampf im Oberschenkel.',
 		stress: [],
-		muscles: ['ham-knee']
+		muscles: ['ham-knee'],
+		tag: 'klassiker'
 	},
 	{
 		id: 'nordic-curl',
@@ -1845,7 +1878,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Stechen in der Oberschenkelrückseite.',
 		stress: [],
-		muscles: ['ham-knee']
+		muscles: ['ham-knee'],
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'adductor-machine',
@@ -1881,7 +1915,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Schmerz in der Leiste.',
 		stress: [],
 		muscles: ['adductors'],
-		home: 'copenhagen-plank'
+		home: 'copenhagen-plank',
+		tag: 'klassiker'
 	},
 	{
 		id: 'copenhagen-plank',
@@ -1914,7 +1949,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz in der Leiste.',
 		stress: [],
-		muscles: ['adductors', 'obliques']
+		muscles: ['adductors', 'obliques'],
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'sumo-goblet-squat',
@@ -2019,7 +2055,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Schmerz in der Hüfte.',
 		stress: [],
 		muscles: ['abductors', 'glutes'],
-		home: 'side-lying-leg-raise'
+		home: 'side-lying-leg-raise',
+		tag: 'klassiker'
 	},
 	{
 		id: 'cable-hip-abduction',
@@ -2188,7 +2225,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		stop: 'Schmerz in der Achillessehne.',
 		stress: [],
 		muscles: ['calves'],
-		home: 'single-leg-calf-raise'
+		home: 'single-leg-calf-raise',
+		tag: 'klassiker'
 	},
 	{
 		id: 'seated-calf-raise',
@@ -2223,7 +2261,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz in der Achillessehne.',
 		stress: [],
-		muscles: ['soleus']
+		muscles: ['soleus'],
+		tag: 'klassiker'
 	},
 	{
 		id: 'leg-press-calf-raise',
@@ -2258,7 +2297,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im Knie oder in der Achillessehne.',
 		stress: [],
-		muscles: ['calves']
+		muscles: ['calves'],
+		tag: 'klassiker'
 	},
 	{
 		id: 'single-leg-calf-raise',
@@ -2324,7 +2364,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz in der Achillessehne oder im Schienbein.',
 		stress: ['impact'],
-		muscles: ['calves']
+		muscles: ['calves'],
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'chin-tuck',
@@ -2565,7 +2606,8 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im unteren Rücken.',
 		stress: [],
-		muscles: ['abs-lower']
+		muscles: ['abs-lower'],
+		tag: 'geheimtipp'
 	},
 	{
 		id: 'db-overhead-extension',
@@ -2736,6 +2778,998 @@ export const CATALOG: z.input<typeof Exercise>[] = [
 		],
 		stop: 'Schmerz im Knie.',
 		stress: [],
-		muscles: ['soleus', 'quads']
+		muscles: ['soleus', 'quads'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'deficit-pushup',
+		idea: 'Die Hände auf zwei Hanteln oder Griffe stellen und tiefer als die Hände absinken. Die Brust wird maximal gedehnt, genau dort wächst sie am meisten.',
+		name: 'Liegestütz mit Defizit',
+		kind: 'reps',
+		load: false,
+		equipment: 'Zwei Kurzhanteln oder Liegestützgriffe, erhöht',
+		short: 'Liegestütz mit extra Bewegungsweg in der Dehnung.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Brust tiefer als die Hände.', 'Unten 1 s in der Dehnung halten.'],
+		steps: [
+			'Zwei Kurzhanteln oder hohe Griffe etwas breiter als schulterbreit auf den Boden stellen.',
+			'Hände auf die Griffe, Körper ein Brett, notfalls auf den Knien.',
+			'Langsam tiefer als die Griffe absinken, bis die Brust deutlich gedehnt ist, 1 s halten.',
+			'Kraftvoll hochdrücken.'
+		],
+		feel: 'Brust, besonders in der Dehnung.',
+		mistakes: [
+			{
+				wrong: 'Schultern rollen unten nach vorn.',
+				fix: 'Schulterblätter zusammen, nur so tief wie angenehm.'
+			}
+		],
+		stop: 'Stechen vorne in der Schulter.',
+		stress: ['wrist_ext'],
+		muscles: ['chest-mid', 'chest-lower'],
+		easier: 'knee-pushup',
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'lengthened-cable-fly',
+		photo: true,
+		idea: 'Erst volle Wiederholungen, dann am Ende nur noch kleine Bewegungen ganz hinten in der Dehnung. Nach aktuellen Studien besonders wirksam für Muskelwachstum.',
+		name: 'Kabel-Fliegende mit Teilwiederholungen',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Kabelzug, zwei Griffe',
+		short: 'Fliegende mit Teilwiederholungen in der Dehnung als Satz-Finale.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Wenn volle Wiederholungen nicht mehr gehen: halbe in der Dehnung.', 'Langsam und kontrolliert.'],
+		steps: [
+			'Kabel auf Schulterhöhe, Griffe fassen, ein Schritt nach vorn.',
+			'Volle Fliegende machen, bis kurz vor dem Limit.',
+			'Dann nur noch die hintere Hälfte der Bewegung: aus der Dehnung bis zur Mitte und zurück.',
+			'So viele Teilwiederholungen wie sauber gehen.'
+		],
+		feel: 'Brust, intensives Brennen in der Dehnung.',
+		mistakes: [
+			{
+				wrong: 'In die Schulter fallen.',
+				fix: 'Brust bleibt offen, Ellbogen leicht gebeugt.'
+			}
+		],
+		stop: 'Schmerz vorne in der Schulter.',
+		stress: [],
+		muscles: ['chest-mid'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'incline-cable-fly',
+		photo: true,
+		idea: 'Auf der Schrägbank zwischen zwei Kabeln liegen und die Arme über der oberen Brust zusammenführen. Konstante Spannung für die obere Brust.',
+		name: 'Schräge Kabel-Fliegende',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Kabelzug, Schrägbank',
+		short: 'Obere Brust isoliert mit Kabelspannung über den ganzen Weg.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Bank auf 30°.', 'Oben 1 s zusammendrücken.'],
+		steps: [
+			'Schrägbank zwischen zwei Kabelzüge stellen, Kabel unten.',
+			'Hinlegen, Griffe fassen, Arme seitlich, Ellbogen leicht gebeugt.',
+			'Arme in einem Bogen über der oberen Brust zusammenführen.',
+			'Langsam zurück in die Dehnung.'
+		],
+		feel: 'Obere Brust.',
+		mistakes: [
+			{
+				wrong: 'Arme werden gebeugt und gestreckt.',
+				fix: 'Ellbogenwinkel bleibt gleich.'
+			}
+		],
+		stop: 'Schmerz vorne in der Schulter.',
+		stress: [],
+		muscles: ['chest-upper'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'single-arm-crossover',
+		photo: true,
+		idea: 'Mit einem Arm den Griff quer über den Körper bis zur anderen Hüfte ziehen. Die Hand kreuzt die Mitte, so zieht sich die Brust maximal zusammen.',
+		name: 'Einarmiger Kabelzug über Kreuz',
+		kind: 'reps',
+		load: true,
+		increment: 1.25,
+		equipment: 'Kabelzug, Einzelgriff',
+		short: 'Einseitige Fliegende mit extra Zusammenziehen.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Hand über die Körpermitte hinaus.', 'Freie Hand an die Brust: spüre den Muskel.'],
+		steps: [
+			'Kabel auf Schulterhöhe oder etwas höher, seitlich hinstellen, Griff mit der äußeren Hand.',
+			'Arm seitlich, leicht gebeugt, Brust offen.',
+			'Griff quer über den Körper zur anderen Hüfte ziehen, 1 s halten.',
+			'Langsam zurück. Seite wechseln.'
+		],
+		feel: 'Brust, besonders innen.',
+		mistakes: [
+			{
+				wrong: 'Oberkörper dreht mit.',
+				fix: 'Rumpf bleibt fest, nur der Arm wandert.'
+			}
+		],
+		stop: 'Schmerz vorne in der Schulter.',
+		stress: [],
+		muscles: ['chest-mid', 'chest-lower'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'behind-back-lateral',
+		idea: 'Das Kabel läuft hinter deinem Rücken zur Hand. So startet die Schulter gedehnt, die Variante mit dem stärksten Reiz für breite Schultern.',
+		name: 'Seitheben am Kabel hinter dem Rücken',
+		kind: 'reps',
+		load: true,
+		increment: 1.25,
+		equipment: 'Kabelzug unten, Einzelgriff',
+		short: 'Seitheben aus der Dehnung, Geheimtipp für Schulterbreite.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Mit dem Ellbogen führen.', 'Langsam zurück hinter den Körper.'],
+		steps: [
+			'Seitlich zum Kabelturm stellen, Kabel ganz unten.',
+			'Griff mit der äußeren Hand fassen, das Kabel läuft hinter dem Rücken.',
+			'Arm seitlich bis Schulterhöhe heben.',
+			'In 3 s zurück, bis die Hand leicht hinter der Hüfte ist.'
+		],
+		feel: 'Seitliche Schulter.',
+		mistakes: [
+			{
+				wrong: 'Schulter zieht hoch.',
+				fix: 'Leichter, Schulter bleibt unten.'
+			}
+		],
+		stop: 'Stechen in der Schulter.',
+		stress: [],
+		muscles: ['delt-side'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'lean-away-lateral',
+		idea: 'An einem Pfosten festhalten, weg davon lehnen und mit der äußeren Hand Seitheben machen. Die Schräglage verlängert den Weg der Schulter.',
+		name: 'Seitheben weggelehnt',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Kurzhantel, Pfosten zum Festhalten',
+		short: 'Seitheben mit größerem Bewegungsweg, ganz ohne Kabel.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Körper bleibt gerade wie ein Brett.', 'Bis Schulterhöhe.'],
+		steps: [
+			'Neben einen Pfosten stellen und ihn mit einer Hand fassen.',
+			'Füße nah am Pfosten, Körper schräg weglehnen.',
+			'Mit der äußeren Hand die Hantel seitlich bis Schulterhöhe heben.',
+			'Langsam ablassen. Seite wechseln.'
+		],
+		feel: 'Seitliche Schulter.',
+		mistakes: [
+			{
+				wrong: 'Mit Schwung.',
+				fix: 'Langsam und ohne Hüftbewegung.'
+			}
+		],
+		stop: 'Stechen in der Schulter.',
+		stress: [],
+		muscles: ['delt-side'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'cable-y-raise',
+		idea: 'Zwei Kabel über Kreuz greifen und die Arme schräg nach oben zu einem Y ziehen. Schulter und unterer Trapez arbeiten zusammen.',
+		name: 'Y-Heben am Kabel',
+		kind: 'reps',
+		load: true,
+		increment: 1.25,
+		equipment: 'Kabelzug, zwei Seilzüge unten',
+		short: 'Kreative Schulterübung für Breite und gesunde Schulterblätter.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Daumen zeigen nach oben.', 'Nur bis zum Y, nicht höher.'],
+		steps: [
+			'Beide Kabel ganz unten, ohne Griff die Kabelenden über Kreuz greifen.',
+			'In die Mitte stellen, Arme vor dem Körper gekreuzt.',
+			'Arme schräg nach oben außen zu einem Y ziehen.',
+			'Langsam zurück über Kreuz.'
+		],
+		feel: 'Seitliche Schulter, unterer Trapez.',
+		mistakes: [
+			{
+				wrong: 'Schultern ziehen zu den Ohren.',
+				fix: 'Schulterblätter nach unten, weniger Gewicht.'
+			}
+		],
+		stop: 'Schmerz in der Schulter.',
+		stress: ['overhead'],
+		muscles: ['delt-side', 'traps'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'meadows-row',
+		idea: 'Seitlich neben dem Ende einer Langhantel stehen und es einarmig wie einen Rasenmäher hochziehen. Benannt nach einem Bodybuilder, Favorit vieler Profis.',
+		name: 'Meadows-Rudern',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Langhantel in Landmine oder Ecke',
+		short: 'Einarmiges Rudern mit großer Dehnung für den breiten Rücken.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Ellbogen nach hinten oben.', 'Unten ganz lang werden lassen.'],
+		steps: [
+			'Seitlich zum Stangenende stellen, Schrittstellung, Oberkörper nach vorn gebeugt.',
+			'Freier Unterarm auf dem vorderen Oberschenkel.',
+			'Das dicke Ende der Stange mit Obergriff fassen und zur Hüfte ziehen.',
+			'Langsam ablassen bis in die Dehnung. Seite wechseln.'
+		],
+		feel: 'Breiter Rücken, hintere Schulter.',
+		mistakes: [
+			{
+				wrong: 'Rücken wird rund.',
+				fix: 'Brust raus, Rücken flach.'
+			}
+		],
+		stop: 'Schmerz im unteren Rücken oder Ellbogen.',
+		stress: ['grip', 'spine'],
+		muscles: ['lats', 'mid-back'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'kneeling-high-row',
+		photo: true,
+		idea: 'Kniend einen Griff von hoch oben zur Hüfte ziehen, mit leichter Drehung. Fühlt sich an wie ein einarmiger Klimmzug, nur kontrollierter.',
+		name: 'Kniendes Rudern von oben',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Kabelzug oben, Einzelgriff',
+		short: 'Lat-Übung mit voller Dehnung und Drehung.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Oben ganz lang werden.', 'Ellbogen zur Hüfte.'],
+		steps: [
+			'Kabel ganz oben, davor knien, Griff mit einer Hand.',
+			'Arm lang nach oben, Oberkörper leicht zur Seite geneigt.',
+			'Griff zur Hüfte ziehen, Ellbogen streift den Körper.',
+			'Langsam zurück, oben dehnen. Seite wechseln.'
+		],
+		feel: 'Breiter Rücken.',
+		mistakes: [
+			{
+				wrong: 'Mit dem Bizeps ziehen.',
+				fix: 'Hand ist nur ein Haken, der Ellbogen führt.'
+			}
+		],
+		stop: 'Schmerz im Ellbogen.',
+		stress: ['grip'],
+		muscles: ['lats'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'db-pullover',
+		photo: true,
+		idea: 'Quer auf der Bank liegen und eine Hantel mit fast gestreckten Armen hinter den Kopf und zurück führen. Dehnt Lat und Brust zugleich, ein Klassiker der alten Schule.',
+		name: 'Kurzhantel-Überzug',
+		kind: 'reps',
+		load: true,
+		increment: 2,
+		equipment: 'Kurzhantel, Flachbank',
+		short: 'Lat und Brust in einer weiten Bogenbewegung.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'hoch',
+			hands: 'gerade',
+			breath: 'lang'
+		},
+		focus: ['Arme fast gestreckt.', 'Hinten nur so weit, wie die Schulter frei ist.'],
+		steps: [
+			'Rücklings auf eine Bank legen, Hantel mit beiden Händen über der Brust.',
+			'Arme fast gestreckt.',
+			'Hantel in einem Bogen hinter den Kopf absenken, einatmen.',
+			'Mit dem Rücken zurück über die Brust ziehen.'
+		],
+		feel: 'Breiter Rücken, Brust.',
+		mistakes: [
+			{
+				wrong: 'Arme beugen stark.',
+				fix: 'Ellbogen bleiben leicht gebeugt und fest.'
+			}
+		],
+		stop: 'Schmerz in der Schulter.',
+		stress: ['overhead'],
+		muscles: ['lats', 'chest-mid'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 't-bar-row',
+		photo: true,
+		idea: 'Über der Stange stehen und sie mit beiden Händen zur Brust ziehen. Schweres Rudern für einen dicken Rücken.',
+		name: 'T-Bar-Rudern',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'T-Bar oder Langhantel mit Griff',
+		short: 'Klassisches schweres Rudern.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'halten'
+		},
+		focus: ['Rücken flach.', 'Brust raus.'],
+		steps: [
+			'Über die Stange stellen, Griff fassen, Knie gebeugt.',
+			'Hüfte nach hinten, Rücken flach, Oberkörper etwa 45°.',
+			'Griff zur unteren Brust ziehen, Schulterblätter zusammen.',
+			'Kontrolliert ablassen.'
+		],
+		feel: 'Mittlerer Rücken.',
+		mistakes: [
+			{
+				wrong: 'Rücken wird rund.',
+				fix: 'Weniger Gewicht, Brust raus.'
+			}
+		],
+		stop: 'Schmerz im unteren Rücken.',
+		stress: ['grip', 'spine'],
+		muscles: ['mid-back', 'lats'],
+		tag: 'klassiker'
+	},
+	{
+		id: 'spider-curl',
+		photo: true,
+		idea: 'Bäuchlings auf der Schrägbank, die Arme hängen senkrecht, und die Hanteln hochbeugen. Kein Schwung möglich, oben brennt es extrem.',
+		name: 'Spider-Curl',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Kurzhanteln, Schrägbank',
+		short: 'Bizeps in der verkürzten Position, ideal zum Abschluss.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Oberarme senkrecht.', 'Oben 1 s fest zusammendrücken.'],
+		steps: [
+			'Schrägbank auf 45°, bäuchlings drauf, Brust an der Kante.',
+			'Arme hängen senkrecht nach unten.',
+			'Hanteln hochbeugen, oben 1 s halten.',
+			'Langsam ablassen.'
+		],
+		feel: 'Bizeps, besonders oben.',
+		mistakes: [
+			{
+				wrong: 'Ellbogen wandern nach vorn.',
+				fix: 'Oberarme bleiben senkrecht.'
+			}
+		],
+		stop: 'Ziehen am Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['biceps'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'drag-curl',
+		photo: true,
+		idea: 'Beim Hochbeugen die Ellbogen nach hinten ziehen, die Hanteln gleiten am Körper hoch. Nimmt die Schulter raus, der Bizeps macht alles.',
+		name: 'Drag-Curl',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Kurzhanteln oder Stange',
+		short: 'Bizeps-Curl ohne Hilfe der Schulter.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Hanteln schleifen am Körper.', 'Ellbogen gehen nach hinten.'],
+		steps: [
+			'Aufrecht stehen, Hanteln vor den Oberschenkeln.',
+			'Beim Hochbeugen die Ellbogen nach hinten führen.',
+			'Hanteln dicht am Körper bis zur Brust.',
+			'Langsam auf demselben Weg zurück.'
+		],
+		feel: 'Bizeps.',
+		mistakes: [
+			{
+				wrong: 'Hanteln entfernen sich vom Körper.',
+				fix: 'Am Körper entlang ziehen.'
+			}
+		],
+		stop: 'Ziehen am Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['biceps'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'zottman-curl',
+		photo: true,
+		idea: 'Normal hochbeugen, oben die Hände umdrehen und im Obergriff langsam ablassen. Bizeps hoch, Unterarm runter: zwei Muskeln in einer Wiederholung.',
+		name: 'Zottman-Curl',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Kurzhanteln',
+		short: 'Bizeps und Unterarmstrecker, gut für gesunde Ellbogen.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Oben drehen.', 'Runter in 3 s.'],
+		steps: [
+			'Aufrecht stehen, Hanteln im Untergriff.',
+			'Hochbeugen bis Schulterhöhe.',
+			'Oben die Hände drehen, Handrücken nach oben.',
+			'Im Obergriff in 3 s ablassen, unten zurückdrehen.'
+		],
+		feel: 'Bizeps, Unterarm außen.',
+		mistakes: [
+			{
+				wrong: 'Zu schwer für den Rückweg.',
+				fix: 'Gewicht nach dem Obergriff wählen.'
+			}
+		],
+		stop: 'Schmerz außen am Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['brachialis', 'wrist'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'overhead-cable-curl',
+		photo: true,
+		idea: 'Zwischen zwei Kabeln auf Schulterhöhe die Hände zum Kopf beugen, wie die Doppelbizeps-Pose. Spaßige Pump-Übung.',
+		name: 'Bizeps-Curl über Kopf',
+		kind: 'reps',
+		load: true,
+		increment: 1.25,
+		equipment: 'Kabelzug, zwei Seilzüge oben',
+		short: 'Bizeps mit Kabeln, sehr starkes Zusammenziehen.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Oberarme bleiben waagerecht.', '1 s Pose halten.'],
+		steps: [
+			'Beide Kabel auf Schulterhöhe oder höher, Griffe fassen, in die Mitte stellen.',
+			'Arme seitlich gestreckt, Handflächen nach oben.',
+			'Hände Richtung Kopf beugen, Oberarme bleiben waagerecht.',
+			'1 s halten, langsam strecken.'
+		],
+		feel: 'Bizeps, besonders oben.',
+		mistakes: [
+			{
+				wrong: 'Oberarme sinken ab.',
+				fix: 'Weniger Gewicht, Oberarme oben.'
+			}
+		],
+		stop: 'Ziehen am Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['biceps'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'jm-press',
+		photo: true,
+		idea: 'Eine Mischung aus engem Bankdrücken und Trizepsstrecken: die Stange sinkt Richtung Kinn, die Ellbogen zeigen nach vorn. Erfunden für sehr starke Trizeps.',
+		name: 'JM-Press',
+		kind: 'reps',
+		load: true,
+		increment: 2.5,
+		equipment: 'Langhantel oder Multipresse, Flachbank',
+		short: 'Schwere Trizepsübung, erst wenn der Ellbogen ruhig ist.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'halten'
+		},
+		focus: ['Ellbogen zeigen zu den Füßen.', 'Erst leicht.'],
+		steps: [
+			'Rücklings auf die Bank, Stange eng greifen, Arme gestreckt über der Brust.',
+			'Ellbogen nach vorn Richtung Füße, nicht zur Seite.',
+			'Stange Richtung Kinn absenken, die Ellbogen beugen und wandern leicht nach vorn.',
+			'Kraftvoll zurück nach oben strecken.'
+		],
+		feel: 'Trizeps.',
+		mistakes: [
+			{
+				wrong: 'Wie normales Bankdrücken.',
+				fix: 'Ellbogen nach vorn, Stange zum Kinn.'
+			}
+		],
+		stop: 'Schmerz im Ellbogen: Übung weglassen.',
+		stress: ['elbow'],
+		muscles: ['triceps-lateral'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'tate-press',
+		photo: true,
+		idea: 'Rücklings die Hanteln über der Brust halten, Ellbogen nach außen, und die Hanteln zur Brust kippen. Ungewöhnlich, aber der Trizeps brennt.',
+		name: 'Tate-Press',
+		kind: 'reps',
+		load: true,
+		increment: 1,
+		equipment: 'Kurzhanteln, Flachbank',
+		short: 'Trizeps mit nach außen gekippten Ellbogen.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Leichtes Gewicht.', 'Nur die Unterarme bewegen sich.'],
+		steps: [
+			'Rücklings auf die Bank, Hanteln über der Brust, Handflächen zu den Füßen.',
+			'Ellbogen zeigen nach außen.',
+			'Hanteln zur Brust kippen, bis sie sich fast berühren.',
+			'Zurück nach oben strecken.'
+		],
+		feel: 'Trizeps außen.',
+		mistakes: [
+			{
+				wrong: 'Oberarme bewegen sich mit.',
+				fix: 'Oberarme bleiben still.'
+			}
+		],
+		stop: 'Schmerz im Ellbogen.',
+		stress: ['elbow'],
+		muscles: ['triceps-lateral'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'katana-extension',
+		idea: 'Den Griff schräg hinter dem Kopf hervor nach oben strecken, als würdest du ein Schwert vom Rücken ziehen. Langer Trizepskopf in voller Dehnung.',
+		name: 'Katana-Strecken am Kabel',
+		kind: 'reps',
+		load: true,
+		increment: 1.25,
+		equipment: 'Kabelzug, Einzelgriff',
+		short: 'Einarmiges Trizepsstrecken aus der Dehnung.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'hoch',
+			hands: 'gerade',
+			breath: 'kraft'
+		},
+		focus: ['Ellbogen zeigt nach oben vorn.', 'Hinten tief dehnen.'],
+		steps: [
+			'Kabel unten, mit dem Rücken zum Turm, Griff in einer Hand hinter dem Kopf.',
+			'Ellbogen zeigt nach oben, Hand hinter dem Kopf.',
+			'Arm schräg nach oben strecken.',
+			'Langsam zurück in die Dehnung. Seite wechseln.'
+		],
+		feel: 'Trizeps hinten oben.',
+		mistakes: [
+			{
+				wrong: 'Ellbogen fällt zur Seite.',
+				fix: 'Ellbogen zeigt nach vorn oben.'
+			}
+		],
+		stop: 'Schmerz hinten im Ellbogen.',
+		stress: ['elbow', 'overhead'],
+		muscles: ['triceps-long'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'plate-pinch',
+		photo: true,
+		idea: 'Zwei glatte Scheiben mit der Glatt-Seite nach außen zwischen Daumen und Fingern halten. Brutal für den Griff.',
+		name: 'Scheiben kneifen',
+		kind: 'time',
+		load: true,
+		increment: 1.25,
+		equipment: 'Zwei Hantelscheiben',
+		short: 'Griffkraft mit den Fingern.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'frei'
+		},
+		focus: ['Finger gestreckt.', 'Leicht starten wegen Mittelfinger.'],
+		steps: [
+			'Zwei gleiche Scheiben aufeinanderlegen, glatte Seiten nach außen.',
+			'Mit Daumen auf einer und Fingern auf der anderen Seite greifen.',
+			'Anheben und halten.',
+			'Kontrolliert absetzen.'
+		],
+		feel: 'Finger, Unterarm.',
+		mistakes: [
+			{
+				wrong: 'Scheiben rutschen ab.',
+				fix: 'Leichtere Scheiben, kürzer halten.'
+			}
+		],
+		stop: 'Schmerz im Mittelfinger.',
+		stress: ['grip'],
+		muscles: ['grip'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'stir-the-pot',
+		idea: 'Im Unterarmstütz auf einem Gymnastikball die Ellbogen in Kreisen bewegen, als würdest du in einem Topf rühren. Brutal für den ganzen Bauch.',
+		name: 'Topf umrühren',
+		kind: 'reps',
+		load: false,
+		equipment: 'Gymnastikball',
+		short: 'Unterarmstütz mit Bewegung, sportwissenschaftlich einer der stärksten Bauchreize.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'gerade',
+			breath: 'frei'
+		},
+		focus: ['Hüfte bleibt still.', 'Kleine Kreise.'],
+		steps: [
+			'Unterarme auf einen Gymnastikball, Füße hinten, Körper gerade.',
+			'Bauch und Gesäß fest.',
+			'Mit den Ellbogen kleine Kreise rühren.',
+			'Nach der Hälfte die Richtung wechseln.'
+		],
+		feel: 'Ganzer Bauch.',
+		mistakes: [
+			{
+				wrong: 'Hüfte hängt durch.',
+				fix: 'Füße breiter, Kreise kleiner.'
+			}
+		],
+		stop: 'Schmerz im unteren Rücken.',
+		stress: [],
+		muscles: ['abs-upper', 'abs-lower'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'reverse-hyper',
+		photo: true,
+		idea: 'Bäuchlings auf einer hohen Bank liegen, die Beine hängen, und die Beine nach hinten oben heben. Stärkt Gesäß und unteren Rücken und entlastet ihn zugleich.',
+		name: 'Reverse Hyperextension',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Reverse-Hyper-Maschine oder hohe Bank',
+		short: 'Gesäß und unterer Rücken, beliebt zur Rückenpflege.',
+		body: {
+			feet: 'locker',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Oben Gesäß fest.', 'Nur bis zur Linie.'],
+		steps: [
+			'Bäuchlings auf eine hohe Bank, Hüfte an der Kante, Beine hängen.',
+			'Mit den Händen festhalten.',
+			'Beine gestreckt nach hinten oben heben bis zur Linie mit dem Körper.',
+			'Langsam ablassen.'
+		],
+		feel: 'Gesäß, unterer Rücken.',
+		mistakes: [
+			{
+				wrong: 'Ins Hohlkreuz schwingen.',
+				fix: 'Nur bis zur Linie, kontrolliert.'
+			}
+		],
+		stop: 'Stechen im Rücken.',
+		stress: [],
+		muscles: ['glutes', 'lower-back'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'frog-pump',
+		idea: 'Auf dem Rücken die Fußsohlen aneinander, Knie fallen nach außen, und das Becken schnell hochdrücken. Klingt komisch, pumpt das Gesäß wie kaum etwas.',
+		name: 'Frog Pump',
+		kind: 'reps',
+		load: false,
+		equipment: 'Matte',
+		short: 'Gesäß-Finisher ohne Geräte.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'locker',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Oben Gesäß fest.', 'Schneller Rhythmus.'],
+		steps: [
+			'Rückenlage, Fußsohlen aneinander, Knie fallen nach außen.',
+			'Füße nah ans Gesäß.',
+			'Becken hochdrücken, oben das Gesäß fest anspannen.',
+			'Ablegen und sofort wieder hoch.'
+		],
+		feel: 'Gesäß.',
+		mistakes: [
+			{
+				wrong: 'Hohlkreuz oben.',
+				fix: 'Rippen runter, nur das Becken hebt.'
+			}
+		],
+		stop: 'Schmerz in der Leiste.',
+		stress: [],
+		muscles: ['glutes'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'b-stance-hip-thrust',
+		idea: 'Hip Thrust, bei dem ein Fuß nur noch mit der Ferse leicht unterstützt. Fast einbeinig, aber stabil, jede Seite arbeitet gezielt.',
+		name: 'Hip Thrust in B-Stellung',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Bank, Langhantel oder Kurzhantel',
+		short: 'Einseitiges Gesäßtraining mit viel Gewicht.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'locker',
+			hands: 'haken',
+			breath: 'kraft'
+		},
+		focus: ['Das Arbeitsbein macht 80 Prozent.', 'Oben 1 s halten.'],
+		steps: [
+			'Schultern an die Bank, Gewicht auf der Hüfte.',
+			'Ein Fuß normal, der andere etwas vor, nur die Ferse am Boden.',
+			'Becken über das Arbeitsbein hochdrücken.',
+			'Langsam ablassen. Seite wechseln.'
+		],
+		feel: 'Gesäß, hintere Oberschenkel.',
+		mistakes: [
+			{
+				wrong: 'Becken kippt zur Seite.',
+				fix: 'Hüfte bleibt waagerecht.'
+			}
+		],
+		stop: 'Schmerz im unteren Rücken.',
+		stress: [],
+		muscles: ['glutes', 'ham-hip'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'sissy-squat',
+		photo: true,
+		idea: 'Auf den Zehen stehen und die Knie weit nach vorn schieben, der Körper lehnt sich wie ein Brett nach hinten. Extremer Reiz für die Oberschenkel vorn.',
+		name: 'Sissy-Squat',
+		kind: 'reps',
+		load: false,
+		equipment: 'Pfosten zum Festhalten oder Sissy-Bank',
+		short: 'Quadrizeps in der Dehnung, ganz ohne Gewicht.',
+		body: {
+			feet: 'federnd',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'haken',
+			breath: 'frei'
+		},
+		focus: ['Hüfte bleibt gestreckt.', 'Nur so tief wie das Knie es mag.'],
+		steps: [
+			'Neben einen Pfosten stellen und festhalten, auf die Fußballen gehen.',
+			'Hüfte gestreckt, Körper gerade.',
+			'Knie nach vorn schieben und den Körper nach hinten lehnen.',
+			'So tief wie angenehm, dann zurück nach oben.'
+		],
+		feel: 'Oberschenkel vorn.',
+		mistakes: [
+			{
+				wrong: 'In der Hüfte abknicken.',
+				fix: 'Körper bleibt eine Linie von Knie bis Kopf.'
+			}
+		],
+		stop: 'Schmerz im Knie.',
+		stress: [],
+		muscles: ['quads'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'heel-elevated-goblet',
+		idea: 'Die Fersen stehen auf einer Scheibe, das Gewicht vor der Brust, aufrecht ganz tief. Die Knie wandern weit nach vorn, die Oberschenkel bekommen alles.',
+		name: 'Goblet-Kniebeuge mit erhöhten Fersen',
+		kind: 'reps',
+		load: true,
+		increment: 2,
+		equipment: 'Kurzhantel, Keil oder Scheiben',
+		short: 'Kniebeuge mit Fokus auf die vorderen Oberschenkel.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'gesetzt',
+			hands: 'locker',
+			breath: 'halten'
+		},
+		focus: ['Aufrecht bleiben.', 'Ganz tief.'],
+		steps: [
+			'Fersen auf eine Scheibe oder einen Keil, Füße eng.',
+			'Hantel vor der Brust.',
+			'Aufrecht tief absinken, Knie weit nach vorn.',
+			'Hochdrücken.'
+		],
+		feel: 'Oberschenkel vorn.',
+		mistakes: [
+			{
+				wrong: 'Oberkörper kippt nach vorn.',
+				fix: 'Fersen höher, Brust oben.'
+			}
+		],
+		stop: 'Schmerz im Knie.',
+		stress: [],
+		muscles: ['quads'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'reverse-nordic',
+		idea: 'Aufrecht knien und den geraden Körper langsam nach hinten lehnen. Dehnt und kräftigt die Oberschenkel vorn, schützt die Knie.',
+		name: 'Reverse Nordic',
+		kind: 'reps',
+		load: false,
+		equipment: 'Matte',
+		short: 'Exzentrisches Quadrizepstraining ohne Geräte.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'fest',
+			shoulders: 'locker',
+			hands: 'locker',
+			breath: 'frei'
+		},
+		focus: ['Hüfte gestreckt.', 'Nur so weit wie kontrolliert.'],
+		steps: [
+			'Aufrecht auf eine weiche Unterlage knien, Füße flach.',
+			'Gesäß fest, Körper gerade von Knie bis Kopf.',
+			'Langsam nach hinten lehnen.',
+			'Mit den Oberschenkeln zurück nach vorn ziehen.'
+		],
+		feel: 'Oberschenkel vorn.',
+		mistakes: [
+			{
+				wrong: 'In der Hüfte knicken.',
+				fix: 'Gesäß fest, gerade bleiben.'
+			}
+		],
+		stop: 'Schmerz im Knie.',
+		stress: [],
+		muscles: ['quads'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'sliding-leg-curl',
+		idea: 'In der Brücke die Fersen auf einem Handtuch weg- und wieder heranziehen. Beinbeuger-Maschine für zuhause.',
+		name: 'Gleitender Beinbeuger',
+		kind: 'reps',
+		load: false,
+		equipment: 'Handtuch auf glattem Boden oder Gleitscheiben',
+		short: 'Beinbeuger über das Knie ohne Geräte.',
+		body: {
+			feet: 'verwurzelt',
+			core: 'aktiv',
+			shoulders: 'locker',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Becken bleibt oben.', 'Langsam wegschieben.'],
+		steps: [
+			'Rückenlage, Fersen auf einem Handtuch auf glattem Boden.',
+			'Becken hochheben in die Brücke.',
+			'Fersen langsam wegschieben, bis die Beine fast gestreckt sind.',
+			'Fersen wieder heranziehen, Becken bleibt oben.'
+		],
+		feel: 'Hintere Oberschenkel.',
+		mistakes: [
+			{
+				wrong: 'Becken sinkt ab.',
+				fix: 'Gesäß fest.'
+			}
+		],
+		stop: 'Krampf in der Oberschenkelrückseite.',
+		stress: [],
+		muscles: ['ham-knee', 'glutes'],
+		tag: 'geheimtipp'
+	},
+	{
+		id: 'donkey-calf-raise',
+		photo: true,
+		idea: 'Mit gebeugter Hüfte, Oberkörper nach vorn auf eine Bank gestützt, auf den Zehen hoch und tief runter. Maximale Dehnung der Wade.',
+		name: 'Donkey-Wadenheben',
+		kind: 'reps',
+		load: true,
+		increment: 5,
+		equipment: 'Donkey-Maschine oder Stufe und Bank',
+		short: 'Wade in starker Dehnung, Old-School-Geheimtipp.',
+		body: {
+			feet: 'federnd',
+			core: 'aktiv',
+			shoulders: 'gesetzt',
+			hands: 'locker',
+			breath: 'kraft'
+		},
+		focus: ['Unten 2 s dehnen.', 'Knie gestreckt.'],
+		steps: [
+			'Fußballen auf eine Stufe, Oberkörper 90° nach vorn auf eine Bank gestützt.',
+			'Knie gestreckt, nicht durchgedrückt.',
+			'Ganz hoch auf die Zehen.',
+			'Langsam tief absenken, 2 s dehnen.'
+		],
+		feel: 'Wade.',
+		mistakes: [
+			{
+				wrong: 'Wippen statt ganzer Bewegung.',
+				fix: 'Langsam, volle Strecke.'
+			}
+		],
+		stop: 'Schmerz in der Achillessehne.',
+		stress: [],
+		muscles: ['calves'],
+		tag: 'geheimtipp'
 	}
 ];
