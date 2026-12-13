@@ -78,11 +78,7 @@ class Muskel {
 			options: { emailRedirectTo: location.origin + location.pathname }
 		});
 		if (error) {
-			this.error = error.message.includes('registered')
-				? 'Diese E-Mail hat schon ein Konto. Melde dich an.'
-				: error.message.includes('Password')
-					? 'Das Passwort ist zu kurz, mindestens 8 Zeichen.'
-					: 'Konto konnte nicht angelegt werden. Versuch es gleich nochmal.';
+			this.error = signUpError(error.code, error.message);
 			return false;
 		}
 		return !data.session;
@@ -276,3 +272,22 @@ class Muskel {
 
 export const muskel = new Muskel();
 export const exerciseOf = (id: string) => library.get(id);
+
+/** The real reason in plain words; unknown errors keep Supabase's own text. */
+function signUpError(code: string | undefined, message: string): string {
+	switch (code) {
+		case 'signup_disabled':
+			return 'Neue Konten sind gerade noch geschlossen. Versuch es später nochmal.';
+		case 'user_already_exists':
+		case 'email_exists':
+			return 'Diese E-Mail hat schon ein Konto. Melde dich an.';
+		case 'weak_password':
+			return 'Das Passwort ist zu schwach, mindestens 8 Zeichen.';
+		case 'email_address_invalid':
+			return 'Diese E-Mail-Adresse wird nicht angenommen.';
+		case 'over_email_send_rate_limit':
+		case 'over_request_rate_limit':
+			return 'Gerade zu viele Anmeldungen. Versuch es in einer Stunde nochmal.';
+	}
+	return `Konto konnte nicht angelegt werden: ${message}`;
+}
