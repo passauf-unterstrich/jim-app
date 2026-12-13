@@ -9,6 +9,8 @@
 	import { unlockSound } from '#lib/sound.ts';
 	import { todayISO, training, uuid } from '#lib/training.svelte.ts';
 	import { notify } from '#lib/toast.svelte.ts';
+	import { MUSKEL } from '#lib/app-mode.ts';
+	import Muskel from '#lib/components/Muskel.svelte';
 
 	const today = todayISO();
 	const plan = $derived(training.plan);
@@ -62,91 +64,95 @@
 	}
 </script>
 
-<svelte:head><title>Heute · Jim</title></svelte:head>
+<svelte:head><title>{MUSKEL ? 'Muskel' : 'Heute · Jim'}</title></svelte:head>
 
-<div class="page">
-	<header class="page-head">
-		<p class="eyebrow">{dateLabel}</p>
-		<h1>Heute</h1>
-		<p class="muted small">{phase.name} · Einheit {done + 1} von {phase.until_session}</p>
-	</header>
+{#if MUSKEL}
+	<Muskel />
+{:else}
+	<div class="page">
+		<header class="page-head">
+			<p class="eyebrow">{dateLabel}</p>
+			<h1>Heute</h1>
+			<p class="muted small">{phase.name} · Einheit {done + 1} von {phase.until_session}</p>
+		</header>
 
-	{#if away}
-		<p class="away small">
-			<Icon name="plane" size={18} />
-			{away.title} bis {new Date(away.ends_on).toLocaleDateString('de-DE', {
-				day: 'numeric',
-				month: 'long'
-			})}. Heimprogramm statt Gym.
-		</p>
-	{/if}
+		{#if away}
+			<p class="away small">
+				<Icon name="plane" size={18} />
+				{away.title} bis {new Date(away.ends_on).toLocaleDateString('de-DE', {
+					day: 'numeric',
+					month: 'long'
+				})}. Heimprogramm statt Gym.
+			</p>
+		{/if}
 
-	<section class="next">
-		<div class="letter">{next.id}</div>
-		<div class="stack">
-			<div>
-				<h2>{next.title}</h2>
-				<p class="muted small">{next.subtitle} · etwa {next.minutes} min</p>
+		<section class="next">
+			<div class="letter">{next.id}</div>
+			<div class="stack">
+				<div>
+					<h2>{next.title}</h2>
+					<p class="muted small">{next.subtitle} · etwa {next.minutes} min</p>
+				</div>
+				<ul class="summary small">
+					{#each summary(next) as line, i (i)}<li>{line}</li>{/each}
+				</ul>
 			</div>
-			<ul class="summary small">
-				{#each summary(next) as line, i (i)}<li>{line}</li>{/each}
-			</ul>
-		</div>
-	</section>
-	<button class="btn primary big block" onclick={() => start(live.s?.workout ?? next)}>
-		<Icon name="play" />
-		{live.s ? 'Einheit fortsetzen' : 'Einheit starten'}
-	</button>
+		</section>
+		<button class="btn primary big block" onclick={() => start(live.s?.workout ?? next)}>
+			<Icon name="play" />
+			{live.s ? 'Einheit fortsetzen' : 'Einheit starten'}
+		</button>
 
-	{#if !live.s}
-		<div class="others">
-			<span class="tiny muted">Lieber eine andere?</span>
-			<div class="row">
-				{#each others as w (w.id)}
-					<button class="btn small" onclick={() => start(w)} title={w.title}>{w.id} · {w.title}</button>
+		{#if !live.s}
+			<div class="others">
+				<span class="tiny muted">Lieber eine andere?</span>
+				<div class="row">
+					{#each others as w (w.id)}
+						<button class="btn small" onclick={() => start(w)} title={w.title}>{w.id} · {w.title}</button>
+					{/each}
+				</div>
+			</div>
+		{/if}
+
+		<section>
+			<h3 class="section-title">Routinen</h3>
+			<div class="list">
+				{#each plan.routines as r (r.id)}
+					{@const ok = training.checkin(today, r.id)}
+					<a class="list-item" href="{resolve('/routine')}?id={r.id}">
+						<Icon name={r.id === 'morning' ? 'sun' : r.id === 'evening' ? 'moon' : 'today'} />
+						<div style="flex:1">
+							<div>{r.title}</div>
+							<div class="tiny muted">{r.when} · {routineMinutes(r)} min</div>
+						</div>
+						{#if ok}<span class="done"><Icon name="check" size={18} /></span>{:else}<Icon
+								name="chevron"
+								size={16}
+							/>{/if}
+					</a>
 				{/each}
 			</div>
-		</div>
-	{/if}
+		</section>
 
-	<section>
-		<h3 class="section-title">Routinen</h3>
-		<div class="list">
-			{#each plan.routines as r (r.id)}
-				{@const ok = training.checkin(today, r.id)}
-				<a class="list-item" href="{resolve('/routine')}?id={r.id}">
-					<Icon name={r.id === 'morning' ? 'sun' : r.id === 'evening' ? 'moon' : 'today'} />
-					<div style="flex:1">
-						<div>{r.title}</div>
-						<div class="tiny muted">{r.when} · {routineMinutes(r)} min</div>
-					</div>
-					{#if ok}<span class="done"><Icon name="check" size={18} /></span>{:else}<Icon
-							name="chevron"
-							size={16}
-						/>{/if}
-				</a>
-			{/each}
-		</div>
-	</section>
-
-	<section class="stack">
-		<h3 class="section-title">Gelenke heute morgen</h3>
-		{#if checked && !checking}
-			<button class="list-item" onclick={() => ((pain = checked.pain), (checking = true))}>
-				<span style="flex:1" class="small">
-					Ellbogen {checked.pain.elbow ?? '–'} · Handgelenk {checked.pain.wrist ?? '–'} · Finger {checked.pain
-						.finger ?? '–'}
-				</span>
-				<span class="tiny muted">ändern</span>
-			</button>
-		{:else if checking}
-			<PainInput bind:value={pain} />
-			<button class="btn block" onclick={saveCheck}>Speichern</button>
-		{:else}
-			<button class="btn block" onclick={() => (checking = true)}>Kurz eintragen</button>
-		{/if}
-	</section>
-</div>
+		<section class="stack">
+			<h3 class="section-title">Gelenke heute morgen</h3>
+			{#if checked && !checking}
+				<button class="list-item" onclick={() => ((pain = checked.pain), (checking = true))}>
+					<span style="flex:1" class="small">
+						Ellbogen {checked.pain.elbow ?? '–'} · Handgelenk {checked.pain.wrist ?? '–'} · Finger {checked
+							.pain.finger ?? '–'}
+					</span>
+					<span class="tiny muted">ändern</span>
+				</button>
+			{:else if checking}
+				<PainInput bind:value={pain} />
+				<button class="btn block" onclick={saveCheck}>Speichern</button>
+			{:else}
+				<button class="btn block" onclick={() => (checking = true)}>Kurz eintragen</button>
+			{/if}
+		</section>
+	</div>
+{/if}
 
 <style>
 	.next {

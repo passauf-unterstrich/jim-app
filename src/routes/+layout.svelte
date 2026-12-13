@@ -7,6 +7,7 @@
 	import { live } from '#lib/live.svelte.ts';
 	import { training } from '#lib/training.svelte.ts';
 	import { toast } from '#lib/toast.svelte.ts';
+	import { MUSKEL } from '#lib/app-mode.ts';
 
 	let { children } = $props();
 
@@ -29,18 +30,20 @@
 	const fullscreen = $derived(FULLSCREEN.includes(route));
 	const signedIn = $derived(!!training.session || training.local);
 
-	training.start();
-	live.restore();
+	if (!MUSKEL) {
+		training.start();
+		live.restore();
+	}
 
 	$effect(() => {
-		if (training.ready && !signedIn && !isPublic) {
+		if (!MUSKEL && training.ready && !signedIn && !isPublic) {
 			const here = page.url.pathname.slice(resolve('/').length - 1) + page.url.search;
 			goto(`${resolve('/login')}?redirect=${encodeURIComponent(here)}`, { replaceState: true });
 		}
 	});
 </script>
 
-{#if isPublic}
+{#if MUSKEL || isPublic}
 	{@render children()}
 {:else if signedIn && training.loaded}
 	<main>{@render children()}</main>

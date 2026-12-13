@@ -46,11 +46,12 @@
 		max-width: 560px;
 		max-height: 92dvh;
 		border-radius: 22px 22px 0 0;
+		border-top: 0.5px solid var(--line);
 		background: var(--bg);
 		color: var(--text);
 	}
 	dialog::backdrop {
-		background: rgba(0, 0, 0, 0.32);
+		background: rgba(0, 0, 0, 0.6);
 	}
 	dialog[open] {
 		animation: up 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
